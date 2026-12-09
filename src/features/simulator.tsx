@@ -621,7 +621,8 @@ export function Simulator({
                     <p>Needed for net WL profit: {r.missingPrices.join(', ')}.</p>
                   )}
                   <p>
-                    Enter WL per unit. Blank fields use saved Market quotes.{' '}
+                    Enter Fuel Packs per WL and other prices in WL per unit. Use 0 if fuel is free. Blank
+                    fields use saved Market quotes.{' '}
                     <a href="https://gtprices.com/" target="_blank" rel="noreferrer">
                       Look up trade offers on GTPrices
                     </a>
@@ -631,6 +632,10 @@ export function Simulator({
                     {cyclePrices.map(([key, label], index) => {
                       const quote = stored[index];
                       const lookupName = lookupNames[index];
+                      const fuel = key === 'fuelAsk';
+                      const entered = input[key];
+                      const display = (value: number) =>
+                        fuel && value > 0 ? Number((1 / value).toPrecision(12)) : value;
                       return (
                         <label key={key}>
                           {label}
@@ -638,11 +643,17 @@ export function Simulator({
                             type="number"
                             min="0"
                             step="any"
-                            value={input[key] ?? ''}
-                            placeholder={quote ? String(quote.wl) : 'WL per unit'}
-                            onChange={(e) =>
-                              change(key, e.target.value === '' ? undefined : e.target.valueAsNumber)
+                            value={entered === undefined ? '' : display(entered)}
+                            placeholder={
+                              quote ? String(display(quote.wl)) : fuel ? 'Packs per WL' : 'WL per unit'
                             }
+                            onChange={(e) => {
+                              const amount = e.target.valueAsNumber;
+                              change(
+                                key,
+                                e.target.value === '' ? undefined : fuel && amount > 0 ? 1 / amount : amount,
+                              );
+                            }}
                           />
                           {input[key] === undefined && quote && (
                             <small>

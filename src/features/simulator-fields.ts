@@ -15,7 +15,7 @@ export const cyclePrices = [
   ['seedBid', 'Seed bid'],
   ['seedAsk', 'Seed ask'],
   ['blockBid', 'Block bid'],
-  ['fuelAsk', 'Fuel Pack ask'],
+  ['fuelAsk', 'Fuel Pack ask (packs per WL)'],
   ['foodAsk', 'Lucky! item ask'],
 ] as const satisfies readonly (readonly [keyof CycleInput, string])[];
 export const groups: { title: string; fields: [keyof CycleInput, string][] }[] = [
