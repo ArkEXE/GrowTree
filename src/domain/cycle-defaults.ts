@@ -1,4 +1,4 @@
-import type { CycleInput } from '@/domain/cycle';
+import { planningPunchesPerSecond, type CycleInput } from '@/domain/cycle';
 import type { Item, State } from '@/domain/model';
 
 export type CycleDraft = Omit<CycleInput, 'target' | 'capacity'> &
@@ -75,6 +75,14 @@ export function resolveCycleDraft(
   const seed = item?.seedDrop === 'never' ? 0 : estimate && seededBreaks ? 0.25 : undefined;
   const returnRate = estimate && seededBreaks ? 1 / 12 : undefined;
   const gems = estimate && seededBreaks && standardRarity ? rarity / (rarity > 30 ? 9 : 13.5) : undefined;
+  const hits =
+    draft.hits ??
+    (draft.tool === 'pickaxe'
+      ? item?.pickaxeHits
+      : !draft.tool || draft.tool === 'fist' || draft.tool === 'rayman'
+        ? item?.hits
+        : undefined);
+  const assumedPunchRate = hits !== undefined && draft.bpm === undefined && draft.pps === undefined;
   const estimatedFields = [
     draft.fruit === undefined && fruit !== undefined ? 'mean fruit' : '',
     draft.direct === undefined && direct !== undefined ? 'direct seed chance' : '',
@@ -87,19 +95,15 @@ export function resolveCycleDraft(
   const input: CycleInput = {
     ...draft,
     partialProjection: estimate,
+    communityEquipment: estimate && seededBreaks,
     capacity: draft.capacity ?? plots?.capacity ?? draft.trees,
     target: draft.target ?? draft.trees,
     loose: draft.loose ?? plots?.loose ?? 0,
     rarity,
     growSeconds:
       draft.growSeconds ?? item?.growSeconds ?? (standardRarity ? rarity * (rarity ** 2 + 30) : undefined),
-    hits:
-      draft.hits ??
-      (draft.tool === 'pickaxe'
-        ? item?.pickaxeHits
-        : !draft.tool || draft.tool === 'fist'
-          ? item?.hits
-          : undefined),
+    hits,
+    pps: draft.pps ?? (assumedPunchRate ? planningPunchesPerSecond : undefined),
     fruit: draft.fruit ?? fruit,
     direct: draft.direct ?? direct,
     seed: draft.seed ?? seed,
@@ -112,5 +116,5 @@ export function resolveCycleDraft(
     fuelAsk: draft.fuelAsk ?? quotes?.fuelAsk,
     foodAsk: draft.foodAsk ?? quotes?.foodAsk,
   };
-  return { input, estimatedFields, maxFruit, tier };
+  return { input, estimatedFields, maxFruit, tier, assumedPunchRate };
 }

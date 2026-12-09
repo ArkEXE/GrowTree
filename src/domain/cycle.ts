@@ -3,7 +3,8 @@ import { count, quantity } from '@/domain/model';
 
 const probability = z.number().min(0).max(1);
 const recovery = z.number().min(0).lt(1);
-export const mechanicsVersion = 'cycle-2026-12-10.2';
+export const mechanicsVersion = 'cycle-2026-12-10.3';
+export const planningPunchesPerSecond = 2;
 const wiki = 'https://growtopiawiki.com/w/';
 export const builderRates = [0, 0, 0.005, 0.005, 0.01, 0.01, 0.015, 0.015, 0.02, 0.02, 0.03] as const;
 export const ancestralRates = [0.05, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1] as const;
@@ -137,6 +138,7 @@ export const cycleSchema = z
     seed: probability.optional(),
     returnRate: recovery.optional(),
     partialProjection: z.boolean().default(false),
+    communityEquipment: z.boolean().default(false),
     loose: count.default(0),
     sell: count.default(0),
     keep: count.default(0),
@@ -306,20 +308,34 @@ const charge = (units: number, price?: number) =>
 const sum = (...values: (number | undefined)[]) =>
   values.some((v) => v === undefined) ? undefined : values.reduce<number>((a, b) => a + (b ?? 0), 0);
 
+function communityBreakRates(i: ValidCycle) {
+  const ordinary = i.returnRate;
+  if (!i.communityEquipment || ordinary === undefined || i.rabbit) return;
+
+  // Conditional model: Builder doubles ordinary block drops. Independent extra-block
+  // rolls can recover one block on other eligible breaks, even if several rolls succeed.
+  const eligible = i.eligibleBreakShare ?? 1 - ordinary;
+  const noGearProc =
+    (1 - (i.ances === undefined ? 0 : ancestralRates[i.ances])) * (i.bbh ? 0.98 : 1) * (i.wws ? 0.98 : 1);
+  const base = i.breakOverride ?? ordinary * (1 + builderRates[i.builder]) + eligible * (1 - noGearProc);
+  const withTimed = (noTimedProc: number) =>
+    base + (i.breakOverride === undefined ? eligible * noGearProc : 1 - base) * (1 - noTimedProc);
+  return { base, food: withTimed(0.9), guild: withTimed(0.99), both: withTimed(0.9 * 0.99) };
+}
+
 export function project(input: CycleInput) {
   const i = cycleSchema.parse(input);
   const warnings: string[] = [];
   const eligible = i.rarity !== undefined && i.rarity < 100;
   const fuelUnknown = i.trees > 0 && i.fuel && i.fuelCap !== 0 && i.rarity === undefined;
+  const communityDcs = i.communityEquipment && i.dcs && eligible && i.harvestCombined === undefined;
   const dcsUnresolved =
     i.dcs &&
     i.harvestCombined === undefined &&
     (i.rarity === undefined ||
-      (eligible && (i.dcsQuantity === undefined || (i.fuel && i.fuelCap !== 0))));
+      (eligible && !communityDcs && (i.dcsQuantity === undefined || (i.fuel && i.fuelCap !== 0))));
   const harvestUnknown =
-    i.trees > 0 &&
-    (i.fruit === undefined ||
-      (!i.partialProjection && (fuelUnknown || dcsUnresolved)));
+    i.trees > 0 && (i.fruit === undefined || (!i.partialProjection && (fuelUnknown || dcsUnresolved)));
   const fuelUsed = i.fuel && eligible ? cappedFuel(i.trees, 0.1, i.fuelCap) : 0;
   const harvestExtra =
     i.trees === 0
@@ -329,18 +345,26 @@ export function project(input: CycleInput) {
         : harvestUnknown
           ? undefined
           : fuelUsed * (i.fruit ?? 0) +
-            (i.dcs && eligible && !dcsUnresolved ? 0.02 * i.trees * (i.dcsQuantity ?? 0) : 0);
+            (i.dcs && eligible && !dcsUnresolved ? 0.02 * i.trees * (i.dcsQuantity ?? 1) : 0);
   const harvested =
     i.trees === 0 ? 0 : harvestUnknown ? undefined : i.trees * (i.fruit ?? 0) + (harvestExtra ?? 0);
   const direct = i.trees === 0 ? 0 : i.direct === undefined ? undefined : i.direct * i.trees;
   if (harvestUnknown) warnings.push('Harvest mechanics or stacking need calibration.');
   if (!harvestUnknown && i.trees > 0) {
-    if (dcsUnresolved) warnings.push('Harvest estimate excludes Dreamcatcher Staff because its yield or stacking is unresolved.');
-    if (fuelUnknown && i.harvestCombined === undefined) warnings.push('Harvest estimate excludes Fuel Pack yield because item rarity is unknown.');
+    if (dcsUnresolved)
+      warnings.push(
+        'Harvest estimate excludes Dreamcatcher Staff because its yield or stacking is unresolved.',
+      );
+    if (fuelUnknown && i.harvestCombined === undefined)
+      warnings.push('Harvest estimate excludes Fuel Pack yield because item rarity is unknown.');
   }
   if (direct === undefined) warnings.push('Direct seed chance is unknown.');
   if (i.fuel && eligible)
     warnings.push('Fuel estimate assumes independent activations and baseline fruit on each proc.');
+  if (communityDcs && i.trees > 0)
+    warnings.push(
+      'Dreamcatcher Staff uses a separate 2% roll. Each proc adds one block unless calibrated; Fuel doubles only baseline fruit.',
+    );
   const pool = harvested === undefined ? undefined : harvested + i.loose;
   if (pool !== undefined && i.sell + i.keep > pool)
     throw new Error('Reserved blocks exceed the expected available pool.');
@@ -358,25 +382,31 @@ export function project(input: CycleInput) {
           i.eligibleBreakShare !== undefined
         ? i.returnRate + singleExtra * i.eligibleBreakShare
         : undefined;
-  const equippedBase = i.breakOverride ?? conditionalBase;
+  const communityRates = communityBreakRates(i);
+  const equippedBase = i.breakOverride ?? communityRates?.base ?? conditionalBase;
   const base = equippedBase ?? (i.partialProjection ? i.returnRate : undefined);
-  if (base !== undefined && base >= 1)
-    throw new Error('Equipped block recovery must be below one block per break.');
-  if (i.breakOverride === undefined && effectsActive && equippedBase !== undefined)
+  if (!communityRates && i.breakOverride === undefined && effectsActive && equippedBase !== undefined)
     warnings.push(
       'Single extra-block gear assumes the calibrated eligible share and one additional block per proc.',
     );
   if (effectsActive && equippedBase === undefined && base !== undefined && initial !== 0)
-    warnings.push('Break estimate uses baseline recovery because the selected gear or role effects need calibration.');
+    warnings.push(
+      'Break estimate uses baseline recovery because the selected gear or role effects need calibration.',
+    );
   if (i.farmer > 1)
     warnings.push(
       'Green Thumb can grant gems and special drops. Enter measured equipped gems per tree to value them.',
     );
-  if (i.food === 'clover')
+  if (i.food !== 'none' && i.breakGems !== undefined)
     warnings.push(
-      'Automatic gem rates exclude the Lucky Clover gem bonus. Use a measured session average to include it.',
+      'Lucky! gem multipliers are excluded from automatic gem estimates. A measured gems-per-break override can include them.',
     );
-  const buffed = i.food === 'none' ? base : i.foodReturn;
+  const buffed = i.food === 'none' ? base : (i.foodReturn ?? communityRates?.food);
+  const guildSeconds = i.guildSeconds ?? (communityRates ? 43200 : undefined);
+  const guildRate = i.guildReturn ?? communityRates?.guild;
+  const guildFoodRate =
+    i.guildFoodReturn ??
+    (i.foodReturn === undefined && i.guildReturn === undefined ? communityRates?.both : undefined);
   const seconds = breakSeconds(i);
   let total: number | undefined,
     active: number | undefined,
@@ -385,13 +415,37 @@ export function project(input: CycleInput) {
     covered = 0;
   let schedule: ReturnType<typeof workload>['schedule'] = [];
   const needsFood = i.food !== 'none' && (i.foodCap !== 0 || i.foodRemaining > 0);
-  const foodKnown = !needsFood || (buffed !== undefined && seconds !== undefined && equippedBase !== undefined);
-  const guildNeeded = i.guild && i.guildSeconds !== 0;
+  const foodKnown =
+    !needsFood || (buffed !== undefined && seconds !== undefined && equippedBase !== undefined);
+  const guildNeeded = i.guild && guildSeconds !== 0;
+  if (
+    [
+      base,
+      needsFood ? buffed : undefined,
+      guildNeeded ? guildRate : undefined,
+      guildNeeded && needsFood ? guildFoodRate : undefined,
+    ].some((rate) => rate !== undefined && rate >= 1)
+  )
+    throw new Error('Equipped block recovery must be below one block per break.');
+  const modeledEquipment =
+    communityRates !== undefined &&
+    initial !== 0 &&
+    ((effectsActive > 0 && i.breakOverride === undefined) ||
+      (needsFood && i.foodReturn === undefined) ||
+      (guildNeeded && i.guildReturn === undefined));
+  if (modeledEquipment)
+    warnings.push(
+      'Community break model assumes Builder doubles ordinary block drops and independent gear and buff rolls recover at most one block on other eligible breaks.',
+    );
+  if (guildNeeded && guildSeconds === 43200 && i.guildSeconds === undefined && initial !== 0)
+    warnings.push(
+      'Guild coverage assumes a fresh 12-hour buff at the start of breaking. Enter time remaining for an already active buff.',
+    );
   const guildKnown =
     !guildNeeded ||
-    (i.guildSeconds !== undefined &&
-      i.guildReturn !== undefined &&
-      (!needsFood || !foodKnown || i.guildFoodReturn !== undefined) &&
+    (guildSeconds !== undefined &&
+      guildRate !== undefined &&
+      (!needsFood || !foodKnown || guildFoodRate !== undefined) &&
       equippedBase !== undefined &&
       seconds !== undefined);
   const timedKnown = foodKnown && guildKnown;
@@ -399,20 +453,16 @@ export function project(input: CycleInput) {
   const guild =
     guildNeeded && guildKnown
       ? {
-          seconds: i.guildSeconds!,
-          returnRate: i.guildReturn!,
-          withFood: i.guildFoodReturn ?? i.guildReturn!,
+          seconds: guildSeconds!,
+          returnRate: guildRate!,
+          withFood: guildFoodRate ?? guildRate!,
         }
       : undefined;
   if (initial === 0) {
     total = 0;
     active = 0;
     elapsed = 0;
-  } else if (
-    initial !== undefined &&
-    base !== undefined &&
-    (timedKnown || i.partialProjection)
-  ) {
+  } else if (initial !== undefined && base !== undefined && (timedKnown || i.partialProjection)) {
     if (seconds !== undefined) {
       const breaking = workload(
         initial,
@@ -432,7 +482,9 @@ export function project(input: CycleInput) {
     warnings.push('Enter measured throughput or effective hits and punches per second.');
   if (applyFood && initial !== 0) warnings.push('Timed coverage uses a continuous expected-workload model.');
   if (needsFood && !applyFood && total !== undefined && initial !== 0)
-    warnings.push('Break estimate excludes the Lucky! bonus. Usage and cost require breaking speed and calibrated buff recovery.');
+    warnings.push(
+      'Break estimate excludes the Lucky! bonus. Usage and cost require breaking speed and calibrated buff recovery.',
+    );
   if (guildNeeded && !guildKnown && initial !== 0)
     warnings.push(
       'Guild coverage requires remaining seconds, calibrated return rates and breaking throughput.',
@@ -448,7 +500,7 @@ export function project(input: CycleInput) {
   const fuelCost = fuelUnknown ? undefined : charge(fuelUsed, i.fuelAsk);
   const foodCost = foodUsageUnknown ? undefined : charge(food, i.foodAsk);
   const replacement = net === undefined ? undefined : charge(Math.max(0, -net), i.seedAsk);
-  const guildExpense = i.guild && i.guildSeconds !== 0 ? i.guildCost : 0;
+  const guildExpense = guildNeeded && initial !== 0 ? i.guildCost : 0;
   const consumables = sum(fuelCost, foodCost, guildExpense);
   const harvestGems = i.trees === 0 ? 0 : i.harvestGems === undefined ? undefined : i.trees * i.harvestGems;
   const breakGems =
@@ -476,6 +528,7 @@ export function project(input: CycleInput) {
   const cycleTime = sum(session, i.growSeconds);
   return {
     harvested,
+    modeledEquipment: Boolean(modeledEquipment || (communityDcs && i.trees > 0)),
     partial:
       i.partialProjection &&
       ((!harvestUnknown && i.trees > 0 && (dcsUnresolved || fuelUnknown)) ||
@@ -510,11 +563,20 @@ export function project(input: CycleInput) {
     breakGems,
     gems,
     active,
+    breakElapsed: elapsed,
     harvestTime,
     plantTime,
     activeTotal,
     session,
     warnings,
+    missingPrices: [
+      net !== undefined && net > 0 && i.seedBid === undefined ? 'seed bid' : '',
+      net !== undefined && net < 0 && i.seedAsk === undefined ? 'seed ask' : '',
+      i.sell > 0 && i.blockBid === undefined ? 'block bid' : '',
+      fuelUsed > 0 && i.fuelAsk === undefined ? 'Fuel Pack ask' : '',
+      food > 0 && i.foodAsk === undefined ? 'Lucky! item ask' : '',
+      guildNeeded && initial !== 0 && guildExpense === undefined ? 'allocated guild potion cost' : '',
+    ].filter(Boolean),
     hour: profit !== undefined && activeTotal ? (profit * 3600) / activeTotal : undefined,
     day: profit !== undefined && cycleTime ? (profit * 86400) / cycleTime : undefined,
   };

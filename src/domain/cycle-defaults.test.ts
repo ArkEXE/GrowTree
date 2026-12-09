@@ -9,9 +9,9 @@ const pepper = starterCatalog.find((item) => item.name === 'Pepper Tree')!;
 it('projects the Asteroid loadout with no allocation, calibration or timing inputs', () => {
   const item = starterCatalog.find((entry) => entry.name === 'Asteroid')!;
   const draft = {
-    trees: 2500,
+    trees: 2400,
     harvester: 'sorrows',
-    tool: 'rayman',
+    tool: 'fist',
     food: 'song',
     ances: 6,
     fuel: true,
@@ -22,20 +22,28 @@ it('projects the Asteroid loadout with no allocation, calibration or timing inpu
     farmer: 10,
     builder: 10,
   } as const;
-  const result = project(resolveCycleDraft(draft, { item, community: true }).input);
+  const resolved = resolveCycleDraft(draft, { item, community: true });
+  const result = project(resolved.input);
   expect(result).toMatchObject({
-    partial: true,
-    harvested: 6875,
-    initial: 6875,
-    total: 7500,
-    breakSeeds: 1875,
-    fuelUsed: 250,
-    active: undefined,
-    food: undefined,
+    partial: false,
+    modeledEquipment: true,
+    harvested: 6648,
+    initial: 6648,
+    fuelUsed: 240,
+    food: 11,
     profit: undefined,
+    missingPrices: ['seed bid', 'Fuel Pack ask', 'Lucky! item ask', 'allocated guild potion cost'],
   });
-  expect(result.net).toBeCloseTo(-473.48);
-  expect(result.retention).toBeCloseTo(0.8106);
+  expect(resolved.assumedPunchRate).toBe(true);
+  expect(result.net).toBeCloseTo(108.04);
+  expect(result.active).toBeCloseTo(result.total! * 2);
+  expect(result.retention).toBeCloseTo(1.045);
+  const priced = project({ ...resolved.input, seedBid: 2, fuelAsk: 0.25, foodAsk: 1, guildCost: 0 });
+  expect(priced.profit).toBeCloseTo(145.08);
+  const faster = resolveCycleDraft({ ...draft, bpm: 120 }, { item, community: true });
+  expect(faster.assumedPunchRate).toBe(false);
+  expect(project(faster.input).food).toBe(3);
+  expect(project({ ...resolved.input, foodCap: 1 }).net!).toBeLessThan(result.net!);
   expect(project(resolveCycleDraft(draft, { item }).input).total).toBeUndefined();
 });
 

@@ -22,7 +22,7 @@ import { download, fmt, ItemPicker, Metric } from '@/shared/ui';
 import { EquipmentIcon } from '@/shared/equipment-icon';
 
 import type { SaveWorkspace } from '@/storage/browser-store';
-import { defaults, groups, resultRows, synthetic, toggles } from './simulator-fields';
+import { cyclePrices, defaults, groups, resultRows, synthetic, toggles } from './simulator-fields';
 
 const neutral = cycleSchema.parse({ trees: 0, target: 0, capacity: 0 });
 
@@ -77,6 +77,13 @@ export function Simulator({
     setItem(lead.itemId);
     setInput({ ...defaults, ...profileInputs(profile, lead.itemId), trees: picked.trees });
   }
+  const lookupNames = [
+    item && item.name + ' Seed',
+    item && item.name + ' Seed',
+    item?.name,
+    'Fuel Pack',
+    input.food === 'song' ? 'Songpyeon' : input.food === 'clover' ? 'Lucky Clover' : undefined,
+  ];
   const stored = useMemo(
     () =>
       [
@@ -441,7 +448,18 @@ export function Simulator({
                 Lucky! consumable
                 <span className="picker-select">
                   {input.food && input.food !== 'none' && <EquipmentIcon id={input.food} decorative />}
-                  <select value={input.food ?? 'none'} onChange={(e) => change('food', e.target.value)}>
+                  <select
+                    value={input.food ?? 'none'}
+                    onChange={(e) => {
+                      const food = e.target.value as CycleInput['food'];
+                      setInput((previous) => ({
+                        ...previous,
+                        food,
+                        foodAsk: undefined,
+                        foodOwned: undefined,
+                      }));
+                    }}
+                  >
                     <option value="none">None</option>
                     <option value="song">Songpyeon</option>
                     <option value="clover">Lucky Clover</option>
@@ -499,8 +517,8 @@ export function Simulator({
             </div>
             {input.ances !== undefined && (
               <p>
-                Ancestral Tesseract of Dimensions. You can refine its bonus with a measured eligible share
-                or combined recovery rate.
+                Ancestral Tesseract of Dimensions. You can refine its bonus with a measured eligible share or
+                combined recovery rate.
               </p>
             )}
             <details>
@@ -522,8 +540,18 @@ export function Simulator({
           {groups.map((group, index) => (
             <details key={group.title} className="panel">
               <summary>{group.title}</summary>
-              {index === 1 && <p>By default, break all available blocks. Enter overrides to reserve blocks or refine recovery.</p>}
-              {index === 2 && <p>Timing is optional for seed and break estimates. Add your speed to estimate session duration and timed buff coverage.</p>}
+              {index === 1 && (
+                <p>
+                  By default, break all available blocks. Enter overrides to reserve blocks or refine
+                  recovery.
+                </p>
+              )}
+              {index === 2 && (
+                <p>
+                  Breaking time uses effective hits and punches per second. Measured blocks per minute takes
+                  precedence.
+                </p>
+              )}
               <div className="form-grid">
                 {group.fields.map(([key, label]) => (
                   <label key={key}>
@@ -548,10 +576,7 @@ export function Simulator({
                 ))}
               </div>
               {index === 3 && (
-                <p>
-                  Blank prices use saved quotes where available. Zero records an explicitly free input.{' '}
-                  {stored.some((q) => q?.stale) && 'Some available quotes are older than 7 days.'}
-                </p>
+                <p>Enter your share of the guild potion cost, or enter zero if the guild covers it.</p>
               )}
             </details>
           ))}
@@ -571,6 +596,9 @@ export function Simulator({
                   bonuses. Net profit requires prices and any applicable timed consumable costs.
                 </p>
               )}
+              {r.modeledEquipment && (
+                <p className="notice">Community equipment estimate. See the assumptions below the results.</p>
+              )}
               <div className="metrics">
                 <Metric label="Net seeds" value={fmt(r.net)} />
                 <Metric label="Net profit · WL" value={fmt(r.profit)} />
@@ -579,6 +607,79 @@ export function Simulator({
                   value={r.retention === undefined ? 'Unknown' : fmt(r.retention * 100) + '%'}
                 />
               </div>
+              {automatic.assumedPunchRate && !demo && (
+                <p>
+                  Breaking time assumes {data.pps} punches per second
+                  {data.tool === 'rayman' ? ' with uncharged hits and the selected group size' : ''}. Change
+                  the rate or enter measured throughput under Breaking tool &amp; session timing.
+                </p>
+              )}
+              {!demo && (
+                <details open={r.missingPrices.length > 0}>
+                  <summary>WL prices{r.missingPrices.length > 0 ? ' · missing quotes' : ''}</summary>
+                  {r.missingPrices.length > 0 && (
+                    <p>Needed for net WL profit: {r.missingPrices.join(', ')}.</p>
+                  )}
+                  <p>
+                    Enter WL per unit. Blank fields use saved Market quotes.{' '}
+                    <a href="https://gtprices.com/" target="_blank" rel="noreferrer">
+                      Look up trade offers on GTPrices
+                    </a>
+                    .
+                  </p>
+                  <div className="form-grid">
+                    {cyclePrices.map(([key, label], index) => {
+                      const quote = stored[index];
+                      const lookupName = lookupNames[index];
+                      return (
+                        <label key={key}>
+                          {label}
+                          <input
+                            type="number"
+                            min="0"
+                            step="any"
+                            value={input[key] ?? ''}
+                            placeholder={quote ? String(quote.wl) : 'WL per unit'}
+                            onChange={(e) =>
+                              change(key, e.target.value === '' ? undefined : e.target.valueAsNumber)
+                            }
+                          />
+                          {input[key] === undefined && quote && (
+                            <small>
+                              {quote.source} · {quote.at.slice(0, 10)}
+                              {quote.stale ? ' · Stale' : ''}
+                            </small>
+                          )}
+                          {lookupName && (
+                            <a
+                              href={'https://gtprices.com/item/' + encodeURIComponent(lookupName)}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              {lookupName} offers
+                            </a>
+                          )}
+                        </label>
+                      );
+                    })}
+                    {input.guild && (
+                      <label>
+                        Your share of guild potion cost
+                        <input
+                          type="number"
+                          min="0"
+                          step="any"
+                          value={input.guildCost ?? ''}
+                          placeholder="0 if guild-funded"
+                          onChange={(e) =>
+                            change('guildCost', e.target.value === '' ? undefined : e.target.valueAsNumber)
+                          }
+                        />
+                      </label>
+                    )}
+                  </div>
+                </details>
+              )}
               <div className="table-wrap">
                 <table>
                   <thead>

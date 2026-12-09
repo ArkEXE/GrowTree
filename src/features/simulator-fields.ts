@@ -11,6 +11,13 @@ export const synthetic: CycleInput = {
   returnRate: 0,
 };
 export const defaults: CycleDraft = { trees: 0 };
+export const cyclePrices = [
+  ['seedBid', 'Seed bid'],
+  ['seedAsk', 'Seed ask'],
+  ['blockBid', 'Block bid'],
+  ['fuelAsk', 'Fuel Pack ask'],
+  ['foodAsk', 'Lucky! item ask'],
+] as const satisfies readonly (readonly [keyof CycleInput, string])[];
 export const groups: { title: string; fields: [keyof CycleInput, string][] }[] = [
   {
     title: 'Harvest and capacity overrides',
@@ -63,12 +70,6 @@ export const groups: { title: string; fields: [keyof CycleInput, string][] }[] =
       ['foodCap', 'New Lucky! units cap'],
       ['foodOwned', 'Lucky! units owned'],
       ['foodRemaining', 'Existing Lucky! seconds'],
-      ['fuelAsk', 'Fuel Pack ask'],
-      ['foodAsk', 'Lucky! item ask'],
-      ['seedBid', 'Seed bid'],
-      ['seedAsk', 'Seed ask'],
-      ['blockBid', 'Block bid'],
-      ['guildCost', 'Guild potion allocated WL'],
       ['guildSeconds', 'Guild buff seconds remaining at start of breaking'],
       ['guildReturn', 'Total guild block return'],
       ['guildFoodReturn', 'Total block return with guild and Lucky!'],
@@ -104,6 +105,7 @@ export const resultRows: [keyof ReturnType<typeof project>, string, number?][] =
   ['gems', 'Total projected gems'],
   ['harvestTime', 'Harvest minutes', 1 / 60],
   ['active', 'Breaking minutes', 1 / 60],
+  ['breakElapsed', 'Elapsed breaking minutes', 1 / 60],
   ['plantTime', 'Planting minutes', 1 / 60],
   ['activeTotal', 'Active minutes', 1 / 60],
   ['session', 'Elapsed session minutes', 1 / 60],
