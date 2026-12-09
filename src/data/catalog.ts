@@ -14,7 +14,7 @@ import recipes from './splice-recipes.json';
 import farmingFacts from './farming-facts.json';
 
 export const rspSource = 'https://growtopiawiki.com/index.php?title=Rare_Seed_Pack&oldid=250170';
-export const bundledCatalogVersion = 'growtopia-wiki-2026-12-10';
+export const bundledCatalogVersion = 'growtopia-wiki-2026-12-10.1';
 const members = rsp.map(([name, rarity], index) => ({
   id: 'rsp-250170-' + (index + 1),
   name: String(name),
@@ -87,6 +87,7 @@ for (const fact of facts) {
     ...byName.get(name)!,
     ...mechanics,
     mechanicsSource: source,
+    itemPage: source,
     recipe: [left, right],
     recipeSource: source,
   });
@@ -98,6 +99,7 @@ function sourcedItem(name: string, path: string): z.input<typeof itemSchema> {
   name = name.trim();
   const key = keys.get(name.toLowerCase()) ?? name;
   const wikiPath = decodeURIComponent(path).split('#')[0];
+  const itemPage = wikiOrigin + path.split('#')[0];
   const existing = byName.get(key) ?? wikiPaths.get(wikiPath);
   if (existing) {
     if (!existing.source) {
@@ -105,9 +107,10 @@ function sourcedItem(name: string, path: string): z.input<typeof itemSchema> {
     }
     keys.set(name.toLowerCase(), existing.name);
     wikiPaths.set(wikiPath, existing);
+    existing.itemPage ??= itemPage;
     return existing;
   }
-  const item = { id: 'wiki-page:' + wikiPath.slice(3), name, rsp: false, source: wikiOrigin + path };
+  const item = { id: 'wiki-page:' + wikiPath.slice(3), name, rsp: false, source: wikiOrigin + path, itemPage };
   keys.set(name.toLowerCase(), name);
   byName.set(key, item);
   wikiPaths.set(wikiPath, item);

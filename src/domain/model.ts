@@ -26,6 +26,7 @@ export const itemSchema = z
     mechanicsSource: z.url().optional(),
     rsp: z.boolean(),
     source: z.url().optional(),
+    itemPage: z.url().optional(),
     recipe: z.tuple([id, id]).optional(),
     spliceSource: z.url().optional(),
     recipeSource: z.url().optional(),

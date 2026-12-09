@@ -6,6 +6,25 @@ import { plotCycleDefaults, resolveCycleDraft } from './cycle-defaults';
 const bathtub = starterCatalog.find((item) => item.name === 'Bathtub')!;
 const pepper = starterCatalog.find((item) => item.name === 'Pepper Tree')!;
 
+it('keeps the selected item page and mechanics separate from recipe harvest evidence', () => {
+  const asteroid = starterCatalog.find((item) => item.name === 'Asteroid')!;
+  const seagull = starterCatalog.find((item) => item.name === 'Seagull')!;
+  expect(asteroid).toMatchObject({
+    itemPage: 'https://growtopiawiki.com/w/Asteroid',
+    fruitSource: 'https://growtopiawiki.com/w/Seagull',
+  });
+  expect(seagull.itemPage).toBe('https://growtopiawiki.com/w/Seagull');
+  expect(resolveCycleDraft({ trees: 2400 }, { item: asteroid }).input).toMatchObject({
+    rarity: 54,
+    hits: 4,
+    growSeconds: 159084,
+  });
+  expect(resolveCycleDraft({ trees: 2400 }, { item: seagull }).input).toMatchObject({
+    rarity: 44,
+    hits: 3,
+  });
+});
+
 it('fills growth, hardness and different harvest tiers from the selected item', () => {
   const first = resolveCycleDraft({ trees: 100, tool: 'pickaxe' }, { item: bathtub, community: true });
   const second = resolveCycleDraft({ trees: 100 }, { item: pepper, community: true });
@@ -92,6 +111,11 @@ it('uses plot capacity once per world, remaining room, and existing loose blocks
 it('updates a previous catalog without overwriting saved calibration', () => {
   const legacy = { ...bathtub, hits: 22 };
   delete legacy.maxFruit;
+  delete legacy.itemPage;
   const refreshed = withBundledCatalog({ ...initialState, catalogVersion: 'old', items: [legacy] });
-  expect(refreshed.items.find((item) => item.id === legacy.id)).toMatchObject({ hits: 22, maxFruit: 4 });
+  expect(refreshed.items.find((item) => item.id === legacy.id)).toMatchObject({
+    hits: 22,
+    maxFruit: 4,
+    itemPage: 'https://growtopiawiki.com/w/Bathtub',
+  });
 });

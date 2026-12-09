@@ -254,8 +254,15 @@ export function Simulator({
                   {automatic.maxFruit === undefined
                     ? 'Harvest maximum unknown'
                     : 'Up to ' + automatic.maxFruit + ' blocks per tree before buffs'}
-                  . <a href={item?.fruitSource ?? item?.farmabilitySource ?? farmingGuide}>Harvest source</a>
+                  . {item?.itemPage && <a href={item.itemPage}>{item.name} wiki page</a>}
                 </p>
+                <small>
+                  {item?.fruitSource ? (
+                    <a href={item.fruitSource}>Evidence for {item.name}’s harvest maximum</a>
+                  ) : (
+                    <a href={item?.farmabilitySource ?? farmingGuide}>Farmability guide</a>
+                  )}
+                </small>
                 {automatic.maxFruit !== undefined &&
                   automatic.tier !== 'Conflicting farmability sources' &&
                   input.trees > 0 && (

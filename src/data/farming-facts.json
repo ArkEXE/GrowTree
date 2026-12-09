@@ -251,6 +251,12 @@
     "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
   },
   "asteroid": {
+    "rarity": 54,
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "growSeconds": 159084,
+    "mechanicsSource": "https://growtopiawiki.com/w/Asteroid",
     "maxFruit": 4,
     "fruitSource": "https://growtopiawiki.com/w/Seagull"
   },
