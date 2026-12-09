@@ -1,4 +1,5 @@
 import type { CycleInput, project } from '@/domain/cycle';
+import type { CycleDraft } from '@/domain/cycle-defaults';
 
 export const synthetic: CycleInput = {
   trees: 2450,
@@ -9,12 +10,11 @@ export const synthetic: CycleInput = {
   seed: 0.25,
   returnRate: 0,
 };
-export const defaults: CycleInput = { trees: 0, target: 0, capacity: 2450 };
+export const defaults: CycleDraft = { trees: 0 };
 export const groups: { title: string; fields: [keyof CycleInput, string][] }[] = [
   {
-    title: 'Trees & harvest calibration',
+    title: 'Harvest and capacity overrides',
     fields: [
-      ['trees', 'Planted trees'],
       ['capacity', 'Capacity'],
       ['target', 'Replant target'],
       ['rarity', 'Rarity override'],
@@ -22,7 +22,6 @@ export const groups: { title: string; fields: [keyof CycleInput, string][] }[] =
       ['direct', 'Direct seed chance (0–1)'],
       ['dcsQuantity', 'Blocks per DCS proc'],
       ['harvestCombined', 'Combined extra blocks / tree'],
-      ['farmer', 'Farmer role level'],
     ],
   },
   {
@@ -37,7 +36,6 @@ export const groups: { title: string; fields: [keyof CycleInput, string][] }[] =
       ['eligibleBreakShare', 'Eligible break share for one extra-block item'],
       ['breakOverride', 'Combined equipped block return'],
       ['foodReturn', 'Total Lucky! block return'],
-      ['builder', 'Builder role level'],
     ],
   },
   {
@@ -81,7 +79,6 @@ export const groups: { title: string; fields: [keyof CycleInput, string][] }[] =
     ],
   },
 ];
-export const required = new Set(['trees', 'target', 'capacity']);
 export const toggles = [
   ['fuel', 'Fuel Pack enabled'],
   ['dcs', 'Dreamcatcher Staff'],
@@ -102,7 +99,9 @@ export const resultRows: [keyof ReturnType<typeof project>, string, number?][] =
   ['net', 'Net seeds'],
   ['retention', 'Retention %', 100],
   ['buy', 'Whole seeds to buy'],
-  ['gems', 'Projected gems'],
+  ['harvestGems', 'Gems from harvesting'],
+  ['breakGems', 'Gems from breaking (including re-breaks)'],
+  ['gems', 'Total projected gems'],
   ['harvestTime', 'Harvest minutes', 1 / 60],
   ['active', 'Breaking minutes', 1 / 60],
   ['plantTime', 'Planting minutes', 1 / 60],

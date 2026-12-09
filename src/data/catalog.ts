@@ -11,9 +11,10 @@ import rsp from './rsp.json';
 import splicable from './splicable.json';
 import farmable from './farmable.json';
 import recipes from './splice-recipes.json';
+import farmingFacts from './farming-facts.json';
 
 export const rspSource = 'https://growtopiawiki.com/index.php?title=Rare_Seed_Pack&oldid=250170';
-export const bundledCatalogVersion = 'growtopia-wiki-2026-12-09';
+export const bundledCatalogVersion = 'growtopia-wiki-2026-12-10';
 const members = rsp.map(([name, rarity], index) => ({
   id: 'rsp-250170-' + (index + 1),
   name: String(name),
@@ -159,7 +160,11 @@ for (const name of ['Card Block - Spade', 'Tangram Block A']) {
   item.seedDrop = 'documented';
   item.seedDropSource = sharedSeedSource;
 }
-export const starterCatalog = catalogSchema.parse([...byName.values()]);
+const sourcedFarmingFacts: Readonly<Partial<Record<string, Partial<z.input<typeof itemSchema>>>>> =
+  farmingFacts;
+export const starterCatalog = catalogSchema.parse(
+  [...byName.values()].map((item) => ({ ...sourcedFarmingFacts[item.name.toLowerCase()], ...item })),
+);
 
 export function withBundledCatalog(state: State): State {
   if (state.catalogVersion === bundledCatalogVersion) return state;

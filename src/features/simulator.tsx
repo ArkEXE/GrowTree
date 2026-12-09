@@ -5,16 +5,26 @@ import {
   reinvest,
   effects,
   ancestralRates,
+  cycleSchema,
   mechanicsVersion,
   type CycleInput,
 } from '@/domain/cycle';
 import { profileInputs, type State } from '@/domain/model';
+import {
+  communityRatesSource,
+  farmingGuide,
+  plotCycleDefaults,
+  resolveCycleDraft,
+  type CycleDraft,
+} from '@/domain/cycle-defaults';
 import { quoteIndex } from '@/domain/prices';
 import { download, fmt, ItemPicker, Metric } from '@/shared/ui';
 import { EquipmentIcon } from '@/shared/equipment-icon';
 
 import type { SaveWorkspace } from '@/storage/browser-store';
-import { defaults, groups, required, resultRows, synthetic, toggles } from './simulator-fields';
+import { defaults, groups, resultRows, synthetic, toggles } from './simulator-fields';
+
+const neutral = cycleSchema.parse({ trees: 0, target: 0, capacity: 0 });
 
 export function Simulator({
   state,
@@ -30,7 +40,7 @@ export function Simulator({
   const first = state.plots.find((p) => p.id === plotId);
   const [ids, setIds] = useState(first ? [first.id] : []);
   const [itemId, setItem] = useState(first?.itemId ?? initialItemId ?? state.items[0]?.id ?? '');
-  const [input, setInput] = useState<CycleInput>(
+  const [input, setInput] = useState<CycleDraft>(
     first
       ? {
           ...defaults,
@@ -39,45 +49,33 @@ export function Simulator({
             first.itemId,
           ),
           trees: first.trees,
-          target: first.trees,
-          capacity:
-            (state.worlds.find((w) => w.id === first.worldId)?.capacity ?? first.trees) -
-            state.plots
-              .filter((p) => p.worldId === first.worldId && p.id !== first.id)
-              .reduce((n, p) => n + p.trees, 0),
         }
       : defaults,
   );
   const [demo, setDemo] = useState(false);
+  const [community, setCommunity] = useState(true);
   const [preset, setPreset] = useState('');
   const [cycles, setCycles] = useState(1);
   const [strategy, setStrategy] = useState('fixed');
+  const [compareConsumables, setCompareConsumables] = useState(false);
   const item = state.items.find((x) => x.id === itemId);
   const price = useMemo(() => quoteIndex(state.quotes), [state.quotes]);
+  const plots = useMemo(() => plotCycleDefaults(state, ids), [state, ids]);
   function change(key: keyof CycleInput, value: unknown) {
     setInput((s) => ({ ...s, [key]: value }));
   }
   function loadPlots(selected: string[]) {
-    const plots = state.plots.filter((p) => selected.includes(p.id));
-    const lead = plots[0];
-    if (!lead) {
+    const picked = plotCycleDefaults(state, selected);
+    if (!picked) {
       setIds([]);
       return;
     }
-    const matching = plots.filter((p) => p.itemId === lead.itemId);
-    const trees = matching.reduce((n, p) => n + p.trees, 0);
-    const capacity = [...new Set(matching.map((p) => p.worldId))].reduce(
-      (n, id) =>
-        n +
-        (state.worlds.find((w) => w.id === id)?.capacity ?? 0) -
-        state.plots.filter((p) => p.worldId === id && !matching.includes(p)).reduce((m, p) => m + p.trees, 0),
-      0,
-    );
+    const { lead } = picked;
     const profile = state.profiles.find((p) => p.id === lead.profileId);
     setDemo(false);
-    setIds(matching.map((p) => p.id));
+    setIds(picked.ids);
     setItem(lead.itemId);
-    setInput({ ...defaults, ...profileInputs(profile, lead.itemId), trees, target: trees, capacity });
+    setInput({ ...defaults, ...profileInputs(profile, lead.itemId), trees: picked.trees });
   }
   const stored = useMemo(
     () =>
@@ -90,28 +88,25 @@ export function Simulator({
       ] as const,
     [price, itemId, input.food],
   );
-  const data = useMemo(
-    () => ({
-      ...input,
-      rarity: input.rarity ?? (demo ? undefined : item?.rarity),
-      hits:
-        input.hits ??
-        (!demo
-          ? input.tool === 'pickaxe'
-            ? item?.pickaxeHits
-            : !input.tool || input.tool === 'fist'
-              ? item?.hits
-              : undefined
-          : undefined),
-      growSeconds: input.growSeconds ?? (!demo ? item?.growSeconds : undefined),
-      seedBid: input.seedBid ?? stored[0]?.wl,
-      seedAsk: input.seedAsk ?? stored[1]?.wl,
-      blockBid: input.blockBid ?? stored[2]?.wl,
-      fuelAsk: input.fuelAsk ?? stored[3]?.wl,
-      foodAsk: input.foodAsk ?? stored[4]?.wl,
-    }),
-    [input, demo, item, stored],
+  const automatic = useMemo(
+    () =>
+      resolveCycleDraft(input, {
+        item: demo ? undefined : item,
+        plots: demo ? undefined : plots,
+        community: !demo && community,
+        quotes: demo
+          ? undefined
+          : {
+              seedBid: stored[0]?.wl,
+              seedAsk: stored[1]?.wl,
+              blockBid: stored[2]?.wl,
+              fuelAsk: stored[3]?.wl,
+              foodAsk: stored[4]?.wl,
+            },
+      }),
+    [input, demo, item, stored, plots, community],
   );
+  const data = automatic.input;
   const computed = useMemo(() => {
     try {
       const result = project(data);
@@ -147,6 +142,7 @@ export function Simulator({
     }
   }, [data, cycles, r, strategy]);
   const alternatives = useMemo(() => {
+    if (!compareConsumables) return [];
     const options = [
       { name: 'No Lucky! food', inputs: { ...data, food: 'none' as const } },
       {
@@ -180,7 +176,7 @@ export function Simulator({
         }
       })
       .sort((a, b) => (b.result?.profit ?? -Infinity) - (a.result?.profit ?? -Infinity));
-  }, [data, input.food, price]);
+  }, [compareConsumables, data, input.food, price]);
   function snapshot() {
     return {
       itemId: demo ? null : itemId,
@@ -188,6 +184,8 @@ export function Simulator({
       synthetic: demo,
       mechanicsVersion,
       inputs: data,
+      estimatedFields: automatic.estimatedFields,
+      estimateSource: automatic.estimatedFields.length ? communityRatesSource : undefined,
       quotes: stored,
       result: r,
     };
@@ -235,14 +233,63 @@ export function Simulator({
                 setItem(id);
                 setIds([]);
                 setDemo(false);
-                setInput(defaults);
+                setInput((previous) => ({ ...defaults, trees: previous.trees }));
               }}
             />
-            <p>
-              Catalog rarity {demo ? '—' : fmt(item?.rarity)} · Bare fist hits {demo ? '—' : fmt(item?.hits)}{' '}
-              · Expected results use manual calibration.{' '}
-              {!demo && item?.mechanicsSource && <a href={item.mechanicsSource}>Mechanics source</a>}
-            </p>
+            <label>
+              Planted trees
+              <input
+                type="number"
+                min="0"
+                max="1000000"
+                step="1"
+                value={input.trees}
+                onChange={(e) => change('trees', e.target.value === '' ? 0 : e.target.valueAsNumber)}
+              />
+            </label>
+            {!demo && (
+              <div className="stack">
+                <p>
+                  {automatic.tier} · Rarity {fmt(data.rarity)} · {fmt(data.hits)} effective hits ·{' '}
+                  {automatic.maxFruit === undefined
+                    ? 'Harvest maximum unknown'
+                    : 'Up to ' + automatic.maxFruit + ' blocks per tree before buffs'}
+                  . <a href={item?.fruitSource ?? item?.farmabilitySource ?? farmingGuide}>Harvest source</a>
+                </p>
+                {automatic.maxFruit !== undefined &&
+                  automatic.tier !== 'Conflicting farmability sources' &&
+                  input.trees > 0 && (
+                    <p>
+                      Base harvest range {fmt(input.trees)}–{fmt(input.trees * automatic.maxFruit)} blocks
+                      before gear.
+                    </p>
+                  )}
+                <p>
+                  Replant {fmt(data.target)} trees · Capacity {fmt(data.capacity)} · {fmt(data.loose)} loose
+                  blocks in the break pool.
+                </p>
+                {plots?.mixedProfiles && (
+                  <p>
+                    The selected plots have different loadouts. This plan uses the first plot’s loadout for
+                    the combined session.
+                  </p>
+                )}
+                <label className="inline">
+                  <input
+                    type="checkbox"
+                    checked={community}
+                    onChange={(e) => setCommunity(e.target.checked)}
+                  />
+                  Use community planning estimates when available
+                </label>
+                {!!automatic.estimatedFields.length && (
+                  <small>
+                    Community estimates used for {automatic.estimatedFields.join(', ')}.{' '}
+                    <a href={communityRatesSource}>Model source</a>
+                  </small>
+                )}
+              </div>
+            )}
             {!!state.plots.length && (
               <label>
                 Load plots for the same item (Ctrl or Shift to select several)
@@ -427,6 +474,21 @@ export function Simulator({
                   {label}
                 </label>
               ))}
+              {(['farmer', 'builder'] as const).map((role) => (
+                <label key={role}>
+                  {role === 'farmer' ? 'Farmer role' : 'Builder role'}
+                  <span className="picker-select">
+                    <EquipmentIcon id={role} decorative />
+                    <select value={input[role] ?? 0} onChange={(e) => change(role, Number(e.target.value))}>
+                      {Array.from({ length: 11 }, (_, level) => (
+                        <option value={level} key={level}>
+                          {level === 0 ? 'Off' : 'Level ' + level}
+                        </option>
+                      ))}
+                    </select>
+                  </span>
+                </label>
+              ))}
             </div>
             {input.ances !== undefined && (
               <p>
@@ -451,7 +513,7 @@ export function Simulator({
             </details>
           </section>
           {groups.map((group, index) => (
-            <details key={group.title} className="panel" open={index === 0 ? true : undefined}>
+            <details key={group.title} className="panel">
               <summary>{group.title}</summary>
               <div className="form-grid">
                 {group.fields.map(([key, label]) => (
@@ -462,16 +524,15 @@ export function Simulator({
                       step="any"
                       min="0"
                       value={typeof input[key] === 'number' ? input[key] : ''}
-                      placeholder={typeof data[key] === 'number' ? String(data[key]) : '—'}
+                      placeholder={
+                        typeof (data[key] ?? neutral[key]) === 'number'
+                          ? String(data[key] ?? neutral[key])
+                          : key === 'fuelCap' || key === 'foodCap' || key === 'initialBreakLimit'
+                            ? 'Automatic'
+                            : 'Unknown'
+                      }
                       onChange={(e) =>
-                        change(
-                          key,
-                          e.target.value === ''
-                            ? required.has(key)
-                              ? 0
-                              : undefined
-                            : e.target.valueAsNumber,
-                        )
+                        change(key, e.target.value === '' ? undefined : e.target.valueAsNumber)
                       }
                     />
                   </label>
@@ -615,7 +676,15 @@ export function Simulator({
       </div>
       <section className="panel stack">
         <h2>Compare consumables and saved scenarios</h2>
-        <p>Consumable comparisons use the same timed return calibration for Songpyeon and Lucky Clover.</p>
+        <label>
+          <input
+            type="checkbox"
+            checked={compareConsumables}
+            onChange={(e) => setCompareConsumables(e.target.checked)}
+          />{' '}
+          Calculate consumable comparisons
+        </label>
+        {compareConsumables && <p>Songpyeon and Lucky Clover use the same timed block return calibration.</p>}
         <div className="table-wrap">
           <table>
             <thead>

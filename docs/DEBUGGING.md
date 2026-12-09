@@ -7,6 +7,7 @@
 | Tabs, navigation, notifications | [Dashboard](../src/features/dashboard.tsx) |
 | Farm, collection, market, simulator, or history screens | [Feature screens](../src/features/) |
 | Calculator field labels, defaults, or result rows | [Simulator fields](../src/features/simulator-fields.ts) |
+| How item stats, farm capacity, and saved prices fill calculator fields | [Cycle defaults](../src/domain/cycle-defaults.ts) |
 | Seed recovery, equipment effects, or timing | [Cycle engine](../src/domain/cycle.ts) and its tests |
 | Recipes or grow-time dependencies | [Massing planner](../src/domain/massing.ts) |
 | Valuation and farm projections | [Prices](../src/domain/prices.ts) and [portfolio](../src/domain/portfolio.ts) |

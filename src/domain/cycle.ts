@@ -3,7 +3,7 @@ import { count, quantity } from '@/domain/model';
 
 const probability = z.number().min(0).max(1);
 const recovery = z.number().min(0).lt(1);
-export const mechanicsVersion = 'cycle-2026-12-09.1';
+export const mechanicsVersion = 'cycle-2026-12-10.1';
 const wiki = 'https://growtopiawiki.com/w/';
 export const builderRates = [0, 0, 0.005, 0.005, 0.01, 0.01, 0.015, 0.015, 0.02, 0.02, 0.03] as const;
 export const ancestralRates = [0.05, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1] as const;
@@ -309,11 +309,12 @@ export function project(input: CycleInput) {
   const i = cycleSchema.parse(input);
   const warnings: string[] = [];
   const eligible = i.rarity !== undefined && i.rarity < 100;
+  const fuelUnknown = i.trees > 0 && i.fuel && i.fuelCap !== 0 && i.rarity === undefined;
   const harvestUnknown =
     i.trees > 0 &&
     (i.fruit === undefined ||
-      i.direct === undefined ||
-      ((i.fuel || i.dcs) && i.rarity === undefined) ||
+      fuelUnknown ||
+      (i.dcs && i.rarity === undefined) ||
       (eligible && i.dcs && i.dcsQuantity === undefined && i.harvestCombined === undefined) ||
       (eligible && i.fuel && i.fuelCap !== 0 && i.dcs && i.harvestCombined === undefined));
   const fuelUsed = i.fuel && eligible ? cappedFuel(i.trees, 0.1, i.fuelCap) : 0;
@@ -329,6 +330,7 @@ export function project(input: CycleInput) {
     i.trees === 0 ? 0 : harvestUnknown ? undefined : i.trees * (i.fruit ?? 0) + (harvestExtra ?? 0);
   const direct = i.trees === 0 ? 0 : i.direct === undefined ? undefined : i.direct * i.trees;
   if (harvestUnknown) warnings.push('Harvest mechanics or stacking need calibration.');
+  if (direct === undefined) warnings.push('Direct seed chance is unknown.');
   if (i.fuel && eligible)
     warnings.push('Fuel estimate assumes independent activations and baseline fruit on each proc.');
   const pool = harvested === undefined ? undefined : harvested + i.loose;
@@ -358,6 +360,10 @@ export function project(input: CycleInput) {
   if (i.farmer > 1)
     warnings.push(
       'Green Thumb can grant gems and special drops. Enter measured equipped gems per tree to value them.',
+    );
+  if (i.food === 'clover')
+    warnings.push(
+      'Automatic gem rates exclude the Lucky Clover gem bonus. Use a measured session average to include it.',
     );
   const buffed = i.food === 'none' ? base : i.foodReturn;
   const seconds = breakSeconds(i);
@@ -423,19 +429,19 @@ export function project(input: CycleInput) {
   const fuelBuy = Math.max(0, Math.ceil(fuelUsed) - i.fuelOwned),
     foodBuy = Math.max(0, food - i.foodOwned);
   const profitUnknown = needsFood && total === undefined;
-  const fuelCost = i.fuel && i.trees > 0 && i.rarity === undefined ? undefined : charge(fuelUsed, i.fuelAsk);
+  const fuelCost = fuelUnknown ? undefined : charge(fuelUsed, i.fuelAsk);
   const foodCost = profitUnknown ? undefined : charge(food, i.foodAsk);
   const replacement = net === undefined ? undefined : charge(Math.max(0, -net), i.seedAsk);
   const guildExpense = i.guild && i.guildSeconds !== 0 ? i.guildCost : 0;
   const consumables = sum(fuelCost, foodCost, guildExpense);
-  const gems = sum(
-    i.trees === 0 ? 0 : i.harvestGems === undefined ? undefined : i.trees * i.harvestGems,
-    total === 0 ? 0 : total === undefined || i.breakGems === undefined ? undefined : total * i.breakGems,
-  );
+  const harvestGems = i.trees === 0 ? 0 : i.harvestGems === undefined ? undefined : i.trees * i.harvestGems;
+  const breakGems =
+    total === 0 ? 0 : total === undefined || i.breakGems === undefined ? undefined : total * i.breakGems;
+  const gems = sum(harvestGems, breakGems);
   const gross = sum(
     net === undefined ? undefined : charge(Math.max(0, net), i.seedBid),
     charge(i.sell, i.blockBid),
-    i.gemBid === undefined ? 0 : gems === undefined ? undefined : charge(gems, i.gemBid),
+    !i.gemBid ? 0 : gems === undefined ? undefined : charge(gems, i.gemBid),
   );
   const expenses = sum(replacement, consumables, i.otherCost);
   const profit = gross === undefined || expenses === undefined ? undefined : gross - expenses;
@@ -465,11 +471,11 @@ export function project(input: CycleInput) {
     net,
     retention: i.target && recovered !== undefined ? recovered / i.target : undefined,
     buy,
-    fuelUsed,
-    fuelBuy,
-    food,
-    foodBuy,
-    covered,
+    fuelUsed: fuelUnknown ? undefined : fuelUsed,
+    fuelBuy: fuelUnknown ? undefined : fuelBuy,
+    food: profitUnknown ? undefined : food,
+    foodBuy: profitUnknown ? undefined : foodBuy,
+    covered: profitUnknown ? undefined : covered,
     schedule,
     fuelCost,
     foodCost,
@@ -480,6 +486,8 @@ export function project(input: CycleInput) {
     expenses,
     profit,
     cash: gross === undefined || cashExpense === undefined ? undefined : gross - cashExpense,
+    harvestGems,
+    breakGems,
     gems,
     active,
     harvestTime,

@@ -1,4 +1,5 @@
 import { project } from '@/domain/cycle';
+import { resolveCycleDraft } from '@/domain/cycle-defaults';
 import { profileInputs, type State } from '@/domain/model';
 import { quoteIndex } from '@/domain/prices';
 
@@ -14,27 +15,28 @@ export function farmProjections(state: State) {
       world = worlds.get(p.worldId);
     const inputs = profileInputs(p.profileId ? profiles.get(p.profileId) : undefined, p.itemId);
     const result = () => {
-      if (!inputs || !item || !world) return;
+      if (!item || !world) return;
       try {
-        return project({
-          rarity: item.rarity,
-          hits:
-            inputs.tool === 'pickaxe'
-              ? item.pickaxeHits
-              : !inputs.tool || inputs.tool === 'fist'
-                ? item.hits
-                : undefined,
-          growSeconds: item.growSeconds,
-          seedBid: prices(p.itemId, 'seed', 'bid')?.wl,
-          seedAsk: prices(p.itemId, 'seed', 'ask')?.wl,
-          blockBid: prices(p.itemId, 'block', 'bid')?.wl,
-          fuelAsk: prices('fuel', 'consumable', 'ask')?.wl,
-          foodAsk: typeof inputs.food === 'string' ? prices(inputs.food, 'consumable', 'ask')?.wl : undefined,
-          ...inputs,
-          trees: p.trees,
-          target: p.trees,
-          capacity: world.capacity - (used.get(p.worldId) ?? 0) + p.trees,
-        });
+        const resolved = resolveCycleDraft(
+          {
+            ...inputs,
+            trees: p.trees,
+            capacity: world.capacity - (used.get(p.worldId) ?? 0) + p.trees,
+          },
+          {
+            item,
+            community: true,
+            quotes: {
+              seedBid: prices(p.itemId, 'seed', 'bid')?.wl,
+              seedAsk: prices(p.itemId, 'seed', 'ask')?.wl,
+              blockBid: prices(p.itemId, 'block', 'bid')?.wl,
+              fuelAsk: prices('fuel', 'consumable', 'ask')?.wl,
+              foodAsk:
+                typeof inputs?.food === 'string' ? prices(inputs.food, 'consumable', 'ask')?.wl : undefined,
+            },
+          },
+        );
+        return project(resolved.input);
       } catch {
         return;
       }

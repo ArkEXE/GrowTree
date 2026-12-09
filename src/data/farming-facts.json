@@ -1,0 +1,5997 @@
+{
+  "3d glasses": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Blue_Glass_Block"
+  },
+  "achievement block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wood_Block"
+  },
+  "acid": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Acid",
+    "rarity": 35,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Plumbing"
+  },
+  "acid-washed skinny jeans": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Acid"
+  },
+  "action hero stubble": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Tiger_Block"
+  },
+  "adventure barrier": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Adventure_Barrier",
+    "rarity": 52,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wood_Block"
+  },
+  "adventure checkpoint": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Adventure_Checkpoint",
+    "rarity": 45,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Happy_Joy_Plaque"
+  },
+  "adventure idol gate": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
+  },
+  "adventure item - banana": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Prehistoric_Palm"
+  },
+  "adventure item - crystal goblet": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Fishbowl"
+  },
+  "adventure item - golden idol": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Golden_Block"
+  },
+  "adventure item - key": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Jail_Door"
+  },
+  "adventure item - rope": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Velvet_Rope"
+  },
+  "adventure item - torch": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Fireplace"
+  },
+  "adventure rope piton": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Climbing_Wall"
+  },
+  "adventure tomb gate": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Adventure_Tomb_Gate",
+    "rarity": 49,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Ruined_Sign"
+  },
+  "adventure's end": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Adventure_Checkpoint"
+  },
+  "afro": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Bush"
+  },
+  "air conditioner": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Air_Conditioner",
+    "rarity": 54,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Solar_Panel"
+  },
+  "air duct": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Air_Duct",
+    "rarity": 15,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Grey_Block"
+  },
+  "air robinsons": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Race_End_Flag"
+  },
+  "air vent": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Air_Vent",
+    "rarity": 21,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Window"
+  },
+  "alien block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Alien_Block",
+    "rarity": 22,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Green_Block"
+  },
+  "amber glass": {
+    "hits": 2,
+    "pickaxeHits": 2,
+    "regenerationSeconds": 1,
+    "mechanicsSource": "https://growtopiawiki.com/w/Amber_Glass",
+    "rarity": 3,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Pane"
+  },
+  "amphora": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Amphora",
+    "rarity": 28,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Barrel"
+  },
+  "ancient block": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Ancient_Block",
+    "rarity": 21,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mini_Blocks"
+  },
+  "ancient stone gate": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Ancient_Stone_Gate",
+    "rarity": 17,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sandstone_Wall"
+  },
+  "angel hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Blueberry"
+  },
+  "antidote": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Blueberry"
+  },
+  "antler hat": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Das_Red_Balloon"
+  },
+  "apple": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Apple",
+    "rarity": 19,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Blueberry"
+  },
+  "apron": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Checker_Wallpaper"
+  },
+  "aqua block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Aqua_Block",
+    "rarity": 5,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Pane"
+  },
+  "aqua cave crystal": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Aqua_Cave_Crystal",
+    "rarity": 10
+  },
+  "aqua hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Aqua_Flower_Block"
+  },
+  "aqua wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Aqua_Wallpaper",
+    "rarity": 43,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Aqua_Block"
+  },
+  "arrow placard": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Arrow_Placard",
+    "rarity": 17,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pointy_Sign"
+  },
+  "art deco block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grey_Block"
+  },
+  "art wall": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Magic_Bacon_Wallpaper"
+  },
+  "asbestos boots": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
+  },
+  "asteroid": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Seagull"
+  },
+  "astronaut pack": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Super_Crate_Box"
+  },
+  "audio gear": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mega_Rock_Speaker"
+  },
+  "audio rack": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steam_Crossover"
+  },
+  "autumn leaf block": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Autumn_Leaf_Block",
+    "rarity": 25,
+    "ordinaryBreakEstimate": true
+  },
+  "autumn viney block": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Autumn_Viney_Block",
+    "rarity": 14,
+    "ordinaryBreakEstimate": true
+  },
+  "autumn viney wallpaper": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Autumn_Viney_Wallpaper",
+    "rarity": 14,
+    "ordinaryBreakEstimate": true
+  },
+  "axolotl hoodie": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Pink_Block"
+  },
+  "backpack": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Super_Crate_Box"
+  },
+  "backwards ballcap": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Platform"
+  },
+  "balloon arch": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Das_Red_Balloon"
+  },
+  "baneful mask": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/The_Darkness"
+  },
+  "barky's mask": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Barrel"
+  },
+  "barn block": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Barn_Block",
+    "rarity": 7,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Super_Crate_Box"
+  },
+  "barn door": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Barn_Door",
+    "rarity": 9,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Door"
+  },
+  "barrel": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Barrel",
+    "rarity": 11,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Super_Crate_Box"
+  },
+  "baseball bat": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/House_Entrance"
+  },
+  "baseball cap": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Bush"
+  },
+  "basketball hoop": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Streetlamp"
+  },
+  "bathtub": {
+    "hits": 15,
+    "pickaxeHits": 12,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bathtub",
+    "rarity": 13,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Toilet"
+  },
+  "battle leash": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Gem_Sign"
+  },
+  "battle pet cage": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steam_Door"
+  },
+  "bauble buntings": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Space_Connector"
+  },
+  "beanbag": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 1,
+    "mechanicsSource": "https://growtopiawiki.com/w/Beanbag",
+    "rarity": 55,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Couch"
+  },
+  "bed": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bed",
+    "rarity": 14,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mushroom"
+  },
+  "bee hair pin": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Path_Marker"
+  },
+  "beehive": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Beehive",
+    "rarity": 52,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Orange_Flower_Block"
+  },
+  "big glasses": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Window"
+  },
+  "big goofy teeth": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Ancient_Stone_Gate"
+  },
+  "big old down arrow": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Big_Old_Down_Arrow",
+    "rarity": 13,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Devil_Horns"
+  },
+  "big old sideways arrow": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Big_Old_Sideways_Arrow",
+    "rarity": 13,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pointy_Sign"
+  },
+  "big old up arrow": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Big_Old_Up_Arrow",
+    "rarity": 22,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pointy_Sign"
+  },
+  "biker stache": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grass"
+  },
+  "biohazard sign": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Biohazard_Sign",
+    "rarity": 14,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Danger_Sign"
+  },
+  "black beret": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Jellyfish"
+  },
+  "black block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Black_Block",
+    "rarity": 4,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Cave_Background"
+  },
+  "black braids": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Purple_Block"
+  },
+  "black espadrille": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Platform"
+  },
+  "black eye drops": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/The_Darkness"
+  },
+  "black hair dye": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/The_Darkness"
+  },
+  "black pants": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Door"
+  },
+  "black wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Black_Wallpaper",
+    "rarity": 42,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Black_Block"
+  },
+  "black-rimmed glasses": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Pane"
+  },
+  "blackrock wall": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Blackrock_Wall",
+    "rarity": 42,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Lava_Rock"
+  },
+  "blonde bombshell": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
+  },
+  "blue block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Blue_Block",
+    "rarity": 15,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Blueberry"
+  },
+  "blue eye drops": {
+    "hits": 1,
+    "pickaxeHits": 1,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Blue_Eye_Drops",
+    "rarity": 47,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Eye_Cleaning_Solution"
+  },
+  "blue glass block": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Blue_Glass_Block",
+    "rarity": 22,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Block"
+  },
+  "blue hair dye": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Blue_Hair_Dye",
+    "rarity": 44,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Shampoo"
+  },
+  "blue hardhat": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Beehive"
+  },
+  "blue headband": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Golden_Halo"
+  },
+  "blue mailbox": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mailbox"
+  },
+  "blue portal": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/High_Tech_Block"
+  },
+  "blue royal wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Blue_Royal_Wallpaper",
+    "rarity": 30,
+    "ordinaryBreakEstimate": true
+  },
+  "blue skirt": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Blue_Block"
+  },
+  "blue star shoes": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Blue_Star_Wallpaper"
+  },
+  "blue star wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Blue_Star_Wallpaper",
+    "rarity": 18,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Amber_Glass"
+  },
+  "blue wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Blue_Wallpaper",
+    "rarity": 53,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Magic_Bacon_Wallpaper"
+  },
+  "blue wristband": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Blueberry"
+  },
+  "blueberry": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Blueberry",
+    "rarity": 12,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mushroom"
+  },
+  "blueberry pie": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Blueberry"
+  },
+  "bookcase": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bookcase",
+    "rarity": 42,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rainbow_Block"
+  },
+  "boombox": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Boombox",
+    "rarity": 39,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Black_Block"
+  },
+  "boots": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "boulder": {
+    "hits": 9,
+    "pickaxeHits": 7,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Boulder",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "bountiful bamboo background": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bountiful_Bamboo_Background",
+    "rarity": 15,
+    "ordinaryBreakEstimate": true
+  },
+  "bountiful bamboo ladder": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bountiful_Bamboo_Ladder",
+    "rarity": 42
+  },
+  "bountiful bamboo platform": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bountiful_Bamboo_Platform",
+    "rarity": 25
+  },
+  "bountiful bamboo spikes": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bountiful_Bamboo_Spikes",
+    "rarity": 58
+  },
+  "bountiful climbing hydrangea lattice": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bountiful_Climbing_Hydrangea_Lattice",
+    "rarity": 20
+  },
+  "bountiful corpse flower": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bountiful_Corpse_Flower",
+    "rarity": 42,
+    "ordinaryBreakEstimate": true
+  },
+  "bountiful flowering garland": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bountiful_Flowering_Garland",
+    "rarity": 31,
+    "ordinaryBreakEstimate": true
+  },
+  "bountiful flowering lattice": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bountiful_Flowering_Lattice",
+    "rarity": 10,
+    "ordinaryBreakEstimate": true
+  },
+  "bountiful growtopian-eating looming plant": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bountiful_Growtopian-Eating_Looming_Plant",
+    "rarity": 68,
+    "ordinaryBreakEstimate": true
+  },
+  "bountiful jungle temple": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bountiful_Jungle_Temple",
+    "rarity": 12,
+    "ordinaryBreakEstimate": true
+  },
+  "bountiful jungle temple background": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bountiful_Jungle_Temple_Background",
+    "rarity": 22,
+    "ordinaryBreakEstimate": true
+  },
+  "bountiful jungle temple door": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bountiful_Jungle_Temple_Door",
+    "rarity": 32
+  },
+  "bountiful jungle temple pillar": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bountiful_Jungle_Temple_Pillar",
+    "rarity": 55,
+    "ordinaryBreakEstimate": true
+  },
+  "bountiful lattice fence": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bountiful_Lattice_Fence",
+    "rarity": 47,
+    "ordinaryBreakEstimate": true
+  },
+  "bountiful monkshood": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bountiful_Monkshood",
+    "rarity": 30
+  },
+  "bountiful white doll's eyes": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bountiful_White_Doll%27s_Eyes",
+    "rarity": 19
+  },
+  "braided hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Brown_Block"
+  },
+  "brainwave capacitor": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
+  },
+  "brick background": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Brick_Background",
+    "rarity": 7,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Bricks"
+  },
+  "bricks": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bricks",
+    "rarity": 3,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 12,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "bridal veil": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/White_Block"
+  },
+  "briefcase": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Stripey_Wallpaper"
+  },
+  "brown block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Brown_Block",
+    "rarity": 4,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Dirt"
+  },
+  "brown hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dirt"
+  },
+  "brown shoes": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cave_Background"
+  },
+  "brown wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Brown_Wallpaper",
+    "rarity": 42,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Brown_Block"
+  },
+  "bubble gum": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bubble_Gum",
+    "rarity": 23,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Pink_Block"
+  },
+  "bubble wrap": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 1,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bubble_Wrap",
+    "rarity": 14,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Blueberry"
+  },
+  "buckskin hood": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rock_Platform"
+  },
+  "buckskin jacket": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Barrel"
+  },
+  "buckskin pants": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Brown_Block"
+  },
+  "bulletin board": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Chalkboard"
+  },
+  "bunny ears": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Polka_Dot_Block"
+  },
+  "bunny mask": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Flowery_Wallpaper"
+  },
+  "bunny tail": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Bush"
+  },
+  "burglar mask": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cave_Background"
+  },
+  "bush": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Bush",
+    "rarity": 9,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rose"
+  },
+  "bushy beard": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Bush"
+  },
+  "butterfly hair pin": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Path_Marker"
+  },
+  "buzz cut hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Black_Block"
+  },
+  "cactus": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Cactus",
+    "rarity": 17,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Bush"
+  },
+  "cactus pot block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cactus"
+  },
+  "camo pants": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cliffside"
+  },
+  "campfire": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Fireplace"
+  },
+  "candy cane block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/White_Block"
+  },
+  "candy cane fence": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wrought-Iron_Fence"
+  },
+  "candy cane platform": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rock_Platform"
+  },
+  "candy cane streetlamp": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Streetlamp"
+  },
+  "candy jar": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Block"
+  },
+  "cannon": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Cannon",
+    "rarity": 50,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Black_Block"
+  },
+  "card block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Das_Red_Balloon"
+  },
+  "cardboard box": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Happy_Joy_Plaque"
+  },
+  "cardboard egg": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Igneous_Rock"
+  },
+  "cargo shorts": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wood_Block"
+  },
+  "carrot pants": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Orange_Stuff"
+  },
+  "cash register": {
+    "hits": 12,
+    "pickaxeHits": 9,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Cash_Register",
+    "rarity": 52,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Military_Radio"
+  },
+  "cave background": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Cave_Background",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "cave column": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Cave_Column",
+    "rarity": 2,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Cave_Background"
+  },
+  "cave dirt": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Cave_Dirt",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "cave entrance": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Cave_Entrance",
+    "rarity": 44,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cliffside"
+  },
+  "cave platform": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cave_Column"
+  },
+  "caveman club": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sequoia_Tree"
+  },
+  "cavewoman hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wheat"
+  },
+  "ceramic tile": {
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Toilet"
+  },
+  "chalkboard": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Chalkboard",
+    "rarity": 52,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Painting:_Yerfdog"
+  },
+  "chandelier": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Chandelier",
+    "rarity": 87,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Fireplace"
+  },
+  "checker wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Checker_Wallpaper",
+    "rarity": 11,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Window"
+  },
+  "checkered dress": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Checker_Wallpaper"
+  },
+  "checkered espadrille": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Platform"
+  },
+  "checkered pajamas": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Checker_Wallpaper"
+  },
+  "checkpoint": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Checkpoint",
+    "rarity": 42,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cloudstone_Block"
+  },
+  "chef hat": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mushroom"
+  },
+  "chemsynth solvent": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Shampoo"
+  },
+  "chemsynth tank": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Ghost_Jar"
+  },
+  "cherry": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Cherry",
+    "rarity": 23,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Blueberry"
+  },
+  "chicken": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Chicken",
+    "rarity": 58,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Clouds"
+  },
+  "chocolate cherry block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cherry"
+  },
+  "chocolate orange block": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Chocolate_Orange_Block",
+    "rarity": 35,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Orange"
+  },
+  "chocolate swirl block": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Chocolate_Swirl_Block",
+    "rarity": 60,
+    "ordinaryBreakEstimate": true
+  },
+  "cigar": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Lava_Rock"
+  },
+  "circus teeth": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dragon_Gate"
+  },
+  "clapboard": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Checker_Wallpaper"
+  },
+  "cliffs of moher": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cliffside"
+  },
+  "cliffside": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Cliffside",
+    "rarity": 4,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rock_Background"
+  },
+  "climbing boots": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Stalactite"
+  },
+  "climbing rocks": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Climbing_Wall"
+  },
+  "climbing vine": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Climbing_Vine",
+    "rarity": 30,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Staircase"
+  },
+  "climbing wall": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Climbing_Wall",
+    "rarity": 32,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cave_Column"
+  },
+  "clouds": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Clouds",
+    "rarity": 35,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Block"
+  },
+  "clouds background": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Clouds_Background",
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Clouds"
+  },
+  "clouds wallpaper": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Clouds_Background"
+  },
+  "cloudstone block": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Cloudstone_Block",
+    "rarity": 28,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Aqua_Block"
+  },
+  "clown nose": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Happy_Joy_Plaque"
+  },
+  "clown pants": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Happy_Joy_Plaque"
+  },
+  "clown shoes": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Block"
+  },
+  "cobblestone block": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Cobblestone_Block",
+    "ordinaryBreakEstimate": true
+  },
+  "coffee maker": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Exclamation_Sign"
+  },
+  "combat vest": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Green_Wallpaper"
+  },
+  "comet pants": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Puzzle_Brick"
+  },
+  "comet shirt": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/For_Sale_Sign"
+  },
+  "command - basic shot": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Exclamation_Sign"
+  },
+  "command - improved shot": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Boombox"
+  },
+  "command - long shot": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Exclamation_Sign"
+  },
+  "command - move": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pointy_Sign"
+  },
+  "compu panel": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/High_Tech_Block"
+  },
+  "copper plumbing": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Copper_Plumbing",
+    "rarity": 27,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Orange_Block"
+  },
+  "coral": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Coral",
+    "rarity": 22,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Ocean_Rock"
+  },
+  "corn": {
+    "hits": 2,
+    "pickaxeHits": 2,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Corn",
+    "rarity": 56,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mini_Blocks"
+  },
+  "corset": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Aqua_Block"
+  },
+  "cosmic hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Green_Flower_Block"
+  },
+  "cosmic mustache": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Twisted_Spikes"
+  },
+  "cosmic skirt": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Hanging_Guytrap"
+  },
+  "cottage doorway": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Green_Block"
+  },
+  "couch": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Couch",
+    "rarity": 41,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Stripey_Wallpaper"
+  },
+  "cow": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Brown_Block"
+  },
+  "cow cube": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Barn_Door"
+  },
+  "cowboy hat": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sand"
+  },
+  "crappy sign": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Crappy_Sign",
+    "rarity": 3,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Door"
+  },
+  "crazy purple hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sheet_Music:_Sharp_Bass"
+  },
+  "crimson eagle wings": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Blue_Wallpaper"
+  },
+  "crowded stadium": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Orange_Flower_Block"
+  },
+  "curly hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Stone_Wall"
+  },
+  "cutaway building": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Cutaway_Building",
+    "rarity": 23,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Tenement_Building"
+  },
+  "cutting board": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Cutting_Board",
+    "rarity": 28,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Table"
+  },
+  "cuzco wall mount": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Cuzco_Wall_Mount",
+    "rarity": 18,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dungeon_Door"
+  },
+  "cybernetic arm": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steel_Girder"
+  },
+  "cyclopean visor": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Window"
+  },
+  "daisy": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Daisy",
+    "rarity": 3,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grass"
+  },
+  "dame's fedora": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Poppy"
+  },
+  "danger sign": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Danger_Sign",
+    "rarity": 5,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pointy_Sign"
+  },
+  "dark aqua block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dark_Aqua_Block",
+    "rarity": 12,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Grimstone"
+  },
+  "dark aqua wallpaper": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Aqua_Wallpaper"
+  },
+  "dark blue block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dark_Blue_Block",
+    "rarity": 22,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Grimstone"
+  },
+  "dark blue wallpaper": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Blackrock_Wall"
+  },
+  "dark brown block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dark_Brown_Block",
+    "rarity": 11,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Grimstone"
+  },
+  "dark brown wallpaper": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Brown_Wallpaper"
+  },
+  "dark cave background": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dark_Cave_Background",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "dark green block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dark_Green_Block",
+    "rarity": 12,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Grimstone"
+  },
+  "dark green wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dark_Green_Wallpaper",
+    "rarity": 54,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Green_Block"
+  },
+  "dark grey block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dark_Grey_Block",
+    "rarity": 11,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Grimstone"
+  },
+  "dark grey wallpaper": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grey_Wallpaper"
+  },
+  "dark orange block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dark_Orange_Block",
+    "rarity": 16,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Orange_Block"
+  },
+  "dark orange wallpaper": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Orange_Wallpaper"
+  },
+  "dark purple block": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dark_Purple_Block",
+    "rarity": 26,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Grimstone"
+  },
+  "dark purple wallpaper": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Purple_Wallpaper"
+  },
+  "dark red block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dark_Red_Block",
+    "rarity": 11,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Block"
+  },
+  "dark red wallpaper": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Wallpaper"
+  },
+  "dark walnut block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Brown_Block"
+  },
+  "dark walnut ladders": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Starship_Deck_Ladders"
+  },
+  "dark walnut wall": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Wood_Wall"
+  },
+  "dark yellow block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dark_Yellow_Block",
+    "rarity": 13,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
+  },
+  "dark yellow wallpaper": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Wallpaper"
+  },
+  "das red balloon": {
+    "hits": 2,
+    "pickaxeHits": 2,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Das_Red_Balloon",
+    "rarity": 18,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Block"
+  },
+  "date": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Palm_Tree"
+  },
+  "death spikes": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Death_Spikes",
+    "rarity": 8,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Danger_Sign"
+  },
+  "deep rock": {
+    "hits": 9,
+    "pickaxeHits": 7,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Deep_Rock",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "deep sand": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Deep_Sand",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "devil horns": {
+    "hits": 2,
+    "pickaxeHits": 2,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Devil_Horns",
+    "rarity": 9,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Lava"
+  },
+  "diamond ring": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Golden_Block"
+  },
+  "dice block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grey_Block"
+  },
+  "dinosaur wallpaper": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Green_Wallpaper"
+  },
+  "director's chair": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Director%27s_Chair",
+    "rarity": 64,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Chair"
+  },
+  "dirt": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dirt",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "disco ball": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Disco_Ball",
+    "rarity": 45,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Window"
+  },
+  "disguise glasses": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Window"
+  },
+  "display block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Display_Box"
+  },
+  "display box": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Display_Box",
+    "rarity": 45,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Block"
+  },
+  "display shelf": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Bookcase"
+  },
+  "diving bell": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Fishbowl"
+  },
+  "diving board": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Diving_Board",
+    "rarity": 22,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Platform"
+  },
+  "diving board support": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Stage_Support"
+  },
+  "donation box": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Purple_Block"
+  },
+  "door": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Door",
+    "rarity": 2,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dirt"
+  },
+  "dotted dress": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Royal_Wallpaper"
+  },
+  "dragon gate": {
+    "hits": 15,
+    "pickaxeHits": 12,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dragon_Gate",
+    "rarity": 57,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Venus_Guytrap"
+  },
+  "draped filigreed jade block": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Draped_Filigreed_Jade_Block",
+    "rarity": 44,
+    "ordinaryBreakEstimate": true
+  },
+  "dreamstone block": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dreamstone_Block",
+    "rarity": 23,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Orange_Block"
+  },
+  "dress with smock": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Stripey_Wallpaper"
+  },
+  "dresser": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dresser",
+    "rarity": 14,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Table"
+  },
+  "drumkit": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Drumkit",
+    "rarity": 59,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Toxic_Waste_Barrel"
+  },
+  "ducky pajama pants": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rubber_Ducky"
+  },
+  "ducky pajama top": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cloudstone_Block"
+  },
+  "dungeon door": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dungeon_Door",
+    "rarity": 8,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Door"
+  },
+  "dwarven background": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dwarven_Background",
+    "rarity": 41,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Magic_Infused_Stone_Background"
+  },
+  "dwarven column": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Magic_Infused_Stone"
+  },
+  "dwarven wall": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Dwarven_Wall",
+    "rarity": 24,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Magic_Infused_Stone"
+  },
+  "e-z cook oven": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Pink_Block"
+  },
+  "easter deggcorations": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Wallpaper"
+  },
+  "easter island head": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Granite_Block"
+  },
+  "egg shell spikes": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Egg_Shell_Spikes",
+    "rarity": 9,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Death_Spikes"
+  },
+  "egg wallpaper": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Royal_Wallpaper"
+  },
+  "elvish longbow": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Ladder"
+  },
+  "emerald block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Acid"
+  },
+  "emerald necklace": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Climbing_Vine"
+  },
+  "eternal rose": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rose"
+  },
+  "evil brick background": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Evil_Brick_Background",
+    "rarity": 47,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Evil_Bricks"
+  },
+  "evil bricks": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Evil_Bricks",
+    "rarity": 5,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Lava"
+  },
+  "exclamation sign": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Exclamation_Sign",
+    "rarity": 9,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Barn_Block"
+  },
+  "explorer's shovel": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pencil"
+  },
+  "eye cleaning solution": {
+    "hits": 1,
+    "pickaxeHits": 1,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Eye_Cleaning_Solution",
+    "rarity": 25,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Aqua_Cave_Crystal"
+  },
+  "eyepatch": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cannon"
+  },
+  "face bandana": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Blue_Block"
+  },
+  "fairy bread block": {
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Wheat"
+  },
+  "fairy crown": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grass"
+  },
+  "fairy dress": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Aqua_Block"
+  },
+  "fairy skirt": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Daisy"
+  },
+  "fairy slippers": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Poppy"
+  },
+  "fairy wand": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wood_Block"
+  },
+  "fairy wings": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Flowery_Wallpaper"
+  },
+  "farmgirl hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Poppy"
+  },
+  "fashion purse": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cave_Entrance"
+  },
+  "fashionable dress": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Marquee_Block"
+  },
+  "fc jersey": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Red_Block"
+  },
+  "fedora": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Black_Block"
+  },
+  "fertile soil block": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Fertile_Soil_Block",
+    "rarity": 10,
+    "ordinaryBreakEstimate": true
+  },
+  "festivus pole": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Platform"
+  },
+  "fez": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Window_Curtains"
+  },
+  "field grass": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grass"
+  },
+  "filigreed jade block": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Filigreed_Jade_Block",
+    "rarity": 34,
+    "ordinaryBreakEstimate": true
+  },
+  "fire escape": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steel_Girder"
+  },
+  "fire hose": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Toilet"
+  },
+  "fire hydrant": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Fire_Hydrant",
+    "rarity": 54,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Water_Bucket"
+  },
+  "fire superpower card": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Block"
+  },
+  "firefighter boots": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Black_Wallpaper"
+  },
+  "firefighter helmet - yellow": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Orange_Block"
+  },
+  "firefighter jacket - yellow": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Orange_Block"
+  },
+  "firefighter pants - yellow": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Orange_Block"
+  },
+  "fireplace": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Fireplace",
+    "rarity": 46,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Evil_Bricks"
+  },
+  "fish medicine": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Lemon"
+  },
+  "fish tank": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Fish_Tank",
+    "rarity": 42,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Pane"
+  },
+  "fishbowl": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Fishbowl",
+    "rarity": 40,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Window"
+  },
+  "fishing rod": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sequoia_Tree"
+  },
+  "fishnet stockings": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/The_Darkness"
+  },
+  "flapper dress": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Lava"
+  },
+  "flapper headband": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Daisy"
+  },
+  "flashlight": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
+  },
+  "flat-top": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Table"
+  },
+  "flatscreen tv": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Black_Wallpaper"
+  },
+  "flipping coin": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Golden_Block"
+  },
+  "flower checkpoint": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Flower_Checkpoint",
+    "rarity": 49,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Flowery_Wallpaper"
+  },
+  "flower sarong": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rose"
+  },
+  "flowery wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Flowery_Wallpaper",
+    "rarity": 7,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Daisy"
+  },
+  "foam finger": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pointy_Sign"
+  },
+  "foliage": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 6,
+    "mechanicsSource": "https://growtopiawiki.com/w/Foliage",
+    "rarity": 18,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Hedge"
+  },
+  "football helmet": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Jail_Door"
+  },
+  "for sale sign": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/For_Sale_Sign",
+    "rarity": 19,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Block"
+  },
+  "forge": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Evil_Brick_Background"
+  },
+  "fossil brush": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rice"
+  },
+  "fountain": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Fire_Hydrant"
+  },
+  "froghat": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Bush"
+  },
+  "frozen dna fragment a": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cuzco_Wall_Mount"
+  },
+  "frozen stone cliffs": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Frozen_Stone_Cliffs",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "fuzzy bikini bottom": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Brown_Block"
+  },
+  "fuzzy bikini top": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Brown_Block"
+  },
+  "g-virus info sign": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Telephone"
+  },
+  "gambler's visor": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Block"
+  },
+  "game block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Roulette_Wheel"
+  },
+  "game flag": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Race_Start_Flag"
+  },
+  "garbage": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Garbage",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "gargoyle": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Gargoyle",
+    "rarity": 16,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Devil_Horns"
+  },
+  "garuda temple stone": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Garuda_Temple_Stone",
+    "rarity": 26,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Stone_Wall"
+  },
+  "gateway to adventure": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Gateway_To_Adventure",
+    "rarity": 60,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Aqua_Wallpaper"
+  },
+  "gem sign": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Gem_Sign",
+    "rarity": 21,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
+  },
+  "ghost jar": {
+    "hits": 2,
+    "pickaxeHits": 2,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Ghost_Jar",
+    "rarity": 38,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Aqua_Cave_Crystal"
+  },
+  "ghost trap": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Ghost_Jar"
+  },
+  "giant candle": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Climbing_Vine"
+  },
+  "giant clam": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Giant_Clam",
+    "rarity": 56,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Deep_Sand"
+  },
+  "giant red bow": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Wallpaper"
+  },
+  "ginger hair bun": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Wood_Wall"
+  },
+  "glacier background": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Glacier_Background",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "glass block": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Glass_Block",
+    "rarity": 7,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Pane"
+  },
+  "glass pane": {
+    "hits": 2,
+    "pickaxeHits": 2,
+    "regenerationSeconds": 1,
+    "mechanicsSource": "https://growtopiawiki.com/w/Glass_Pane",
+    "rarity": 2,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "glowy block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Glowy_Block",
+    "rarity": 49,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Neon_Lights"
+  },
+  "goatee": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Evil_Brick_Background"
+  },
+  "gold chain": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Golden_Block"
+  },
+  "gold-rimmed glasses": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
+  },
+  "golden block": {
+    "hits": 20,
+    "pickaxeHits": 15,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Golden_Block",
+    "rarity": 41,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
+  },
+  "golden halo": {
+    "hits": 2,
+    "pickaxeHits": 2,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Golden_Halo",
+    "rarity": 51,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
+  },
+  "golden sword": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Golden_Block"
+  },
+  "golf pants": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Checker_Wallpaper"
+  },
+  "gothic building": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Orange_Wallpaper"
+  },
+  "granite block": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Granite_Block",
+    "rarity": 23,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Stone_Wall"
+  },
+  "grass": {
+    "hits": 2,
+    "pickaxeHits": 2,
+    "regenerationSeconds": 1,
+    "mechanicsSource": "https://growtopiawiki.com/w/Grass",
+    "rarity": 2,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 16,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "great white shark": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/White_Wallpaper"
+  },
+  "green block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Green_Block",
+    "rarity": 5,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Grass"
+  },
+  "green blouse": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Bush"
+  },
+  "green eye drops": {
+    "hits": 1,
+    "pickaxeHits": 1,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Green_Eye_Drops",
+    "rarity": 37,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Green_Block"
+  },
+  "green hair dye": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Green_Hair_Dye",
+    "rarity": 34,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Green_Block"
+  },
+  "green shirt": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Green_Block"
+  },
+  "green skirt": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Poppy"
+  },
+  "green wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Green_Wallpaper",
+    "rarity": 43,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Green_Block"
+  },
+  "grey block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Grey_Block",
+    "rarity": 4,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "grey hair bun": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grey_Block"
+  },
+  "grey wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Grey_Wallpaper",
+    "rarity": 42,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grey_Block"
+  },
+  "grimstone": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Grimstone",
+    "rarity": 7,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Stone_Wall"
+  },
+  "grow-cola block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sugar_Cane"
+  },
+  "growbans": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Window"
+  },
+  "growbeats headphones": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Boombox"
+  },
+  "growmoji eyes": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Bountiful_White_Doll%27s_Eyes"
+  },
+  "growpedia": {
+    "maxFruit": 1,
+    "fruitSource": "https://growtopiawiki.com/w/Mission_Block"
+  },
+  "gruesome marker": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Path_Marker"
+  },
+  "guestbook": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Bookcase"
+  },
+  "gummy bear block - red": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Fireplace"
+  },
+  "hammer pants": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Purple_Wallpaper"
+  },
+  "hand chair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Couch"
+  },
+  "hanging guytrap": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Hanging_Guytrap",
+    "rarity": 41,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Rose"
+  },
+  "hanging snake": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Overgrown_Vines"
+  },
+  "happy joy plaque": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Happy_Joy_Plaque",
+    "rarity": 3,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Door"
+  },
+  "happy sun shirt": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Orange_Block"
+  },
+  "headsman's axe": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pencil"
+  },
+  "heart wallpaper": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Stripey_Wallpaper"
+  },
+  "heartcastle column": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Heartcastle_Stone"
+  },
+  "heartcastle gate": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Heartcastle_Stone"
+  },
+  "heartcastle stone": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Heartcastle_Stone",
+    "rarity": 10,
+    "ordinaryBreakEstimate": true
+  },
+  "heartcastle stone background": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Heartcastle_Stone_Background",
+    "rarity": 10,
+    "ordinaryBreakEstimate": true
+  },
+  "heartcastle turret": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Heartcastle_Stone_Background"
+  },
+  "hedge": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 6,
+    "mechanicsSource": "https://growtopiawiki.com/w/Hedge",
+    "rarity": 9,
+    "ordinaryBreakEstimate": true
+  },
+  "helmet of darkness": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/The_Darkness"
+  },
+  "high heels": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Stage_Support"
+  },
+  "high tech block": {
+    "hits": 9,
+    "pickaxeHits": 7,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/High_Tech_Block",
+    "rarity": 69,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Grey_Block"
+  },
+  "high tech wall": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Black_Block"
+  },
+  "hippie sandals": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wall_Like_An_Egyptian"
+  },
+  "holiday gift box": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Treasure_Chest"
+  },
+  "home oven": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Air_Duct"
+  },
+  "hoop earrings": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Poppy"
+  },
+  "hospital bed": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Hospital_Bed",
+    "rarity": 31,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Screen_Door"
+  },
+  "hot head": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Block"
+  },
+  "hot pink highlights": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Black_Block"
+  },
+  "house entrance": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/House_Entrance",
+    "rarity": 10,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Door"
+  },
+  "hover platform": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rock_Platform"
+  },
+  "ice": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Ice",
+    "rarity": 30,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Pane"
+  },
+  "ice crust block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 6,
+    "mechanicsSource": "https://growtopiawiki.com/w/Ice_Crust_Block",
+    "rarity": 19,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Block"
+  },
+  "ice cube": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Ice"
+  },
+  "ice sculptures": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Block"
+  },
+  "ice superpower card": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Aqua_Block"
+  },
+  "icicles": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Death_Spikes"
+  },
+  "igneous rock": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Igneous_Rock",
+    "rarity": 22,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Ocean_Rock"
+  },
+  "infected door": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Saloon_Doors"
+  },
+  "innie block": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Innie_Block",
+    "rarity": 30,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Blue_Block"
+  },
+  "ion conduit": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Ion_Conduit",
+    "rarity": 57,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Evil_Brick_Background"
+  },
+  "iron bars": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Iron_Bars",
+    "rarity": 26,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Death_Spikes"
+  },
+  "jade block": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Jade_Block",
+    "rarity": 24,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Green_Block"
+  },
+  "jail door": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Jail_Door",
+    "rarity": 42,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Iron_Bars"
+  },
+  "jeans": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "jelly beanbag": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Beanbag"
+  },
+  "jellyfish": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Jellyfish",
+    "rarity": 56,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Climbing_Vine"
+  },
+  "jetpack": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Lava"
+  },
+  "jodhpurs": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Window_Curtains"
+  },
+  "jungle fern": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Jungle_Fern",
+    "rarity": 40,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Green_Block"
+  },
+  "jungle pillar": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Ancient_Block"
+  },
+  "just one boxing glove": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Blueberry"
+  },
+  "kansas curls": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Yellow_Block"
+  },
+  "knight helmet": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grimstone"
+  },
+  "laboratory": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Biohazard_Sign"
+  },
+  "ladder": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Ladder",
+    "rarity": 26,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Platform"
+  },
+  "ladybug trampoline": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Block"
+  },
+  "laser grid": {
+    "maxFruit": 8,
+    "fruitSource": "https://steamah.com/growtopia-farmable-info-about-level-restriction-and-seed-drops/",
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Laser_Grid",
+    "rarity": 68,
+    "ordinaryBreakEstimate": true
+  },
+  "lattice background": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Lattice_Background",
+    "rarity": 15,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Chair"
+  },
+  "lava": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Lava",
+    "rarity": 1
+  },
+  "lava cube": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Lava_Cube",
+    "rarity": 1
+  },
+  "lava rock": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Lava_Rock",
+    "rarity": 2,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Lava"
+  },
+  "lazy cobra": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sand"
+  },
+  "leaf block": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Leaf_Block",
+    "rarity": 25,
+    "ordinaryBreakEstimate": true,
+    "fruitConflict": true
+  },
+  "leather jacket": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Deep_Rock"
+  },
+  "lemon": {
+    "hits": 2,
+    "pickaxeHits": 2,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Lemon",
+    "rarity": 51,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Yellow_Block"
+  },
+  "leopard leggings": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cliffside"
+  },
+  "lightning superpower card": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
+  },
+  "locked adventure door": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Barn_Door"
+  },
+  "lol mannequin": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Happy_Joy_Plaque"
+  },
+  "lollipop": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Blueberry"
+  },
+  "lollipop garden": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Poppy"
+  },
+  "long black bangs": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Black_Block"
+  },
+  "long black hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Black_Block"
+  },
+  "long blonde bangs": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sandstone_Wall"
+  },
+  "long brown hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Table"
+  },
+  "lovely pink dress": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mushroom"
+  },
+  "lovewillow": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Lovewillow",
+    "rarity": 30,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Foliage"
+  },
+  "lovewillow's lace": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Lovewillow%27s_Lace",
+    "rarity": 42,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Climbing_Vine"
+  },
+  "lumber axe": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Grey_Block"
+  },
+  "magic bacon wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Magic_Bacon_Wallpaper",
+    "rarity": 38,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/House_Entrance"
+  },
+  "magic bell": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Magic_Bell",
+    "rarity": 95,
+    "ordinaryBreakEstimate": true
+  },
+  "magic infused stone": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Magic_Infused_Stone",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "magic infused stone background": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Magic_Infused_Stone_Background",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "magic stones": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "mailbox": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Mailbox",
+    "rarity": 57,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steel_Block"
+  },
+  "makeup": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Pink_Flower_Block"
+  },
+  "man u jersey": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Bricks"
+  },
+  "mannequin": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Barrel"
+  },
+  "marble block": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Marble_Block",
+    "rarity": 46,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Granite_Block"
+  },
+  "marquee block": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Marquee_Block",
+    "rarity": 47,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Neon_Lights"
+  },
+  "mars rock": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Mars_Rock",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "martian soil": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Martian_Soil",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "martian tree": {
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Martian_Soil"
+  },
+  "meaty apron": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Brick_Background"
+  },
+  "med-a-check": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Toxic_Waste_Barrel"
+  },
+  "mega rock speaker": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 6,
+    "mechanicsSource": "https://growtopiawiki.com/w/Mega_Rock_Speaker",
+    "rarity": 54,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Boombox"
+  },
+  "messy auburn tresses": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Crappy_Sign"
+  },
+  "messy brown hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Crappy_Sign"
+  },
+  "microwave": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Toxic_Waste_Barrel"
+  },
+  "military radio": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Military_Radio",
+    "rarity": 36,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sheet_Music:_Sharp_Piano"
+  },
+  "mini blocks": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Mini_Blocks",
+    "rarity": 4,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sandstone_Wall"
+  },
+  "minotaur mask": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Deep_Sand"
+  },
+  "mission block": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Mission_Block",
+    "rarity": 2,
+    "ordinaryBreakEstimate": true
+  },
+  "monochromatic cave background": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Monochromatic_Cave_Background",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "monochromatic dirt": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Monochromatic_Dirt",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "monochromatic lava": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Monochromatic_Lava",
+    "rarity": 1
+  },
+  "monocle": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Window"
+  },
+  "monster feet": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Devil_Horns"
+  },
+  "moon boots": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grey_Block"
+  },
+  "mossy cobblestone block": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Mossy_Cobblestone_Block",
+    "ordinaryBreakEstimate": true
+  },
+  "movie camera": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Porthole"
+  },
+  "movie screen": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grey_Wallpaper"
+  },
+  "mud glob": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Mud_Glob",
+    "rarity": 4,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Daisy"
+  },
+  "muscle suit": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Yellow_Flower_Block"
+  },
+  "muscle superpower card": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Green_Block"
+  },
+  "mushroom": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Mushroom",
+    "rarity": 3,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grass"
+  },
+  "music box": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Music_Box",
+    "rarity": 38,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rubber_Ducky"
+  },
+  "mystery block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Disco_Ball"
+  },
+  "mystery door": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Roshambo_Block"
+  },
+  "neat bun hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grimstone"
+  },
+  "neon lights": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Neon_Lights",
+    "rarity": 26,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Block"
+  },
+  "neon party house": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Neon_Lights"
+  },
+  "neon party house roof": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Neon_Lights"
+  },
+  "neutron gun": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steam_Collector"
+  },
+  "neutron pack": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Military_Radio"
+  },
+  "newspaper": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/White_Wallpaper"
+  },
+  "ninja mask": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Black_Block"
+  },
+  "ninja slippers": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Brown_Block"
+  },
+  "ninja tights": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/The_Darkness"
+  },
+  "ninja vest": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/The_Darkness"
+  },
+  "note block": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Note_Block",
+    "rarity": 30,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Olde_Timey_Radio"
+  },
+  "number": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Deep_Rock"
+  },
+  "number block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Exclamation_Sign"
+  },
+  "ocean rock": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Ocean_Rock",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "old-timey hat": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Brown_Block"
+  },
+  "olde timey radio": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Olde_Timey_Radio",
+    "rarity": 15,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dungeon_Door"
+  },
+  "omg mannequin": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pointy_Sign"
+  },
+  "one-way block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Big_Old_Sideways_Arrow"
+  },
+  "onion": {
+    "hits": 2,
+    "pickaxeHits": 2,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Onion",
+    "rarity": 59,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Venus_Guytrap"
+  },
+  "onisim's genie": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Table_Lamp"
+  },
+  "open present block": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Open_Present_Block",
+    "rarity": 45,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Super_Crate_Box"
+  },
+  "open sign": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Open_Sign",
+    "rarity": 59,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/White_Wallpaper"
+  },
+  "orange": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Orange",
+    "rarity": 15,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Poppy"
+  },
+  "orange block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Orange_Block",
+    "rarity": 9,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Poppy"
+  },
+  "orange portal": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Orange_Block"
+  },
+  "orange shirt": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Poppy"
+  },
+  "orange stuff": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Orange_Stuff",
+    "rarity": 31,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Orange_Block"
+  },
+  "orange wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Orange_Wallpaper",
+    "rarity": 47,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Orange_Block"
+  },
+  "outie block": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Outie_Block",
+    "rarity": 20,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Aqua_Block"
+  },
+  "overalls": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Barrel"
+  },
+  "overgrown vines": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Overgrown_Vines",
+    "rarity": 42,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Green_Block"
+  },
+  "oxygen mask": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Fish_Tank"
+  },
+  "pacifier": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Blue_Flower_Block"
+  },
+  "paint bucket": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Purple_Block"
+  },
+  "painting: dink duck": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Painting:_Dink_Duck",
+    "rarity": 10,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
+  },
+  "painting: yerfdog": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Painting:_Yerfdog",
+    "rarity": 10,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Background"
+  },
+  "palm tree": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Palm_Tree",
+    "rarity": 28,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Green_Block"
+  },
+  "parasol": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Fire_Hydrant"
+  },
+  "party polka shirt": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Blue_Royal_Wallpaper"
+  },
+  "password door": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Jail_Door"
+  },
+  "pastel aqua block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Aqua_Block",
+    "rarity": 6,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Aqua_Block"
+  },
+  "pastel aqua flower block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Aqua_Flower_Block",
+    "rarity": 7,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Aqua_Block"
+  },
+  "pastel blue block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Blue_Block",
+    "rarity": 16,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Blue_Block"
+  },
+  "pastel blue flower block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Blue_Flower_Block",
+    "rarity": 17,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Blue_Block"
+  },
+  "pastel bricks": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Bricks",
+    "rarity": 4,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Bricks"
+  },
+  "pastel bunny block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Bunny_Block",
+    "rarity": 36,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Clouds"
+  },
+  "pastel checkered wallpaper": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Checkered_Wallpaper",
+    "rarity": 42,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Dwarven_Background"
+  },
+  "pastel dress - aqua": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Aqua_Flower_Block"
+  },
+  "pastel dress - blue": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Blue_Flower_Block"
+  },
+  "pastel dress - green": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Green_Flower_Block"
+  },
+  "pastel dress - orange": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Orange_Flower_Block"
+  },
+  "pastel dress - pink": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Pink_Flower_Block"
+  },
+  "pastel dress - purple": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Purple_Flower_Block"
+  },
+  "pastel dress - yellow": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Yellow_Flower_Block"
+  },
+  "pastel green block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Green_Block",
+    "rarity": 6,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Green_Block"
+  },
+  "pastel green flower block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Green_Flower_Block",
+    "rarity": 7,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Green_Block"
+  },
+  "pastel mondrian block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Mondrian_Block",
+    "rarity": 8,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Grimstone"
+  },
+  "pastel orange block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Orange_Block",
+    "rarity": 10,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Orange_Block"
+  },
+  "pastel orange flower block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Orange_Flower_Block",
+    "rarity": 11,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Orange_Block"
+  },
+  "pastel pants": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Daisy"
+  },
+  "pastel pink block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Pink_Block",
+    "rarity": 5,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Block"
+  },
+  "pastel pink flower block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Pink_Flower_Block",
+    "rarity": 6,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Pink_Block"
+  },
+  "pastel purple block": {
+    "hits": 12,
+    "pickaxeHits": 9,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Purple_Block",
+    "rarity": 20,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Purple_Block"
+  },
+  "pastel purple flower block": {
+    "hits": 12,
+    "pickaxeHits": 9,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Purple_Flower_Block",
+    "rarity": 21,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Purple_Block"
+  },
+  "pastel suit": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Painting:_Dink_Duck"
+  },
+  "pastel tie": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Ladder"
+  },
+  "pastel yellow block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Yellow_Block",
+    "rarity": 7,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
+  },
+  "pastel yellow flower block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pastel_Yellow_Flower_Block",
+    "rarity": 8,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Yellow_Block"
+  },
+  "patent leather shoes": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grey_Block"
+  },
+  "path marker": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Path_Marker",
+    "rarity": 29,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Exclamation_Sign"
+  },
+  "peg leg": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Table"
+  },
+  "pencil": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pencil",
+    "rarity": 8,
+    "ordinaryBreakEstimate": true,
+    "fruitConflict": true
+  },
+  "peplum top": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Flowery_Wallpaper"
+  },
+  "pepper tree": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pepper_Tree",
+    "rarity": 47,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Palm_Tree"
+  },
+  "phone booth": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Amber_Glass"
+  },
+  "pickaxe": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cave_Background"
+  },
+  "picket fence": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Picket_Fence",
+    "rarity": 17,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Chair"
+  },
+  "pigtails": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Daisy"
+  },
+  "pillar": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Marble_Block"
+  },
+  "pinball bumper": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pinball_Bumper",
+    "rarity": 53,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Steel_Block"
+  },
+  "pinball sproinger": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pinball_Sproinger",
+    "rarity": 56,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mushroom"
+  },
+  "pink hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Pink_Flower_Block"
+  },
+  "pink hair bow": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Pink_Flower_Block"
+  },
+  "pink pageboy": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Pink_Block"
+  },
+  "pinstripe pants": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Stripey_Wallpaper"
+  },
+  "pinstripe suit": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rose"
+  },
+  "pirate hat": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mushroom"
+  },
+  "pitchfork": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Crappy_Sign"
+  },
+  "pith helmet": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sandstone"
+  },
+  "plain white tee": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/White_Block"
+  },
+  "plate mail": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steel_Block"
+  },
+  "platinum blonde hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/White_Block"
+  },
+  "plumbing": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Plumbing",
+    "rarity": 18,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Green_Block"
+  },
+  "pocket lighter": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Aqua_Block"
+  },
+  "pointy sign": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Pointy_Sign",
+    "rarity": 4,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sign"
+  },
+  "polka dot block": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Polka_Dot_Block",
+    "rarity": 15,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/White_Block"
+  },
+  "ponytail": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/School_Desk"
+  },
+  "poodle skirt": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dreamstone_Block"
+  },
+  "poppy": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Poppy",
+    "rarity": 6,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rose"
+  },
+  "portcullis": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Portcullis",
+    "rarity": 16,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dungeon_Door"
+  },
+  "porthole": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Porthole",
+    "rarity": 49,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Window"
+  },
+  "potted daisy": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Potted_Daisy",
+    "rarity": 31,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Daisy"
+  },
+  "prehistoric palm": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Prehistoric_Palm",
+    "rarity": 45,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Palm_Tree"
+  },
+  "puffy orange jacket": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Clouds"
+  },
+  "purple bikini top": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rose"
+  },
+  "purple block": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Purple_Block",
+    "rarity": 19,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Block"
+  },
+  "purple mohawk": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Purple_Block"
+  },
+  "purple stuff": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Purple_Stuff",
+    "rarity": 41,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Coral"
+  },
+  "purple thong": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Danger_Sign"
+  },
+  "purple wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Purple_Wallpaper",
+    "rarity": 57,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Magic_Bacon_Wallpaper"
+  },
+  "puzzle brick": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Puzzle_Brick",
+    "rarity": 25,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Evil_Bricks"
+  },
+  "race end flag": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Race_End_Flag",
+    "rarity": 33,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Checker_Wallpaper"
+  },
+  "race start flag": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Race_Start_Flag",
+    "rarity": 22,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pointy_Sign"
+  },
+  "rainbow block": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Rainbow_Block",
+    "rarity": 28,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Orange_Block"
+  },
+  "rainbow wig": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Fireplace"
+  },
+  "red block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Red_Block",
+    "rarity": 4,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Lava"
+  },
+  "red bricks": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Red_Bricks",
+    "rarity": 7,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Block"
+  },
+  "red brimmed hat": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sheet_Music:_Sharp_Sax"
+  },
+  "red coat": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Bush"
+  },
+  "red eye drops": {
+    "hits": 1,
+    "pickaxeHits": 1,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Red_Eye_Drops",
+    "rarity": 36,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Red_Block"
+  },
+  "red formal dress": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sheet_Music:_Flat_Sax"
+  },
+  "red glass block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Block"
+  },
+  "red hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Block"
+  },
+  "red hair dye": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Red_Hair_Dye",
+    "rarity": 33,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Red_Block"
+  },
+  "red riding hood": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mushroom"
+  },
+  "red royal wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Red_Royal_Wallpaper",
+    "rarity": 30,
+    "ordinaryBreakEstimate": true
+  },
+  "red sportsball jersey": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/White_Block"
+  },
+  "red sun dress": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Block"
+  },
+  "red sweatpants": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/White_Block"
+  },
+  "red wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Red_Wallpaper",
+    "rarity": 42,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Block"
+  },
+  "red wood wall": {
+    "hits": 2,
+    "pickaxeHits": 2,
+    "regenerationSeconds": 1,
+    "mechanicsSource": "https://growtopiawiki.com/w/Red_Wood_Wall",
+    "rarity": 8,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Background"
+  },
+  "ref's jersey": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Checker_Wallpaper"
+  },
+  "referee shirt": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/White_Block"
+  },
+  "refrigerator": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Treasure_Chest"
+  },
+  "rhinestone evening dress": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Marquee_Block"
+  },
+  "rice": {
+    "hits": 2,
+    "pickaxeHits": 2,
+    "regenerationSeconds": 1,
+    "mechanicsSource": "https://growtopiawiki.com/w/Rice",
+    "rarity": 23,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Hedge"
+  },
+  "riding comet": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Giant_Clam"
+  },
+  "riding meteor": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Roshambo_Block"
+  },
+  "ripper wings": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Devil_Horns"
+  },
+  "robot wants dubstep": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steel_Block"
+  },
+  "rock": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Rock",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "rock background": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Rock_Background",
+    "rarity": 3,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 12,
+    "fruitSource": "https://growtopiawiki.com/w/Door"
+  },
+  "rock chisel": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Arrow_Placard"
+  },
+  "rock n' roll wallpaper": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Flowery_Wallpaper"
+  },
+  "rock platform": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Rock_Platform",
+    "rarity": 5,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Cliffside"
+  },
+  "rocket thruster": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Big_Old_Up_Arrow"
+  },
+  "rockin' headband": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Velvet_Rope"
+  },
+  "romantic bushes": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rose"
+  },
+  "rooster hat": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
+  },
+  "rose": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Rose",
+    "rarity": 3,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Lava"
+  },
+  "roshambo block": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Roshambo_Block",
+    "rarity": 71,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Boulder"
+  },
+  "rosy cheeks": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rose"
+  },
+  "rotten egg": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Evil_Bricks"
+  },
+  "roulette wheel": {
+    "hits": 15,
+    "pickaxeHits": 12,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Roulette_Wheel",
+    "rarity": 51,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Card_Block"
+  },
+  "rubber ducky": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Rubber_Ducky",
+    "rarity": 23,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Painting:_Dink_Duck"
+  },
+  "ruby block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dreamstone_Block"
+  },
+  "ruby slippers": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Block"
+  },
+  "ruined bricks": {
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Sidewalk"
+  },
+  "ruined sign": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Ruined_Sign",
+    "rarity": 33,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Crappy_Sign"
+  },
+  "rune carved stone pillar": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pencil"
+  },
+  "rusted chainlink fence": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rustic_Fence"
+  },
+  "rustic fence": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Rustic_Fence",
+    "rarity": 20,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Crappy_Sign"
+  },
+  "sabertooth-skin toga": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Orange_Block"
+  },
+  "sack o' joy": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Disco_Ball"
+  },
+  "sad mannequin": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Crappy_Sign"
+  },
+  "safari jacket": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Window_Curtains"
+  },
+  "saloon doors": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Saloon_Doors",
+    "rarity": 14,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Western_Building"
+  },
+  "salt block": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Salt_Block",
+    "rarity": 18,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Stalactite"
+  },
+  "sand": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sand",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "sandstone": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sandstone",
+    "rarity": 18,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dirt"
+  },
+  "sandstone wall": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sandstone_Wall",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "santa hat": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/White_Block"
+  },
+  "santa pants": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Lava"
+  },
+  "santa vest": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/White_Block"
+  },
+  "sarong": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Purple_Wallpaper"
+  },
+  "saturday night vest": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Disco_Ball"
+  },
+  "school desk": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 1,
+    "mechanicsSource": "https://growtopiawiki.com/w/School_Desk",
+    "rarity": 20,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Chair"
+  },
+  "science station": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Toxic_Waste_Barrel"
+  },
+  "scoreboard": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Table_Lamp"
+  },
+  "screen door": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Screen_Door",
+    "rarity": 17,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Door"
+  },
+  "seagull": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Seagull",
+    "rarity": 44,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rubber_Ducky"
+  },
+  "seaweed": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Seaweed",
+    "rarity": 21,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Water_Bucket"
+  },
+  "secret of growtopia": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sheet_Music:_Blank"
+  },
+  "secret passage": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Secret_Passage",
+    "rarity": 15,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wood_Block"
+  },
+  "sequoia tree": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 6,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sequoia_Tree",
+    "rarity": 32,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Background"
+  },
+  "sewing machine": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cash_Register"
+  },
+  "sexy boxers": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rose"
+  },
+  "shades": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Pane"
+  },
+  "shallot mustache": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mushroom"
+  },
+  "shampoo": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Shampoo",
+    "rarity": 22,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Aqua_Cave_Crystal"
+  },
+  "sheet music: bass note": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Bass_Note",
+    "rarity": 24,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Sheet_Music:_Blank"
+  },
+  "sheet music: blank": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Blank",
+    "rarity": 9,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Super_Crate_Box"
+  },
+  "sheet music: drums": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Drums",
+    "rarity": 13,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Sheet_Music:_Blank"
+  },
+  "sheet music: flat bass": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Flat_Bass",
+    "rarity": 25,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "sheet music: flat electric guitar": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Flat_Electric_Guitar",
+    "rarity": 19,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "sheet music: flat flute": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Flat_Flute",
+    "rarity": 19,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "sheet music: flat lyre": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Flat_Lyre",
+    "rarity": 19,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "sheet music: flat mexican trumpet": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Flat_Mexican_Trumpet",
+    "rarity": 19,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "sheet music: flat piano": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Flat_Piano",
+    "rarity": 15,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "sheet music: flat sax": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Flat_Sax",
+    "rarity": 16,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "sheet music: flat spanish guitar": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Flat_Spanish_Guitar",
+    "rarity": 19,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "sheet music: flat violin": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Flat_Violin",
+    "rarity": 19,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "sheet music: piano note": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Piano_Note",
+    "rarity": 14,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Sheet_Music:_Blank"
+  },
+  "sheet music: repeat begin": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Repeat_Begin",
+    "rarity": 31,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Sheet_Music:_Blank"
+  },
+  "sheet music: repeat end": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Repeat_End",
+    "rarity": 42,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Sheet_Music:_Blank"
+  },
+  "sheet music: sax note": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Sax_Note",
+    "rarity": 15,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Sheet_Music:_Blank"
+  },
+  "sheet music: sharp bass": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Sharp_Bass",
+    "rarity": 32,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Death_Spikes"
+  },
+  "sheet music: sharp electric guitar": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Sharp_Electric_Guitar",
+    "rarity": 26,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Death_Spikes"
+  },
+  "sheet music: sharp flute": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Sharp_Flute",
+    "rarity": 26,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Death_Spikes"
+  },
+  "sheet music: sharp lyre": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Sharp_Lyre",
+    "rarity": 26,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Death_Spikes"
+  },
+  "sheet music: sharp mexican trumpet": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Sharp_Mexican_Trumpet",
+    "rarity": 26,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Death_Spikes"
+  },
+  "sheet music: sharp piano": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Sharp_Piano",
+    "rarity": 22,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Death_Spikes"
+  },
+  "sheet music: sharp sax": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Sharp_Sax",
+    "rarity": 23,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Death_Spikes"
+  },
+  "sheet music: sharp spanish guitar": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Sharp_Spanish_Guitar",
+    "rarity": 26,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Death_Spikes"
+  },
+  "sheet music: sharp violin": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sheet_Music:_Sharp_Violin",
+    "rarity": 26,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Death_Spikes"
+  },
+  "sheriff's vest": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Jail_Door"
+  },
+  "shifting scroll": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Lava"
+  },
+  "shop sign": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Shop_Sign",
+    "rarity": 30,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Blue_Block"
+  },
+  "showgirl headdress": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Blue_Star_Wallpaper"
+  },
+  "showgirl leggings": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Blue_Star_Wallpaper"
+  },
+  "showgirl top": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Ice"
+  },
+  "shredded t-shirt": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Devil_Horns"
+  },
+  "siberian tiger block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Tiger_Block"
+  },
+  "sidewalk": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 6,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sidewalk",
+    "rarity": 11,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Bricks"
+  },
+  "sign": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sign",
+    "rarity": 2,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "simple purple dress": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Purple_Flower_Block"
+  },
+  "sink": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sink",
+    "rarity": 58,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Water_Bucket"
+  },
+  "skeletal throne": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/School_Desk"
+  },
+  "skeleton": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grey_Wallpaper"
+  },
+  "ski cap": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mushroom"
+  },
+  "slot machine": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Roulette_Wheel"
+  },
+  "smarty pants": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/White_Wallpaper"
+  },
+  "snorkel": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Pane"
+  },
+  "snow crust block": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Ice"
+  },
+  "snowball": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Water_Bucket"
+  },
+  "snowmobile": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mega_Rock_Speaker"
+  },
+  "snowy rocks": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "sock on the wall": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Texas_Limestone"
+  },
+  "soda jetpack": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Toxic_Waste_Barrel"
+  },
+  "solar panel": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Solar_Panel",
+    "rarity": 33,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Glass_Pane"
+  },
+  "sorcerer stone": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sorcerer_Stone",
+    "rarity": 87,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Granite_Block"
+  },
+  "space command seat": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Director%27s_Chair"
+  },
+  "space connector": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 6,
+    "mechanicsSource": "https://growtopiawiki.com/w/Space_Connector",
+    "rarity": 43,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Copper_Plumbing"
+  },
+  "space dirt": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Space_Dirt",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "space dirt background": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Space_Dirt_Background",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "space helmet": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Checkpoint"
+  },
+  "space junk background": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Space_Junk_Background",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "space junk dirt": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Space_Junk_Dirt",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "space pants": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grey_Block"
+  },
+  "space suit": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Innie_Block"
+  },
+  "spatula": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Picket_Fence"
+  },
+  "spikey hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
+  },
+  "spirit board": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Spirit_Board",
+    "rarity": 53,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cutting_Board"
+  },
+  "spirit storage unit": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Ancient_Stone_Gate"
+  },
+  "sports bra": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Race_Start_Flag"
+  },
+  "sporty goal": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Space_Connector"
+  },
+  "spring crown": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Golden_Halo"
+  },
+  "sproingy eyes": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pinball_Sproinger"
+  },
+  "stadium": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Grey_Block"
+  },
+  "stage support": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Stage_Support",
+    "rarity": 49,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sheet_Music:_Flat_Bass"
+  },
+  "staircase": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Staircase",
+    "rarity": 12,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Platform"
+  },
+  "stalactite": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Stalactite",
+    "rarity": 9,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Death_Spikes"
+  },
+  "stalagmite": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Death_Spikes"
+  },
+  "star iron": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wrought-Iron_Fence"
+  },
+  "star night hoodie": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Bountiful_Monkshood"
+  },
+  "starchild makeup": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Checker_Wallpaper"
+  },
+  "starship console panel": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Starship_Wall"
+  },
+  "starship deck ladders": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Starship_Deck_Ladders",
+    "rarity": 27,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Starship_Floor_Tile"
+  },
+  "starship floor grill": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Starship_Floor_Grill",
+    "rarity": 51,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Starship_Floor_Tile"
+  },
+  "starship floor tile": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Starship_Floor_Tile",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "starship light wall": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Starship_Light_Wall",
+    "rarity": 45,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Starship_Wall"
+  },
+  "starship mess hall stool": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Starship_Wall"
+  },
+  "starship mess hall table": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Starship_Light_Wall"
+  },
+  "starship porthole": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Starship_Porthole",
+    "rarity": 50,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Starship_Floor_Tile"
+  },
+  "starship wall": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Starship_Wall",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "statue": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Statue",
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Ancient_Block"
+  },
+  "statue mouth": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dragon_Gate"
+  },
+  "steam bellows": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Steam_Bellows",
+    "rarity": 59,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Filigreed_Jade_Block"
+  },
+  "steam collector": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Steam_Collector",
+    "rarity": 47,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Barrel"
+  },
+  "steam crank": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Fire_Hydrant"
+  },
+  "steam crossover": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Steam_Crossover",
+    "rarity": 51,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steam_Tubes"
+  },
+  "steam door": {
+    "hits": 15,
+    "pickaxeHits": 12,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Steam_Door",
+    "rarity": 53,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Barn_Door"
+  },
+  "steam engine": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steam_Tubes"
+  },
+  "steam funnel": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Steam_Funnel",
+    "rarity": 49,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steam_Tubes"
+  },
+  "steam funnel - down": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Steam_Funnel_-_Down",
+    "rarity": 49,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steam_Tubes"
+  },
+  "steam funnel - up": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Steam_Funnel_-_Up",
+    "rarity": 58,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steam_Tubes"
+  },
+  "steam gear": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steam_Tubes"
+  },
+  "steam launcher": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pinball_Sproinger"
+  },
+  "steam lifter piston": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Steam_Lifter_Piston",
+    "rarity": 50,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steam_Tubes"
+  },
+  "steam organ": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Drumkit"
+  },
+  "steam pipe": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steam_Tubes"
+  },
+  "steam piston": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Steam_Piston",
+    "rarity": 50,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steam_Tubes"
+  },
+  "steam revolver": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Roulette_Wheel"
+  },
+  "steam riser bellows": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steam_Bellows"
+  },
+  "steam scrambler": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steam_Tubes"
+  },
+  "steam stomper": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Big_Old_Down_Arrow"
+  },
+  "steam tubes": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 6,
+    "mechanicsSource": "https://growtopiawiki.com/w/Steam_Tubes",
+    "rarity": 36,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Mission_Block"
+  },
+  "steam valve": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Big_Old_Sideways_Arrow"
+  },
+  "steam vent": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Air_Conditioner"
+  },
+  "steampunk skirt": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steam_Lifter_Piston"
+  },
+  "steel beam": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steel_Block"
+  },
+  "steel block": {
+    "hits": 20,
+    "pickaxeHits": 15,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Steel_Block",
+    "rarity": 35,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Purple_Block"
+  },
+  "steel girder": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Steel_Girder",
+    "rarity": 50,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Steel_Block"
+  },
+  "stinky bucket": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Barrel"
+  },
+  "stinky socks": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mushroom"
+  },
+  "stone wall": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Stone_Wall",
+    "rarity": 5,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 12,
+    "fruitSource": "https://growtopiawiki.com/w/Rock"
+  },
+  "stove": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Lava_Rock"
+  },
+  "straw hat": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wheat"
+  },
+  "street sign": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Street_Sign",
+    "rarity": 15,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sidewalk"
+  },
+  "streetlamp": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Streetlamp",
+    "rarity": 44,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Neon_Lights"
+  },
+  "stripey wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Stripey_Wallpaper",
+    "rarity": 10,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Green_Block"
+  },
+  "stylin' dress": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Flower_Checkpoint"
+  },
+  "sugar cane": {
+    "hits": 2,
+    "pickaxeHits": 2,
+    "regenerationSeconds": 1,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sugar_Cane",
+    "rarity": 24,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Happy_Joy_Plaque"
+  },
+  "sunken anchor": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 3,
+    "mechanicsSource": "https://growtopiawiki.com/w/Sunken_Anchor",
+    "rarity": 51,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Deep_Rock"
+  },
+  "super crate box": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Super_Crate_Box",
+    "rarity": 3,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sign"
+  },
+  "surg-e": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Surg-E",
+    "rarity": 56,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Hospital_Bed"
+  },
+  "surgical background": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Surgical_Background",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "surgical block": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Surgical_Block",
+    "rarity": 1,
+    "ordinaryBreakEstimate": true
+  },
+  "surgical tool": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Biohazard_Sign"
+  },
+  "sushi knife": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Iron_Bars"
+  },
+  "swiss cheese block": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Swiss_Cheese_Block",
+    "rarity": 21,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pastel_Yellow_Block"
+  },
+  "sword": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rock_Background"
+  },
+  "table lamp": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Table_Lamp",
+    "rarity": 24,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Table"
+  },
+  "tan shirt": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rock_Background"
+  },
+  "tangram block": {
+    "hits": 7,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Tangram_Block",
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Grey_Block"
+  },
+  "tangyuan": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Water_Bucket"
+  },
+  "tank top": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Stone_Wall"
+  },
+  "tanuki ears": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Chocolate_Swirl_Block"
+  },
+  "tavern sign": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sign"
+  },
+  "telephone": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Telephone",
+    "rarity": 42,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Black_Block"
+  },
+  "television": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Television",
+    "rarity": 29,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Olde_Timey_Radio"
+  },
+  "tenement building": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 6,
+    "mechanicsSource": "https://growtopiawiki.com/w/Tenement_Building",
+    "rarity": 11,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/House_Entrance"
+  },
+  "terracotta pot": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Martian_Soil"
+  },
+  "texas limestone": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Texas_Limestone",
+    "rarity": 9,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Cliffside"
+  },
+  "the adventure begins": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Adventure_Checkpoint"
+  },
+  "the darkness": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/The_Darkness",
+    "rarity": 40,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Evil_Bricks"
+  },
+  "theater curtain": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Theater_Curtain",
+    "rarity": 53,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Window_Curtains"
+  },
+  "theater seat": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Theater_Seat",
+    "rarity": 42,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Martian_Soil"
+  },
+  "tie dyed shirt": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Checker_Wallpaper"
+  },
+  "tiger block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Tiger_Block",
+    "rarity": 13,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Orange_Block"
+  },
+  "time-space rupture": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/House_Entrance"
+  },
+  "toasted face smudges": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mud_Glob"
+  },
+  "toasted village background": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Wood_Wall"
+  },
+  "toasted village door": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Barn_Door"
+  },
+  "toasted village fence": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rustic_Fence"
+  },
+  "toasted village roof": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Platform"
+  },
+  "toasted village wall": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Barn_Block"
+  },
+  "toasted village window": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Window"
+  },
+  "toasted villager pants": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Super_Crate_Box"
+  },
+  "toasted villager shirt": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Happy_Joy_Plaque"
+  },
+  "toasted villager shoes": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Crappy_Sign"
+  },
+  "toilet": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Toilet",
+    "rarity": 7,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Crappy_Sign"
+  },
+  "tomato": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mud_Glob"
+  },
+  "tombstone": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Granite_Block"
+  },
+  "tommygun": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Death_Spikes"
+  },
+  "top hat": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mushroom"
+  },
+  "torch": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sign"
+  },
+  "toxic waste barrel": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Toxic_Waste_Barrel",
+    "rarity": 46,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Barrel"
+  },
+  "traffic barricade": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Traffic_Barricade",
+    "rarity": 50,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Ladder"
+  },
+  "transdimensional vaporizer ray": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Air_Duct"
+  },
+  "transmatter field": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Display_Box"
+  },
+  "transmog crystal": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Purple_Block"
+  },
+  "treasure chest": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Treasure_Chest",
+    "rarity": 55,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Golden_Block"
+  },
+  "troll mannequin": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Danger_Sign"
+  },
+  "tuxedo": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rose"
+  },
+  "tv head": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wood_Block"
+  },
+  "twisted spikes": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Twisted_Spikes",
+    "rarity": 13,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Evil_Bricks"
+  },
+  "undercut hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Death_Spikes"
+  },
+  "unearthly chemical": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Glowy_Block"
+  },
+  "unicorn hair": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rainbow_Block"
+  },
+  "unicorn wallpaper": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Clouds_Background"
+  },
+  "velour space uniform": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Theater_Seat"
+  },
+  "velvet rope": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Velvet_Rope",
+    "rarity": 40,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Copper_Plumbing"
+  },
+  "venus guytrap": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Venus_Guytrap",
+    "rarity": 41,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Daisy"
+  },
+  "victrola": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Olde_Timey_Radio"
+  },
+  "viking helmet": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pointy_Sign"
+  },
+  "viney block": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Viney_Block",
+    "rarity": 14,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Grass"
+  },
+  "viney wallpaper": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Viney_Wallpaper",
+    "rarity": 14,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Grass"
+  },
+  "waistcoat and jacket": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Red_Royal_Wallpaper"
+  },
+  "wall like an egyptian": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Wall_Like_An_Egyptian",
+    "rarity": 22,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Mud_Glob"
+  },
+  "water balloon": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Water_Balloon",
+    "rarity": 30,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Water_Bucket"
+  },
+  "water bucket": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Water_Bucket",
+    "rarity": 12,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Toilet"
+  },
+  "wedding dress": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Rose"
+  },
+  "wedding headdress": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Golden_Block"
+  },
+  "weeping willow": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Weeping_Willow",
+    "rarity": 52,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Weeping_Willow_Branch"
+  },
+  "weeping willow branch": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Weeping_Willow_Branch",
+    "rarity": 20,
+    "ordinaryBreakEstimate": true
+  },
+  "weeping willow foliage": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Weeping_Willow_Foliage",
+    "rarity": 20,
+    "ordinaryBreakEstimate": true
+  },
+  "weeping willow streamers": {
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Weeping_Willow_Streamers",
+    "rarity": 40,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Weeping_Willow_Foliage"
+  },
+  "western banner": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Western_Banner",
+    "rarity": 14,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Sign"
+  },
+  "western building": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 6,
+    "mechanicsSource": "https://growtopiawiki.com/w/Western_Building",
+    "rarity": 12,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Tenement_Building"
+  },
+  "wetsuit pants": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
+  },
+  "wetsuit top": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Black_Wallpaper"
+  },
+  "wheat": {
+    "hits": 2,
+    "pickaxeHits": 2,
+    "regenerationSeconds": 1,
+    "mechanicsSource": "https://growtopiawiki.com/w/Wheat",
+    "rarity": 3,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Sand"
+  },
+  "white beard": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Bush"
+  },
+  "white bellbottoms": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/White_Block"
+  },
+  "white block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/White_Block",
+    "rarity": 6,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Mushroom"
+  },
+  "white wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/White_Wallpaper",
+    "rarity": 44,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/White_Block"
+  },
+  "wicker basket": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Lattice_Background"
+  },
+  "window": {
+    "hits": 2,
+    "pickaxeHits": 2,
+    "regenerationSeconds": 1,
+    "mechanicsSource": "https://growtopiawiki.com/w/Window",
+    "rarity": 6,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Background"
+  },
+  "window curtains": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 2,
+    "mechanicsSource": "https://growtopiawiki.com/w/Window_Curtains",
+    "rarity": 11,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Window"
+  },
+  "winter scarf": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Aqua_Block"
+  },
+  "winterfest checkpoint": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Checkpoint"
+  },
+  "winterfest garland": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Foliage"
+  },
+  "winterfest wreath": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Foliage"
+  },
+  "wizard hat": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Dreamstone_Block"
+  },
+  "wizard hats": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Bookcase"
+  },
+  "wizard's robe": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Happy_Joy_Plaque"
+  },
+  "wizard's staff": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Cliffside"
+  },
+  "wood block": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Wood_Block",
+    "rarity": 2,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 12,
+    "fruitSource": "https://growtopiawiki.com/w/Lava"
+  },
+  "wooden background": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Wooden_Background",
+    "rarity": 4,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 12,
+    "fruitSource": "https://growtopiawiki.com/w/Door"
+  },
+  "wooden chair": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 1,
+    "mechanicsSource": "https://growtopiawiki.com/w/Wooden_Chair",
+    "rarity": 11,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Toilet"
+  },
+  "wooden platform": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Wooden_Platform",
+    "rarity": 4,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Wood_Block"
+  },
+  "wooden table": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Wooden_Table",
+    "rarity": 6,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Platform"
+  },
+  "wooden window": {
+    "hits": 2,
+    "pickaxeHits": 2,
+    "regenerationSeconds": 1,
+    "mechanicsSource": "https://growtopiawiki.com/w/Wooden_Window",
+    "rarity": 10,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Wooden_Background"
+  },
+  "worthless rags": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Mud_Glob"
+  },
+  "writing desk": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Writing_Desk",
+    "rarity": 36,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Pencil"
+  },
+  "wrought-iron fence": {
+    "hits": 4,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Wrought-Iron_Fence",
+    "rarity": 24,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Pencil"
+  },
+  "x-ray specs": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/White_Block"
+  },
+  "xenoid block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Xenoid_Block",
+    "rarity": 22,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Dark_Aqua_Block"
+  },
+  "ye olde tavern door": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Green_Block"
+  },
+  "yellow block": {
+    "hits": 8,
+    "pickaxeHits": 6,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Yellow_Block",
+    "rarity": 6,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 8,
+    "fruitSource": "https://growtopiawiki.com/w/Daisy"
+  },
+  "yellow wallpaper": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 5,
+    "mechanicsSource": "https://growtopiawiki.com/w/Yellow_Wallpaper",
+    "rarity": 44,
+    "ordinaryBreakEstimate": true,
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
+  },
+  "yeti hat": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Ice"
+  },
+  "zeta reticulant mask": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grey_Wallpaper"
+  },
+  "zombie sign": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Ruined_Sign"
+  },
+  "zombie-stompin' boots": {
+    "maxFruit": 4,
+    "fruitSource": "https://growtopiawiki.com/w/Grimstone"
+  }
+}
