@@ -1,6 +1,6 @@
 # GrowTree
 
-GrowTree is a local-first farming portfolio and production planner for Growtopia. Track worlds and inventory, compare equipment-aware farming cycles, and plan seed purchases and splicing. GrowTree is an independent companion app for manual tracking and planning.
+GrowTree is a browser-based farming portfolio and production planner for Growtopia. Track worlds and inventory, compare equipment-aware farming cycles, and plan seed purchases and splicing. Open the deployed site to use it. Visitors need only a modern browser.
 
 | Workspace | What it does |
 | --- | --- |
@@ -10,7 +10,13 @@ GrowTree is a local-first farming portfolio and production planner for Growtopia
 | Massing | Expand a recipe tree, allocate owned seeds and estimate purchases and growth time. |
 | Market and history | Record bids and asks, import CSV, and compare logged cycle actuals with saved projections. |
 
-## Start locally
+## Use GrowTree
+
+Open the website URL shown in your repository’s **Settings → Pages** or on its `github-pages` deployment. The first visit starts with the bundled catalog and an empty portfolio. GrowTree saves your worlds, inventory, scenarios and history in IndexedDB in the current browser profile for that site. Personal workspace data stays in the browser.
+
+Use **Data management → Export full backup** before clearing site data or switching browsers, devices, or site addresses. **Restore workspace backup** loads that JSON in the destination browser. Private browsing can discard site data when the session ends.
+
+## Develop locally
 
 Install Node.js 24 LTS, which includes npm. From the project root, run:
 
@@ -19,9 +25,11 @@ npm ci
 npm run dev
 ```
 
-Open [http://127.0.0.1:3000](http://127.0.0.1:3000). The core app requires no account or API credentials. For a production-mode local run, use `npm run build` followed by `npm start`. GrowTree is a single-user service and binds to loopback.
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000). `npm run build` exports the production website to `out/`. Serve that directory through a static web host to preview the production build.
 
-SQLite stores the workspace at `.data/growtree.sqlite`. Export or restore a full JSON backup from **Data management**. To use a different database path, copy `.env.example` to `.env.local` and set `GROWTREE_DB`. Keep personal databases, backups and exports outside source control.
+### Bring an old workspace to the website
+
+Import an existing JSON backup through **Data management**. If you have the old SQLite file but lack a JSON backup, run `npm run backup:legacy` from the development checkout. The command reads `.data/growtree.sqlite` and creates `.data/growtree-backup-legacy.json`. It leaves the database untouched and refuses to replace a backup file. You can pass an alternate database file and output file with `npm run backup:legacy -- path/to/database.sqlite path/to/backup.json`.
 
 ## Workflow
 
@@ -50,11 +58,12 @@ npm test
 npm run typecheck
 npm run lint
 npm run build
+npm run check:static
 ```
 
 GitHub Actions runs these checks on Windows and Linux for pushes to `main` and pull requests. See the [contribution guide](CONTRIBUTING.md) for how to submit changes.
 
-## Publish the repository
+## Deploy on GitHub Pages
 
 Create an empty repository on GitHub. From your local GrowTree checkout, substitute your actual repository URL in these commands:
 
@@ -63,7 +72,7 @@ git remote add origin https://github.com/YOUR-USERNAME/GrowTree.git
 git push -u origin main
 ```
 
-For subsequent changes, use `git status` to review changes, `git add <file>` to stage them, then `git commit -m "Describe the change"` and `git push`. See [GitHub's guide to publishing an existing repository](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github).
+In **Settings → Pages**, set the source to **GitHub Actions**. In **Actions**, run **Deploy GrowTree to GitHub Pages** from `main` for the first deployment. Later pushes to `main` trigger it automatically. The workflow builds and publishes `out/`, with the repository path configured from GitHub Pages metadata. The deployment publishes app files and the bundled catalog. Each visitor gets a separate workspace in their browser. [GitHub Pages setup guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
 ## Data attribution
 

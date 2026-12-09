@@ -1,6 +1,7 @@
 'use client';
 import { useMemo,useState } from 'react';
 import type { Item } from './model';
+import { siteAsset } from './site-path';
 
 const formatter=new Intl.NumberFormat('en',{maximumFractionDigits:2});
 export const fmt=(n:number|undefined)=>n===undefined?'Unknown':formatter.format(n);
@@ -15,7 +16,7 @@ export function Sprite({item}:{item?:Pick<Item,'itemIcon'|'name'>}){
   const [broken,setBroken]=useState<string>();
   return path&&broken!==path
     // eslint-disable-next-line @next/next/no-img-element
-    ? <img className="sprite" src={path} alt={item.name} loading="lazy" decoding="async" onError={()=>setBroken(path)}/>
+    ? <img className="sprite" src={siteAsset(path)} alt={item.name} loading="lazy" decoding="async" onError={()=>setBroken(path)}/>
     : <span className="sprite placeholder" title="Item sprite unavailable" aria-label="Item sprite unavailable" role="img">◇</span>;
 }
 export function ItemName({item}:{item?:Item}){return <span className="item"><Sprite item={item}/>{item?.name??'Unknown item'}</span>}

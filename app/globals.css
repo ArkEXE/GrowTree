@@ -21,6 +21,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .topline{justify-content:space-between;margin-bottom:26px;color:var(--muted);font-size:12px}
 .local{display:flex;align-items:center;gap:8px}
 .local:before{content:"";width:7px;height:7px;background:var(--green);border-radius:50%}
+.local[data-storage=loading]:before{background:var(--muted)}
+.local[data-storage=error]:before{background:#ffb4a8}
 .section-head{justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(26px,4vw,41px);line-height:1.13;letter-spacing:-.045em;margin-bottom:8px}

@@ -1,6 +1,7 @@
 'use client';
-import { useMemo,useRef,useState } from 'react';
-import { catalogSchema,stateSchema,type State } from './model';
+import { useEffect,useMemo,useRef,useState } from 'react';
+import { catalogSchema,initialState,stateSchema,type State } from './model';
+import { readWorkspace,saveWorkspace,WorkspaceConflict,type WorkspaceEdit } from './browser-store';
 import { valuePortfolio } from './prices';
 import { Farms } from './farms';
 import { Simulator } from './simulator';
@@ -12,13 +13,26 @@ import { farmProjections } from './portfolio';
 const tabs=[['Overview','◫','Portfolio overview','Inventory, readiness and current-cycle projections.'],['Farms','▤','Farm registry','Manage worlds, planted trees, and loose inventory.'],['Collection','◈','RSP collection','Track farm targets against the Rare Seed Pack membership list.'],['Catalog','▦','Farming item catalog','Find items by seed evidence, splice recipes, or farmability.'],['Simulator','◉','Cycle simulator','Evaluate seed recovery, break workload and the WL cost of equipment choices.'],['Massing','⑂','Massing planner','Build a recipe plan from owned seeds and acquisition choices.'],['Market','⇄','Market quotes','Record dated bids and asks in World Locks per unit.'],['History','◷','Cycle history','Record actual results and preserve the inputs behind each cycle.'],['Settings','⚙','Data management','Import, export and back up this workspace.']] as const;
 type Tab=typeof tabs[number][0];
 type Actual=State['logs'][number];
-export function Dashboard({initial}:{initial:State}){
-  const [state,setState]=useState(initial);
+export function Dashboard(){
+  const [state,setState]=useState(initialState);
+  const [storage,setStorage]=useState<{status:'loading'|'ready'|'error';message?:string}>({status:'loading'});
   const [tab,setTab]=useState<Tab>('Overview');
   const [plotId,setPlotId]=useState<string>();
   const [catalogItemId,setCatalogItemId]=useState<string>();
   const [message,setMessage]=useState<{text:string;error?:boolean}>();
   const pending=useRef(false);
+  useEffect(()=>{
+    let cancelled=false;
+    void readWorkspace().then(saved=>{
+      if(cancelled)return;
+      setState(saved);
+      setStorage({status:'ready'});
+    },error=>{
+      if(cancelled)return;
+      setStorage({status:'error',message:error instanceof Error?error.message:'Browser storage could not be opened.'});
+    });
+    return ()=>{cancelled=true};
+  },[]);
   const current=tabs.find(t=>t[0]===tab)!;
   const projections=useMemo(()=>farmProjections(state),[state]);
   const valuation=useMemo(()=>valuePortfolio(state),[state]);
@@ -34,15 +48,21 @@ export function Dashboard({initial}:{initial:State}){
   const completed=eligible.filter(i=>(counts.get(i.id)?.size??0)>=(targets.get(i.id)?.farms??2)&&(planted.get(i.id)??0)>=(targets.get(i.id)?.trees??0)).length;
   const schedule=state.plots.filter(p=>p.trees>0&&p.readyAt).sort((a,b)=>(a.readyAt??'').localeCompare(b.readyAt??'')).slice(0,8);
   function navigate(next:Tab,plot?:string,item?:string){setPlotId(plot);setCatalogItemId(item);setTab(next);setMessage(undefined)}
-  async function update(payload:object,success:string){
+  async function update(operation:WorkspaceEdit,success:string){
+    if(storage.status!=='ready'){
+      setMessage({text:'GrowTree needs browser storage to save changes.',error:true});
+      return false;
+    }
     if(pending.current) return false;
     pending.current=true;
     try{
-      const response=await fetch('/api/workspace',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,revision:state.revision})});
-      const next=await response.json();
-      if(!response.ok) throw new Error(next.error||'Unable to save workspace.');
-      setState(stateSchema.parse(next));setMessage({text:success});return true;
-    }catch(error){setMessage({text:error instanceof Error?error.message:'Unable to save workspace.',error:true});return false}
+      const next=await saveWorkspace(state.revision,operation);
+      setState(next);setMessage({text:success});return true;
+    }catch(error){
+      if(error instanceof WorkspaceConflict)setState(error.current);
+      setMessage({text:error instanceof Error?error.message:'Unable to save workspace in this browser.',error:true});
+      return false;
+    }
     finally{pending.current=false}
   }
   const save=(next:State,success:string)=>update({action:'save',state:next},success);
@@ -69,12 +89,13 @@ export function Dashboard({initial}:{initial:State}){
     <aside className="rail">
       <div className="brand"><span className="mark" aria-hidden="true">♧</span>GrowTree</div>
       <nav aria-label="Workspace">{tabs.map(([name,icon])=><button key={name} aria-current={tab===name?'page':undefined} onClick={()=>navigate(name)}><span aria-hidden="true">{icon}</span>{name}</button>)}</nav>
-      <footer>Local workspace<br/>Asia/Jakarta · UTC+7</footer>
+      <footer>Browser workspace<br/>Asia/Jakarta · UTC+7</footer>
     </aside>
     <main className="main">
-      <div className="topline"><span>GrowTree / {tab}</span><span className="local">Local storage</span></div>
+      <div className="topline"><span>GrowTree / {tab}</span><span className="local" data-storage={storage.status}>{storage.status==='ready'?'Saved in this browser':storage.status==='loading'?'Opening browser workspace':'Browser storage unavailable'}</span></div>
       <header className="section-head"><div><h1>{current[2]}</h1><p>{current[3]}</p></div>{tab==='Overview'&&<button className="btn primary" onClick={()=>navigate('Farms')}>Manage farms →</button>}</header>
       {message&&<div role={message.error?'alert':'status'} className={'notice'+(message.error?' error':'')}>{message.text}</div>}
+      {storage.status==='error'&&<p className="notice error" role="alert">{storage.message} Allow site data and reload to enable saving.</p>}
       {tab==='Overview'&&<div className="stack">
         <div className="metrics">
           <Metric label="Worlds" value={fmt(state.worlds.length)} detail={state.plots.length+' plots · '+counts.size+' planted items'}/>
@@ -104,15 +125,16 @@ export function Dashboard({initial}:{initial:State}){
       {tab==='History'&&<Actuals state={state} record={actual}/>}
       {tab==='Settings'&&<section className="panel stack">
         <h2>Backups & transfers</h2>
+        <p>GrowTree saves this workspace to your browser profile on this site. Export a JSON backup before clearing site data or moving to another browser or device.</p>
         <div className="actions">
-          <button className="btn primary" onClick={()=>download('growtree-backup.json',JSON.stringify(state,null,2))}>Export full backup</button>
+          <button className="btn primary" disabled={storage.status!=='ready'} onClick={()=>download('growtree-backup.json',JSON.stringify(state,null,2))}>Export full backup</button>
           <button className="btn" onClick={()=>download('growtree-farms.csv',exportFarms(state),'text/csv')}>Export farms CSV</button>
           <button className="btn" onClick={()=>download('growtree-catalog.json',JSON.stringify(state.items,null,2))}>Export catalog</button>
         </div>
         <div className="form-grid">
           {([['Restore workspace backup','restore'],['Import farm CSV','farms'],['Merge versioned catalog JSON','catalog']] as const).map(([label,kind])=><label key={kind}>{label}<input type="file" accept={kind==='farms'?'.csv':'.json'} onChange={e=>{void load(e.target.files?.[0],kind);e.target.value=''}}/></label>)}
         </div>
-        <p>Use the exported CSV headers for bulk registration. Catalog imports merge by stable record ID. Preserve the ID when enriching an existing item.</p>
+        <p>Restore accepts backups from both the browser and the previous SQLite app. Use the exported CSV headers for bulk registration. Catalog imports merge by stable record ID.</p>
       </section>}
     </main>
   </div>
