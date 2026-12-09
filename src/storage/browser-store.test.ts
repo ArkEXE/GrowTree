@@ -1,7 +1,8 @@
 import { IDBFactory } from 'fake-indexeddb';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { initialState, type State } from './model';
-import { readWorkspace, saveWorkspace, WorkspaceConflict } from './browser-store';
+import { type State } from '@/domain/model';
+import { initialState } from '@/data/catalog';
+import { readWorkspace, saveWorkspace, WorkspaceConflict } from '@/storage/browser-store';
 
 const itemId = initialState.items[0].id;
 function farm(state: State, name = 'EXAMPLE'): State {
@@ -30,8 +31,8 @@ describe('browser workspace', () => {
       saveWorkspace(fresh.revision, { action: 'save', state: farm(fresh, 'FIRST') }),
       saveWorkspace(fresh.revision, { action: 'save', state: farm(fresh, 'SECOND') }),
     ]);
-    const saved = results.find(result => result.status === 'fulfilled');
-    const stale = results.find(result => result.status === 'rejected');
+    const saved = results.find((result) => result.status === 'fulfilled');
+    const stale = results.find((result) => result.status === 'rejected');
     expect(stale?.reason).toBeInstanceOf(WorkspaceConflict);
     expect(stale?.reason.current).toEqual(saved?.value);
     expect(await readWorkspace()).toEqual(saved?.value);
@@ -51,18 +52,35 @@ describe('browser workspace', () => {
   it('logs a cycle atomically and preserves it across ordinary saves', async () => {
     const saved = await saveWorkspace(0, { action: 'save', state: farm(initialState) });
     const actual = {
-      id: 'cycle', at: '2026-12-09T00:00:00Z', plotId: 'plot', itemId, worldName: 'EXAMPLE',
-      harvestBlocks: 12, harvestSeeds: 4, totalBreaks: 8, breakSeeds: 3, recoveredBlocks: 1,
-      replanted: 8, fuel: 0, food: 0, snapshot: '{}',
+      id: 'cycle',
+      at: '2026-12-09T00:00:00Z',
+      plotId: 'plot',
+      itemId,
+      worldName: 'EXAMPLE',
+      harvestBlocks: 12,
+      harvestSeeds: 4,
+      totalBreaks: 8,
+      breakSeeds: 3,
+      recoveredBlocks: 1,
+      replanted: 8,
+      fuel: 0,
+      food: 0,
+      snapshot: '{}',
     };
     const logged = await saveWorkspace(saved.revision, { action: 'actual', actual });
     expect(logged.plots[0]).toMatchObject({ trees: 8, seeds: 3, blocks: 7 });
     expect(logged.logs).toEqual([actual]);
-    const preserved = await saveWorkspace(logged.revision, { action: 'save', state: { ...logged, logs: [] } });
+    const preserved = await saveWorkspace(logged.revision, {
+      action: 'save',
+      state: { ...logged, logs: [] },
+    });
     expect(preserved.logs).toEqual([actual]);
-    await expect(saveWorkspace(preserved.revision, {
-      action: 'actual', actual: { ...actual, id: 'bad', replanted: 100 },
-    })).rejects.toThrow();
+    await expect(
+      saveWorkspace(preserved.revision, {
+        action: 'actual',
+        actual: { ...actual, id: 'bad', replanted: 100 },
+      }),
+    ).rejects.toThrow();
     expect(await readWorkspace()).toEqual(preserved);
   });
 
@@ -71,4 +89,3 @@ describe('browser workspace', () => {
     await expect(readWorkspace()).rejects.toThrow('Browser storage is unavailable');
   });
 });
-

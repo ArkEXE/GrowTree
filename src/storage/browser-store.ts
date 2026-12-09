@@ -1,14 +1,15 @@
-import { actualSchema, initialState, plotActual, stamp, stateSchema, withBundledCatalog, type State } from './model';
-import { siteBasePath } from './site-path';
+import { actualSchema, plotActual, stamp, stateSchema, type State } from '@/domain/model';
+import { initialState, withBundledCatalog } from '@/data/catalog';
+import { siteBasePath } from '@/shared/site-path';
 
 const storeName = 'workspace';
 const recordKey = 'current';
 const databaseName = 'growtree:' + (siteBasePath || '/');
 type Actual = State['logs'][number];
+export type SaveWorkspace = (state: State, message: string) => Promise<boolean>;
 
 export type WorkspaceEdit =
-  | { action: 'save' | 'restore'; state: State }
-  | { action: 'actual'; actual: Actual; readyAt?: string };
+  { action: 'save' | 'restore'; state: State } | { action: 'actual'; actual: Actual; readyAt?: string };
 
 export class WorkspaceConflict extends Error {
   constructor(readonly current: State) {
@@ -66,7 +67,8 @@ async function transact(edit?: { revision: number; operation: WorkspaceEdit }): 
       let result: State;
       let failure: unknown;
       transaction.oncomplete = () => resolve(result);
-      transaction.onabort = () => reject(failure ?? transaction.error ?? new Error('Browser storage transaction was interrupted.'));
+      transaction.onabort = () =>
+        reject(failure ?? transaction.error ?? new Error('Browser storage transaction was interrupted.'));
       request.onsuccess = () => {
         try {
           const current = parseWorkspace(request.result);

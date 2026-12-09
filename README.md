@@ -53,6 +53,10 @@ Export the farm CSV and catalog JSON for their field structures. Catalog enrichm
 
 ## Checks
 
+For the code map and troubleshooting steps, see [Debugging GrowTree](docs/DEBUGGING.md).
+
+Run the full verification suite with `npm run verify`, or use the individual commands below.
+
 ```sh
 npm test
 npm run typecheck
