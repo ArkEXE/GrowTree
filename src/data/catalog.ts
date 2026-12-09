@@ -1,5 +1,12 @@
 import type { z } from 'zod';
-import { catalogSchema, itemSchema, stateSchema, type Item, type State } from '@/domain/model';
+import {
+  catalogSchema,
+  isBrowsableCatalogItem,
+  itemSchema,
+  stateSchema,
+  type Item,
+  type State,
+} from '@/domain/model';
 import rsp from './rsp.json';
 import splicable from './splicable.json';
 import farmable from './farmable.json';
@@ -105,7 +112,12 @@ function sourcedItem(name: string, path: string): z.input<typeof itemSchema> {
   wikiPaths.set(wikiPath, item);
   return item;
 }
-for (const [name, path] of splicable.entries) sourcedItem(name, path).spliceSource = splicable.source;
+for (const [name, path] of splicable.entries) {
+  if (isBrowsableCatalogItem('wiki-page:' + decodeURIComponent(path.slice(3)))) {
+    const itemName = name === "Stylin' Dress (disambiguation)" ? "Stylin' Dress" : name;
+    sourcedItem(itemName, path).spliceSource = splicable.source;
+  }
+}
 for (const [name, path] of farmable.entries) {
   const item = sourcedItem(name, path);
   item.farmabilitySource = farmable.source;

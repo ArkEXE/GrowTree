@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import type { State } from '@/domain/model';
+import { isBrowsableCatalogItem, type State } from '@/domain/model';
 import { farmProjections } from '@/domain/portfolio';
 import type { SaveWorkspace } from '@/storage/browser-store';
 import { fmt, ItemName, Metric } from '@/shared/ui';
@@ -37,7 +37,7 @@ export function Collection({
   const rows = useMemo(() => {
     const targetById = new Map(state.targets.map((target) => [target.itemId, target]));
     return state.items
-      .filter((i) => allItems || i.rsp)
+      .filter((i) => isBrowsableCatalogItem(i.id) && (allItems || i.rsp))
       .map((item) => {
         const assigned = targetById.get(item.id);
         const target = assigned ?? { itemId: item.id, farms: 2, skip: false };

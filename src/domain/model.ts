@@ -163,6 +163,20 @@ export const stateSchema = z
 export type State = z.infer<typeof stateSchema>;
 export type Item = z.infer<typeof itemSchema>;
 export type Quote = z.infer<typeof quoteSchema>;
+
+const wikiIndexPages = new Set([
+  'wiki-page:Card_Block_(disambiguation)',
+  'wiki-page:Chemsynth_Tool',
+  'wiki-page:List_of_Color_Blocks',
+  'wiki-page:Paint_Bucket_(disambiguation)',
+  'wiki-page:Super_Villains_(Update)/Items',
+  'wiki-page:Superhero_Uniform',
+  'wiki-page:Superpower_Card',
+]);
+
+export function isBrowsableCatalogItem(id: string) {
+  return !/^wiki-page:(User|Guide|Template):/.test(id) && !wikiIndexPages.has(id);
+}
 export function profileInputs(profile: State['profiles'][number] | undefined, itemId: string) {
   if (!profile) return;
   const { rabbit, ...inputs } = profile.inputs;

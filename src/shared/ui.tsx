@@ -1,7 +1,8 @@
 'use client';
-import { useMemo, useState } from 'react';
-import type { Item } from '@/domain/model';
+import { useMemo, useRef, useState } from 'react';
+import { isBrowsableCatalogItem, type Item } from '@/domain/model';
 import { siteAsset } from '@/shared/site-path';
+import { catalogSprite } from '@/shared/catalog-sprite';
 
 const formatter = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
 const dateFormatter = new Intl.DateTimeFormat('en-GB', {
@@ -23,10 +24,10 @@ export function Sprite({
   item,
   decorative = false,
 }: {
-  item?: Pick<Item, 'itemIcon' | 'name'>;
+  item?: Pick<Item, 'itemIcon' | 'name' | 'parentId'>;
   decorative?: boolean;
 }) {
-  const path = item?.itemIcon?.path;
+  const path = item && catalogSprite(item)?.path;
   const [broken, setBroken] = useState<string>();
   return path && broken !== path ? (
     // eslint-disable-next-line @next/next/no-img-element
@@ -46,7 +47,7 @@ export function Sprite({
       aria-hidden={decorative || undefined}
       role={decorative ? undefined : 'img'}
     >
-      ◇
+      ?
     </span>
   );
 }
@@ -70,43 +71,61 @@ export function ItemPicker({
   label?: string;
 }) {
   const [query, setQuery] = useState('');
+  const [expanded, setExpanded] = useState(false);
+  const disclosure = useRef<HTMLDetailsElement>(null);
+  const summary = useRef<HTMLElement>(null);
   const item = items.find((i) => i.id === value);
   const matches = useMemo(
     () =>
       items
-        .filter((i) => i.name.toLowerCase().includes(query.trim().toLowerCase()))
+        .filter(
+          (i) => isBrowsableCatalogItem(i.id) && i.name.toLowerCase().includes(query.trim().toLowerCase()),
+        )
         .sort((a, b) => a.name.localeCompare(b.name)),
     [items, query],
   );
-  const choices = matches.slice(0, 60);
-  if (item && !choices.some((i) => i.id === value)) choices.unshift(item);
   return (
-    <div className="picker">
-      <label>
-        {label} search
-        <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search item names" />
-      </label>
-      <label>
-        {label}
-        <span className="picker-select">
-          <Sprite item={item} />
-          <select value={value} onChange={(e) => onChange(e.target.value)}>
-            {choices.map((i) => (
-              <option key={i.id} value={i.id}>
-                {i.name}
-              </option>
-            ))}
-          </select>
+    <details
+      className="item-picker"
+      ref={disclosure}
+      onToggle={(event) => setExpanded(event.currentTarget.open)}
+    >
+      <summary ref={summary} className="picker-select">
+        <Sprite item={item} decorative />
+        <span>
+          {label} · {item?.name ?? 'Choose an item'}
         </span>
-      </label>
-      {(matches.length > 60 || matches.length === 0) && (
-        <small>
-          {matches.length === 0
-            ? 'No items match.'
-            : `Showing up to 60 of ${matches.length} matches. Type to narrow the results.`}
-        </small>
+      </summary>
+      {expanded && (
+        <div className="item-picker-panel">
+          <label>
+            {label} search
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search item names" />
+          </label>
+          <div className="item-picker-results">
+            {matches.slice(0, 60).map((choice) => (
+              <button
+                type="button"
+                className="item"
+                key={choice.id}
+                aria-current={choice.id === value || undefined}
+                onClick={() => {
+                  if (disclosure.current) disclosure.current.open = false;
+                  setQuery('');
+                  onChange(choice.id);
+                  summary.current?.focus();
+                }}
+              >
+                <Sprite item={choice} decorative />
+                {choice.name}
+              </button>
+            ))}
+          </div>
+          {matches.length === 0 && <small>No items match.</small>}
+          {matches.length > 60 && <small>Showing 60 of {matches.length} matches.</small>}
+        </div>
       )}
-    </div>
+    </details>
   );
 }
 export function Metric({

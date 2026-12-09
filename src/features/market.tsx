@@ -6,8 +6,16 @@ import { parsePrice, quoteIndex } from '@/domain/prices';
 import type { SaveWorkspace } from '@/storage/browser-store';
 import { csv } from '@/storage/transfers';
 import { date, download, Empty, ItemName, ItemPicker, Sprite } from '@/shared/ui';
+import { EquipmentIcon, equipmentId } from '@/shared/equipment-icon';
 
 type Quote = State['quotes'][number];
+
+function MarketSprite({ value, item }: { value: string; item?: State['items'][number] }) {
+  const id = equipmentId(value);
+  if (id) return <EquipmentIcon id={id} decorative />;
+  return <Sprite item={item} decorative />;
+}
+
 export function Market({
   state,
   save,
@@ -27,6 +35,8 @@ export function Market({
   const wl = parsePrice(offer);
   const prices = useMemo(() => quoteIndex(state.quotes), [state.quotes]);
   const names = new Map(state.items.map((x) => [x.id, x]));
+  const byName = new Map(state.items.map((item) => [item.name.toLowerCase(), item]));
+  const catalogItem = (value: string) => names.get(value) ?? byName.get(value.trim().toLowerCase());
   const labels: Record<string, string> = {
     fuel: 'Fuel Pack',
     song: 'Songpyeon',
@@ -35,7 +45,7 @@ export function Market({
   };
   const rows = [...state.quotes]
     .filter((q) =>
-      (names.get(q.itemId)?.name ?? labels[q.itemId] ?? q.itemId)
+      (catalogItem(q.itemId)?.name ?? labels[q.itemId] ?? q.itemId)
         .toLowerCase()
         .includes(filter.toLowerCase()),
     )
@@ -115,18 +125,24 @@ export function Market({
         ) : kind === 'consumable' ? (
           <label>
             Consumable
-            <select value={asset} onChange={(e) => setAsset(e.target.value)}>
-              {Object.entries(labels).map(([id, name]) => (
-                <option key={id} value={id}>
-                  {name}
-                </option>
-              ))}
-            </select>
+            <span className="picker-select">
+              <MarketSprite value={asset} item={catalogItem(asset)} />
+              <select value={asset} onChange={(e) => setAsset(e.target.value)}>
+                {Object.entries(labels).map(([id, name]) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </span>
           </label>
         ) : (
           <label>
             Gear name or ID
-            <input required value={asset} onChange={(e) => setAsset(e.target.value)} />
+            <span className="picker-select">
+              <MarketSprite value={asset} item={catalogItem(asset)} />
+              <input required value={asset} onChange={(e) => setAsset(e.target.value)} />
+            </span>
           </label>
         )}
         <div className="actions">
@@ -194,11 +210,11 @@ export function Market({
                 {rows.map((q) => (
                   <tr key={q.id}>
                     <td>
-                      {names.has(q.itemId) ? (
-                        <ItemName item={names.get(q.itemId)} />
+                      {catalogItem(q.itemId) ? (
+                        <ItemName item={catalogItem(q.itemId)} />
                       ) : (
                         <span className="item">
-                          <Sprite />
+                          <MarketSprite value={q.itemId} />
                           {labels[q.itemId] ?? q.itemId}
                         </span>
                       )}

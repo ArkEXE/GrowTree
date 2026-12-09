@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
-import { catalogSchema, stateSchema } from '@/domain/model';
+import { catalogSchema, isBrowsableCatalogItem, stateSchema } from '@/domain/model';
 import { bundledCatalogVersion, initialState, starterCatalog, withBundledCatalog } from '@/data/catalog';
 import splicable from '@/data/splicable.json';
 import { importFarms, exportFarms, importQuotes } from '@/storage/transfers';
@@ -12,11 +12,15 @@ it('validates the catalog snapshot and duplicate records', () => {
   expect(starterCatalog.filter((i) => i.rsp)).toHaveLength(253);
   expect(catalogSchema.safeParse([...starterCatalog, first]).success).toBe(false);
 });
-it('includes every source category entry, non-RSP recipe ingredients, and distinct seed evidence', () => {
+it('loads game items from the source category and skips wiki index and user pages', () => {
   const items = new Map(starterCatalog.map((i) => [i.name.toLowerCase(), i]));
   expect(splicable.entries).toHaveLength(1175);
   const paths = new Map(starterCatalog.filter((i) => i.source).map((i) => [i.source, i]));
   for (const [name, path] of splicable.entries) {
+    if (!isBrowsableCatalogItem('wiki-page:' + decodeURIComponent(path.slice(3)))) {
+      expect(items.has(name.trim().toLowerCase())).toBe(false);
+      continue;
+    }
     const entry = items.get(name.trim().toLowerCase()) ?? paths.get('https://growtopiawiki.com' + path);
     expect(entry?.spliceSource, name).toBe(splicable.source);
   }
@@ -52,9 +56,11 @@ it('uses a parent block image and flags an unavailable item sprite', () => {
   const html = renderToStaticMarkup(createElement(ItemName, { item }));
   expect(html).toContain('/sprites/block.png');
   expect(html).not.toContain('/sprites/seed.png');
-  expect(renderToStaticMarkup(createElement(ItemName, { item: { ...first, seedIcon } }))).toContain(
-    'Item sprite unavailable',
-  );
+  expect(
+    renderToStaticMarkup(
+      createElement(ItemName, { item: { ...first, name: 'Unverified test item', seedIcon } }),
+    ),
+  ).toContain('Item sprite unavailable');
 });
 it('round-trips quoted farm notes and rejects a duplicate bulk import', () => {
   const input =
