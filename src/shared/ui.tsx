@@ -75,15 +75,14 @@ export function ItemPicker({
   const disclosure = useRef<HTMLDetailsElement>(null);
   const summary = useRef<HTMLElement>(null);
   const item = items.find((i) => i.id === value);
-  const matches = useMemo(
-    () =>
-      items
-        .filter(
-          (i) => isBrowsableCatalogItem(i.id) && i.name.toLowerCase().includes(query.trim().toLowerCase()),
-        )
-        .sort((a, b) => a.name.localeCompare(b.name)),
-    [items, query],
+  const catalog = useMemo(
+    () => items.filter((i) => isBrowsableCatalogItem(i.id)).sort((a, b) => a.name.localeCompare(b.name)),
+    [items],
   );
+  const normalizedQuery = query.trim().toLowerCase();
+  const matches = normalizedQuery
+    ? catalog.filter((i) => i.name.toLowerCase().includes(normalizedQuery))
+    : catalog;
   return (
     <details
       className="item-picker"
@@ -148,7 +147,6 @@ export function Metric({
 export function Empty({ children }: { children: React.ReactNode }) {
   return (
     <div className="empty">
-      <span aria-hidden="true">◇</span>
       <p>{children}</p>
     </div>
   );

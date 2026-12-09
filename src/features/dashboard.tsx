@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
 import { catalogSchema, stateSchema } from '@/domain/model';
+import { EquipmentIcon, type EquipmentId } from '@/shared/equipment-icon';
 import { Overview } from './overview';
 import type { ImportKind } from './settings';
 import { useWorkspace } from './use-workspace';
@@ -15,30 +16,25 @@ const Market = dynamic(() => import('./market').then((module) => module.Market))
 const Massing = dynamic(() => import('./massing').then((module) => module.Massing));
 const Settings = dynamic(() => import('./settings').then((module) => module.Settings));
 
-const tabs = [
-  ['Overview', '◫', 'Portfolio overview', 'Inventory, readiness and current-cycle projections.'],
-  ['Farms', '▤', 'Farm registry', 'Manage worlds, planted trees, and loose inventory.'],
-  ['Collection', '◈', 'RSP collection', 'Track farm targets against the Rare Seed Pack membership list.'],
-  ['Catalog', '▦', 'Farming item catalog', 'Find items by seed evidence, splice recipes, or farmability.'],
-  [
-    'Simulator',
-    '◉',
-    'Cycle simulator',
-    'Evaluate seed recovery, break workload and the WL cost of equipment choices.',
-  ],
-  ['Massing', '⑂', 'Massing planner', 'Build a recipe plan from owned seeds and acquisition choices.'],
-  ['Market', '⇄', 'Market quotes', 'Record dated bids and asks in World Locks per unit.'],
-  ['History', '◷', 'Cycle history', 'Record actual results and preserve the inputs behind each cycle.'],
-  ['Settings', '⚙', 'Data management', 'Import, export and back up this workspace.'],
-] as const;
-type Tab = (typeof tabs)[number][0];
+const tabs = {
+  Overview: ['Farm overview', 'farmer'],
+  Farms: ['Farm registry', 'harvester'],
+  Collection: ['RSP collection', 'clover'],
+  Catalog: ['Item catalog', 'builder'],
+  Simulator: ['Cycle simulator', 'rayman'],
+  Massing: ['Massing planner', 'dcs'],
+  Market: ['Market quotes', 'ances'],
+  History: ['Cycle history', 'pickaxe'],
+  Settings: ['Workspace data', 'fuel'],
+} as const satisfies Record<string, readonly [string, EquipmentId]>;
+type Tab = keyof typeof tabs;
+const tabNames = Object.keys(tabs) as Tab[];
 
 export function Dashboard() {
   const { state, storage, message, setMessage, update, save, actual } = useWorkspace();
   const [tab, setTab] = useState<Tab>('Overview');
   const [plotId, setPlotId] = useState<string>();
   const [catalogItemId, setCatalogItemId] = useState<string>();
-  const current = tabs.find((t) => t[0] === tab)!;
   function navigate(next: Tab, plot?: string, item?: string) {
     setPlotId(plot);
     setCatalogItemId(item);
@@ -74,49 +70,41 @@ export function Dashboard() {
       <aside className="rail">
         <div className="brand">
           <span className="mark" aria-hidden="true">
-            ♧
+            <EquipmentIcon id="clover" decorative />
           </span>
           GrowTree
         </div>
         <nav aria-label="Workspace">
-          {tabs.map(([name, icon]) => (
+          {tabNames.map((name) => (
             <button
               key={name}
               aria-current={tab === name ? 'page' : undefined}
               onClick={() => navigate(name)}
             >
-              <span aria-hidden="true">{icon}</span>
+              <EquipmentIcon id={tabs[name][1]} decorative />
               {name}
             </button>
           ))}
         </nav>
-        <footer>
-          Browser workspace
-          <br />
-          Asia/Jakarta · UTC+7
-        </footer>
+        <footer>Asia/Jakarta · UTC+7</footer>
       </aside>
       <main className="main">
-        <div className="topline">
-          <span>GrowTree / {tab}</span>
-          <span className="local" data-storage={storage.status}>
+        <header className="workspace-header">
+          <div className="local" data-storage={storage.status} role="status">
             {storage.status === 'ready'
-              ? 'Saved in this browser'
+              ? 'Saved locally'
               : storage.status === 'loading'
-                ? 'Opening browser workspace'
-                : 'Browser storage unavailable'}
-          </span>
-        </div>
-        <header className="section-head">
-          <div>
-            <h1>{current[2]}</h1>
-            <p>{current[3]}</p>
+                ? 'Opening workspace'
+                : 'Storage unavailable'}
           </div>
-          {tab === 'Overview' && (
-            <button className="btn primary" onClick={() => navigate('Farms')}>
-              Manage farms →
-            </button>
-          )}
+          <div className="section-head">
+            <h1>{tabs[tab][0]}</h1>
+            {tab === 'Overview' && (
+              <button className="btn primary" onClick={() => navigate('Farms')}>
+                Manage farms
+              </button>
+            )}
+          </div>
         </header>
         {message && (
           <div

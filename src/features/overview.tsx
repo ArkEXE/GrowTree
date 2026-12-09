@@ -49,7 +49,7 @@ export function Overview({
   const subtotal = projectedProfit.length ? projectedProfit.reduce((a, b) => a + b, 0) : undefined;
   return (
     <div className="stack">
-      <div className="metrics">
+      <div className="metrics overview-metrics">
         <Metric
           label="Worlds"
           value={fmt(state.worlds.length)}
@@ -58,12 +58,12 @@ export function Overview({
         <Metric
           label="Planted trees"
           value={fmt(state.plots.reduce((n, p) => n + p.trees, 0))}
-          detail="Standing trees valued as seed-equivalent"
+          detail="Valued as seed equivalents"
         />
         <Metric
           label="RSP targets complete"
           value={completed + ' / ' + eligible.length}
-          detail="Two planted worlds by default"
+          detail="Default: two worlds per item"
         />
         <Metric
           label="Liquidation subtotal · WL"
@@ -124,7 +124,7 @@ export function Overview({
               </table>
             </div>
           ) : (
-            <Empty>Plots with a ready time appear here.</Empty>
+            <Empty>No harvests scheduled.</Empty>
           )}
         </section>
         <section className="panel stack">
@@ -162,22 +162,19 @@ export function Overview({
               </table>
             </div>
           ) : (
-            <Empty>Add a farm plot and attach a calibrated loadout to project its next cycle.</Empty>
+            <Empty>Assign a calibrated loadout to a plot to see projections.</Empty>
           )}
         </section>
       </div>
       <section className="panel stack">
         <h2>Cycle records</h2>
-        <p>
-          {state.logs.length} recorded cycles. Inventory changes are reflected in current holdings. Realized
-          sale proceeds are not recorded.
-        </p>
+        <p>{fmt(state.logs.length)} recorded · Inventory updated after each cycle</p>
         <div className="actions">
           <button className="btn" onClick={() => openHistory()}>
-            Open cycle history
+            Cycle history
           </button>
           <button className="btn" onClick={() => openSimulator()}>
-            Open simulator
+            Cycle simulator
           </button>
         </div>
       </section>

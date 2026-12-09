@@ -14,7 +14,7 @@ GrowTree helps you track your Growtopia farms, plan splices, and see whether a f
 
 ## Keep your progress
 
-Your farms, quotes, and saved scenarios stay in the browser profile where you entered them. Before clearing browser data or switching devices, choose **Data management → Export full backup**. Use **Restore workspace backup** to bring your progress into another browser.
+Your farms, quotes, and saved scenarios stay in the browser profile where you entered them. Before clearing browser data or switching devices, choose **Settings → Export full backup**. Use **Restore workspace backup** to bring your progress into another browser.
 
 ## About the estimates
 
