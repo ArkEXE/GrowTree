@@ -42,7 +42,7 @@ export const groups: { title: string; fields: [keyof CycleInput, string][] }[] =
       ['returnRate', 'Baseline block return / break'],
       ['eligibleBreakShare', 'Eligible break share for one extra-block item'],
       ['breakOverride', 'Combined equipped block return'],
-      ['foodReturn', 'Total Lucky! block return'],
+      ['foodReturn', 'Total blocks recovered per break with Lucky!'],
     ],
   },
   {

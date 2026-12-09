@@ -18,6 +18,7 @@ import {
   type CycleDraft,
 } from '@/domain/cycle-defaults';
 import { quoteIndex } from '@/domain/prices';
+import { referenceCalibration, referenceCycle, referencePlan } from '@/domain/reference-cycle';
 import { download, fmt, ItemPicker, Metric } from '@/shared/ui';
 import { EquipmentIcon } from '@/shared/equipment-icon';
 
@@ -114,6 +115,8 @@ export function Simulator({
     [input, demo, item, stored, plots, community],
   );
   const data = automatic.input;
+  const reference = referenceCycle(item, data.trees);
+  const calibration = !demo && reference ? referenceCalibration(reference, data) : undefined;
   const computed = useMemo(() => {
     try {
       const result = project(data);
@@ -731,6 +734,61 @@ export function Simulator({
                       minutes when continuously needed
                     </p>
                   ))}
+                </details>
+              )}
+              {!demo && reference && (
+                <details>
+                  <summary>{item?.name} reference calculator</summary>
+                  <p>
+                    Estimates based on the screenshot harvest tiers and fitted break rates. The comparison
+                    starts at {fmt(reference.startingTrees)} trees and assumes 10 cycles of full reinvestment
+                    with continuous Clover and guild coverage and no capacity limit.
+                  </p>
+                  {reference.galaxySkin && (
+                    <p>
+                      This benchmark includes Galaxy Skin. It uses the observed Bricks harvest average of
+                      4.2 blocks per tree. Galaxy Skin is unavailable in the main loadout, so these fitted
+                      rates are shown in this comparison only.
+                    </p>
+                  )}
+                  {calibration && (
+                    <p>
+                      <button onClick={() => setInput((previous) => ({ ...previous, ...calibration }))}>
+                        Apply reference rates to this loadout
+                      </button>{' '}
+                      Applies fitted rates to the main projection. Your capacity and buff timing still apply.
+                    </p>
+                  )}
+                  <div className="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Cycle</th>
+                          <th>Trees</th>
+                          <th>Blocks</th>
+                          <th>Harvest seeds</th>
+                          <th>Break seeds</th>
+                          <th>Total seeds</th>
+                          <th>Retention</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {referencePlan(reference).map((step) => (
+                          <tr key={step.cycle}>
+                            <td>{step.cycle}</td>
+                            <td>{fmt(step.trees)}</td>
+                            <td>{fmt(step.blocks)}</td>
+                            <td>{fmt(step.direct)}</td>
+                            <td>{fmt(step.broken)}</td>
+                            <td>{fmt(step.total)}</td>
+                            <td>
+                              {step.retention === undefined ? 'Unknown' : fmt(step.retention * 100) + '%'}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </details>
               )}
               <div className="form-grid">

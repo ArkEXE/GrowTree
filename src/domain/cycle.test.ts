@@ -13,6 +13,7 @@ import { initialState, starterCatalog } from '@/data/catalog';
 import { parsePrice, quoteIndex, valuePortfolio } from '@/domain/prices';
 import { planMass } from '@/domain/massing';
 import { farmProjections } from '@/domain/portfolio';
+import { referenceCalibration, referenceCycle, referencePlan } from './reference-cycle';
 
 const base: CycleInput = {
   trees: 100,
@@ -24,6 +25,93 @@ const base: CycleInput = {
   returnRate: 0,
 };
 describe('cycle accounting', () => {
+  it('reproduces the reported tenth-cycle retention for both screenshot benchmarks', () => {
+    const asteroid = referencePlan(
+      referenceCycle(
+        starterCatalog.find((item) => item.name === 'Asteroid'),
+        2400,
+      )!,
+    ).at(-1)!;
+    const chandelier = referencePlan(
+      referenceCycle(
+        starterCatalog.find((item) => item.name === 'Chandelier'),
+        2600,
+      )!,
+    ).at(-1)!;
+    expect((asteroid.retention! * 100).toFixed(2)).toBe('114.30');
+    expect((chandelier.retention! * 100).toFixed(2)).toBe('170.42');
+    expect(asteroid.total).toBe(9136);
+    expect(chandelier.total).toBe(537355);
+  });
+
+  it('selects reference rates by harvest tier and rarity for other catalog items', () => {
+    const bathtub = starterCatalog.find((item) => item.name === 'Bathtub')!;
+    const pepper = starterCatalog.find((item) => item.name === 'Pepper Tree')!;
+    expect(referenceCycle(bathtub, 1000)).toMatchObject({
+      baseFruit: 2.5,
+      direct: 0.16,
+      breakYield: 0.386789,
+    });
+    expect(referenceCycle(pepper, 1500)).toMatchObject({
+      baseFruit: 3.75,
+      direct: 0.07,
+      breakYield: 0.3962488,
+    });
+    expect(referenceCycle({ ...pepper, maxFruit: 12 }, 1000)).toMatchObject({
+      baseFruit: 5,
+      breakYield: 0.3962488,
+    });
+    expect(referenceCycle({ ...bathtub, rarity: undefined }, 1000)).toBeUndefined();
+    expect(referenceCycle({ ...bathtub, seedDrop: 'never' }, 1000)).toBeUndefined();
+    expect(referenceCycle({ ...bathtub, fruitConflict: true }, 1000)).toBeUndefined();
+  });
+
+  it('matches the Bricks benchmark with Galaxy Skin without changing other 12-fruit estimates', () => {
+    const bricks = starterCatalog.find((item) => item.name === 'Bricks')!;
+    const reference = referenceCycle(bricks, 2600)!;
+    expect(reference.galaxySkin).toBe(true);
+    const cycles = referencePlan(reference);
+    expect(cycles[0]).toMatchObject({ blocks: 10920, direct: 858, broken: 4399, total: 5257 });
+    expect((cycles[9].retention! * 100).toFixed(2)).toBe('202.19');
+    expect(cycles[9].total).toBe(2968404);
+    expect(referenceCycle({ ...bricks, name: 'Stone Wall' }, 2600)).toMatchObject({
+      baseFruit: 5,
+      breakYield: 0.3962488,
+      galaxySkin: false,
+    });
+  });
+
+  it('uses screenshot-fitted rates only for the matching loadout and keeps timed coverage', () => {
+    const equipped = {
+      ...base,
+      rarity: 54,
+      trees: 2400,
+      capacity: 2400,
+      target: 2400,
+      communityEquipment: true,
+      returnRate: 1 / 12,
+      bpm: 60,
+      harvester: 'sorrows',
+      fuel: true,
+      dcs: true,
+      ances: 5,
+      builder: 10,
+      bbh: true,
+      wws: true,
+      food: 'clover',
+      guild: true,
+    } as const;
+    const reference = referenceCycle(
+      starterCatalog.find((item) => item.name === 'Asteroid'),
+      2400,
+    )!;
+    const calibration = referenceCalibration(reference, equipped)!;
+    const full = project({ ...equipped, ...calibration });
+    expect(full.retention).toBeCloseTo(1.143, 4);
+    expect(project({ ...equipped, ...calibration, foodCap: 1 }).retention!).toBeLessThan(full.retention!);
+    expect(referenceCalibration(reference, { ...equipped, ances: 6 })).toBeUndefined();
+    expect(referenceCalibration(reference, { ...equipped, fuelCap: 1 })).toBeUndefined();
+  });
   it('reproduces the explicitly synthetic fixture', () => {
     const r = project({ ...base, trees: 2450, target: 2450, capacity: 2450, fruit: 2.7, direct: 0.1 });
     expect(r.recovered).toBe(1898.75);
@@ -93,6 +181,27 @@ describe('cycle accounting', () => {
     expect(project({ ...base, tool: 'rayman', group: 3, hits: 6, pps: 2 }).active).toBe(100);
     expect(punchEvents(4, 3, 6)).toBe(12);
     expect(project(base).active).toBeUndefined();
+  });
+  it('rolls guild recovery separately and applies Builder to all recovered blocks', () => {
+    const equipped = {
+      ...base,
+      communityEquipment: true,
+      returnRate: 0.2,
+      ances: 6,
+      bbh: true,
+      wws: true,
+      bpm: 60,
+      food: 'song' as const,
+    };
+    const recovery = (overrides: Partial<CycleInput>) =>
+      1 - 100 / project({ ...equipped, ...overrides }).total!;
+    const withoutGuild = recovery({});
+    const withGuild = recovery({ guild: true });
+    expect(withoutGuild - recovery({ food: 'none' })).toBeCloseTo(0.8 * 0.1);
+    expect(withGuild - withoutGuild).toBeCloseTo(0.8 * 0.01);
+    expect(recovery({ guild: true, builder: 10 })).toBeCloseTo(withGuild * 1.03);
+    expect(recovery({ guild: true, guildSeconds: 0, builder: 10 })).toBeCloseTo(withoutGuild * 1.03);
+    expect(recovery({ guild: true, guildReturn: 0.3, guildFoodReturn: 0.4, builder: 10 })).toBeCloseTo(0.4);
   });
   it('sizes exact food boundaries and uses existing coverage across pauses', () => {
     expect([0, 1800, 1801].map((n) => foodUnits(n))).toEqual([0, 1, 2]);

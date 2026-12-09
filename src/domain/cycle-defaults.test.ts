@@ -35,16 +35,39 @@ it('projects the Asteroid loadout with no allocation, calibration or timing inpu
     missingPrices: ['seed bid', 'Fuel Pack ask', 'Lucky! item ask', 'allocated guild potion cost'],
   });
   expect(resolved.assumedPunchRate).toBe(true);
-  expect(result.net).toBeCloseTo(108.04);
+  expect(result.net).toBeCloseTo(181.54);
   expect(result.active).toBeCloseTo(result.total! * 2);
-  expect(result.retention).toBeCloseTo(1.045);
+  expect(result.retention).toBeCloseTo(1.07564);
   const priced = project({ ...resolved.input, seedBid: 2, fuelAsk: 0.25, foodAsk: 1, guildCost: 0 });
-  expect(priced.profit).toBeCloseTo(145.08);
+  expect(priced.profit).toBeCloseTo(292.08);
   const faster = resolveCycleDraft({ ...draft, bpm: 120 }, { item, community: true });
   expect(faster.assumedPunchRate).toBe(false);
   expect(project(faster.input).food).toBe(3);
   expect(project({ ...resolved.input, foodCap: 1 }).net!).toBeLessThan(result.net!);
   expect(project(resolveCycleDraft(draft, { item }).input).total).toBeUndefined();
+});
+
+it('models the level 5 Clover loadout and accepts an observed-return calibration', () => {
+  const item = starterCatalog.find((entry) => entry.name === 'Asteroid')!;
+  const { input } = resolveCycleDraft(
+    {
+      trees: 2600,
+      harvester: 'sorrows',
+      fuel: true,
+      dcs: true,
+      ances: 5,
+      builder: 10,
+      wws: true,
+      bbh: true,
+      food: 'clover',
+    },
+    { item, community: true },
+  );
+  const expected = project(input);
+  expect(expected.retention).toBeCloseTo(1.04883);
+  expect(project({ ...input, food: 'song' }).retention).toBe(expected.retention);
+  expect(project({ ...input, foodCap: 1 }).retention!).toBeLessThan(expected.retention!);
+  expect(project({ ...input, foodReturn: 0.35843627 }).retention).toBeCloseTo(1.14);
 });
 
 it('keeps the selected item page and mechanics separate from recipe harvest evidence', () => {

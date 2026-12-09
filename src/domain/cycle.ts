@@ -3,7 +3,7 @@ import { count, quantity } from '@/domain/model';
 
 const probability = z.number().min(0).max(1);
 const recovery = z.number().min(0).lt(1);
-export const mechanicsVersion = 'cycle-2026-12-10.3';
+export const mechanicsVersion = 'cycle-2026-12-10.5';
 export const planningPunchesPerSecond = 2;
 const wiki = 'https://growtopiawiki.com/w/';
 export const builderRates = [0, 0, 0.005, 0.005, 0.01, 0.01, 0.015, 0.015, 0.02, 0.02, 0.03] as const;
@@ -312,15 +312,16 @@ function communityBreakRates(i: ValidCycle) {
   const ordinary = i.returnRate;
   if (!i.communityEquipment || ordinary === undefined || i.rabbit) return;
 
-  // Conditional model: Builder doubles ordinary block drops. Independent extra-block
-  // rolls can recover one block on other eligible breaks, even if several rolls succeed.
+  // Conditional model: Lucky! and guild each roll separately from gear.
+  // Builder can double recovered blocks from any layer.
   const eligible = i.eligibleBreakShare ?? 1 - ordinary;
   const noGearProc =
     (1 - (i.ances === undefined ? 0 : ancestralRates[i.ances])) * (i.bbh ? 0.98 : 1) * (i.wws ? 0.98 : 1);
-  const base = i.breakOverride ?? ordinary * (1 + builderRates[i.builder]) + eligible * (1 - noGearProc);
-  const withTimed = (noTimedProc: number) =>
-    base + (i.breakOverride === undefined ? eligible * noGearProc : 1 - base) * (1 - noTimedProc);
-  return { base, food: withTimed(0.9), guild: withTimed(0.99), both: withTimed(0.9 * 0.99) };
+  const builderMultiplier = 1 + builderRates[i.builder];
+  const base = i.breakOverride ?? (ordinary + eligible * (1 - noGearProc)) * builderMultiplier;
+  const luckyExtra = eligible * 0.1 * builderMultiplier;
+  const guildExtra = eligible * 0.01 * builderMultiplier;
+  return { base, food: base + luckyExtra, guild: base + guildExtra, both: base + luckyExtra + guildExtra };
 }
 
 export function project(input: CycleInput) {
@@ -435,7 +436,7 @@ export function project(input: CycleInput) {
       (guildNeeded && i.guildReturn === undefined));
   if (modeledEquipment)
     warnings.push(
-      'Community break model assumes Builder doubles ordinary block drops and independent gear and buff rolls recover at most one block on other eligible breaks.',
+      'The community model gives Lucky! and Guild Potion separate 10% and 1% rolls on eligible breaks. Builder can double the blocks recovered from each layer. Exact stacking remains unverified.',
     );
   if (guildNeeded && guildSeconds === 43200 && i.guildSeconds === undefined && initial !== 0)
     warnings.push(
