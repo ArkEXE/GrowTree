@@ -1,0 +1,31 @@
+# Dependencies, build output and local development files
+/node_modules/
+/.next/
+/out/
+/.runtime/
+/coverage/
+*.tsbuildinfo
+/next-env.d.ts
+*.log
+.DS_Store
+Thumbs.db
+
+# Local configuration, inventory and in-app exports
+.env*
+!/.env.example
+/.data/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+growtree-backup*.json
+growtree-cycle*.json
+growtree-scenario*.json
+growtree-catalog*.json
+growtree-farms*.csv
+growtree-quotes*.csv
+
+# Locally supplied game assets
+/public/sprites/
