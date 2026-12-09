@@ -7,7 +7,7 @@ GrowTree helps you track your Growtopia farms, plan splices, and see whether a f
 ## Get started
 
 1. **Farms** · Add a world and a plot. Enter your planted trees, loose seeds and blocks, and harvest timing.
-2. **Simulator** · Choose an item and enter your tree count, or load a saved farm. GrowTree fills in available item data and saved prices. Select your gear or add measured breaking speed to refine recovery, workload, and World Lock profit.
+2. **Simulator** · Choose an item and enter your tree count, or load a saved farm. GrowTree uses available item data and saved prices and plans to break all available blocks by default. Community estimates can show partial seed recovery and break counts with calibration and timing left blank. Add measurements to refine gear effects, session duration, and timed consumable costs.
 3. **Collection** · Track your Rare Seed Pack goals. The suggested target is two farming worlds per item, and you can adjust or skip each target.
 4. **Catalog and Massing** · Find items and recipes, then work out which seeds to use or buy. Choose whether your target is planted trees or loose seeds.
 5. **Market and History** · Enter buy and sell quotes for valuations, then log actual harvest, breaking, and replanting results to compare with your projections.

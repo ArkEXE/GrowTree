@@ -3,7 +3,7 @@ import { count, quantity } from '@/domain/model';
 
 const probability = z.number().min(0).max(1);
 const recovery = z.number().min(0).lt(1);
-export const mechanicsVersion = 'cycle-2026-12-10.1';
+export const mechanicsVersion = 'cycle-2026-12-10.2';
 const wiki = 'https://growtopiawiki.com/w/';
 export const builderRates = [0, 0, 0.005, 0.005, 0.01, 0.01, 0.015, 0.015, 0.02, 0.02, 0.03] as const;
 export const ancestralRates = [0.05, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1] as const;
@@ -136,6 +136,7 @@ export const cycleSchema = z
     direct: probability.optional(),
     seed: probability.optional(),
     returnRate: recovery.optional(),
+    partialProjection: z.boolean().default(false),
     loose: count.default(0),
     sell: count.default(0),
     keep: count.default(0),
@@ -310,13 +311,15 @@ export function project(input: CycleInput) {
   const warnings: string[] = [];
   const eligible = i.rarity !== undefined && i.rarity < 100;
   const fuelUnknown = i.trees > 0 && i.fuel && i.fuelCap !== 0 && i.rarity === undefined;
+  const dcsUnresolved =
+    i.dcs &&
+    i.harvestCombined === undefined &&
+    (i.rarity === undefined ||
+      (eligible && (i.dcsQuantity === undefined || (i.fuel && i.fuelCap !== 0))));
   const harvestUnknown =
     i.trees > 0 &&
     (i.fruit === undefined ||
-      fuelUnknown ||
-      (i.dcs && i.rarity === undefined) ||
-      (eligible && i.dcs && i.dcsQuantity === undefined && i.harvestCombined === undefined) ||
-      (eligible && i.fuel && i.fuelCap !== 0 && i.dcs && i.harvestCombined === undefined));
+      (!i.partialProjection && (fuelUnknown || dcsUnresolved)));
   const fuelUsed = i.fuel && eligible ? cappedFuel(i.trees, 0.1, i.fuelCap) : 0;
   const harvestExtra =
     i.trees === 0
@@ -325,11 +328,16 @@ export function project(input: CycleInput) {
         ? i.harvestCombined * i.trees
         : harvestUnknown
           ? undefined
-          : fuelUsed * (i.fruit ?? 0) + (i.dcs && eligible ? 0.02 * i.trees * (i.dcsQuantity ?? 0) : 0);
+          : fuelUsed * (i.fruit ?? 0) +
+            (i.dcs && eligible && !dcsUnresolved ? 0.02 * i.trees * (i.dcsQuantity ?? 0) : 0);
   const harvested =
     i.trees === 0 ? 0 : harvestUnknown ? undefined : i.trees * (i.fruit ?? 0) + (harvestExtra ?? 0);
   const direct = i.trees === 0 ? 0 : i.direct === undefined ? undefined : i.direct * i.trees;
   if (harvestUnknown) warnings.push('Harvest mechanics or stacking need calibration.');
+  if (!harvestUnknown && i.trees > 0) {
+    if (dcsUnresolved) warnings.push('Harvest estimate excludes Dreamcatcher Staff because its yield or stacking is unresolved.');
+    if (fuelUnknown && i.harvestCombined === undefined) warnings.push('Harvest estimate excludes Fuel Pack yield because item rarity is unknown.');
+  }
   if (direct === undefined) warnings.push('Direct seed chance is unknown.');
   if (i.fuel && eligible)
     warnings.push('Fuel estimate assumes independent activations and baseline fruit on each proc.');
@@ -350,13 +358,16 @@ export function project(input: CycleInput) {
           i.eligibleBreakShare !== undefined
         ? i.returnRate + singleExtra * i.eligibleBreakShare
         : undefined;
-  const base = i.breakOverride ?? conditionalBase;
+  const equippedBase = i.breakOverride ?? conditionalBase;
+  const base = equippedBase ?? (i.partialProjection ? i.returnRate : undefined);
   if (base !== undefined && base >= 1)
     throw new Error('Equipped block recovery must be below one block per break.');
-  if (i.breakOverride === undefined && effectsActive && base !== undefined)
+  if (i.breakOverride === undefined && effectsActive && equippedBase !== undefined)
     warnings.push(
       'Single extra-block gear assumes the calibrated eligible share and one additional block per proc.',
     );
+  if (effectsActive && equippedBase === undefined && base !== undefined && initial !== 0)
+    warnings.push('Break estimate uses baseline recovery because the selected gear or role effects need calibration.');
   if (i.farmer > 1)
     warnings.push(
       'Green Thumb can grant gems and special drops. Enter measured equipped gems per tree to value them.',
@@ -374,13 +385,17 @@ export function project(input: CycleInput) {
     covered = 0;
   let schedule: ReturnType<typeof workload>['schedule'] = [];
   const needsFood = i.food !== 'none' && (i.foodCap !== 0 || i.foodRemaining > 0);
+  const foodKnown = !needsFood || (buffed !== undefined && seconds !== undefined && equippedBase !== undefined);
   const guildNeeded = i.guild && i.guildSeconds !== 0;
   const guildKnown =
     !guildNeeded ||
     (i.guildSeconds !== undefined &&
       i.guildReturn !== undefined &&
-      (!needsFood || i.guildFoodReturn !== undefined) &&
+      (!needsFood || !foodKnown || i.guildFoodReturn !== undefined) &&
+      equippedBase !== undefined &&
       seconds !== undefined);
+  const timedKnown = foodKnown && guildKnown;
+  const applyFood = needsFood && foodKnown && guildKnown;
   const guild =
     guildNeeded && guildKnown
       ? {
@@ -396,16 +411,15 @@ export function project(input: CycleInput) {
   } else if (
     initial !== undefined &&
     base !== undefined &&
-    guildKnown &&
-    (!needsFood || (buffed !== undefined && seconds !== undefined))
+    (timedKnown || i.partialProjection)
   ) {
     if (seconds !== undefined) {
       const breaking = workload(
         initial,
         base,
-        buffed ?? base,
+        applyFood ? buffed! : base,
         seconds,
-        needsFood ? i : { ...i, food: 'none' },
+        applyFood ? i : { ...i, food: 'none' },
         guild,
       );
       ({ total, active, elapsed, covered, schedule } = breaking);
@@ -416,7 +430,9 @@ export function project(input: CycleInput) {
     warnings.push('Break recovery, equipment stacking or timed coverage is unresolved.');
   if (active === undefined)
     warnings.push('Enter measured throughput or effective hits and punches per second.');
-  if (needsFood && initial !== 0) warnings.push('Timed coverage uses a continuous expected-workload model.');
+  if (applyFood && initial !== 0) warnings.push('Timed coverage uses a continuous expected-workload model.');
+  if (needsFood && !applyFood && total !== undefined && initial !== 0)
+    warnings.push('Break estimate excludes the Lucky! bonus. Usage and cost require breaking speed and calibrated buff recovery.');
   if (guildNeeded && !guildKnown && initial !== 0)
     warnings.push(
       'Guild coverage requires remaining seconds, calibrated return rates and breaking throughput.',
@@ -428,9 +444,9 @@ export function project(input: CycleInput) {
   const buy = net === undefined ? undefined : Math.ceil(Math.max(0, -net));
   const fuelBuy = Math.max(0, Math.ceil(fuelUsed) - i.fuelOwned),
     foodBuy = Math.max(0, food - i.foodOwned);
-  const profitUnknown = needsFood && total === undefined;
+  const foodUsageUnknown = needsFood && initial !== 0 && (!applyFood || total === undefined);
   const fuelCost = fuelUnknown ? undefined : charge(fuelUsed, i.fuelAsk);
-  const foodCost = profitUnknown ? undefined : charge(food, i.foodAsk);
+  const foodCost = foodUsageUnknown ? undefined : charge(food, i.foodAsk);
   const replacement = net === undefined ? undefined : charge(Math.max(0, -net), i.seedAsk);
   const guildExpense = i.guild && i.guildSeconds !== 0 ? i.guildCost : 0;
   const consumables = sum(fuelCost, foodCost, guildExpense);
@@ -460,6 +476,10 @@ export function project(input: CycleInput) {
   const cycleTime = sum(session, i.growSeconds);
   return {
     harvested,
+    partial:
+      i.partialProjection &&
+      ((!harvestUnknown && i.trees > 0 && (dcsUnresolved || fuelUnknown)) ||
+        (total !== undefined && initial !== 0 && (equippedBase === undefined || !timedKnown))),
     direct,
     harvestExtra,
     initial,
@@ -473,9 +493,9 @@ export function project(input: CycleInput) {
     buy,
     fuelUsed: fuelUnknown ? undefined : fuelUsed,
     fuelBuy: fuelUnknown ? undefined : fuelBuy,
-    food: profitUnknown ? undefined : food,
-    foodBuy: profitUnknown ? undefined : foodBuy,
-    covered: profitUnknown ? undefined : covered,
+    food: foodUsageUnknown ? undefined : food,
+    foodBuy: foodUsageUnknown ? undefined : foodBuy,
+    covered: foodUsageUnknown ? undefined : covered,
     schedule,
     fuelCost,
     foodCost,

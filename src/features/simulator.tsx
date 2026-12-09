@@ -499,8 +499,8 @@ export function Simulator({
             </div>
             {input.ances !== undefined && (
               <p>
-                Ancestral Tesseract of Dimensions. Set the eligible break share under Block allocation &amp;
-                break calibration, or enter a measured combined return when stacking gear.
+                Ancestral Tesseract of Dimensions. You can refine its bonus with a measured eligible share
+                or combined recovery rate.
               </p>
             )}
             <details>
@@ -522,6 +522,8 @@ export function Simulator({
           {groups.map((group, index) => (
             <details key={group.title} className="panel">
               <summary>{group.title}</summary>
+              {index === 1 && <p>By default, break all available blocks. Enter overrides to reserve blocks or refine recovery.</p>}
+              {index === 2 && <p>Timing is optional for seed and break estimates. Add your speed to estimate session duration and timed buff coverage.</p>}
               <div className="form-grid">
                 {group.fields.map(([key, label]) => (
                   <label key={key}>
@@ -563,6 +565,12 @@ export function Simulator({
           )}
           {r && (
             <>
+              {r.partial && (
+                <p className="notice">
+                  Partial estimate. The results include supported effects and omit unresolved gear and buff
+                  bonuses. Net profit requires prices and any applicable timed consumable costs.
+                </p>
+              )}
               <div className="metrics">
                 <Metric label="Net seeds" value={fmt(r.net)} />
                 <Metric label="Net profit · WL" value={fmt(r.profit)} />

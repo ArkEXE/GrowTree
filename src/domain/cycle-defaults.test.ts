@@ -6,6 +6,39 @@ import { plotCycleDefaults, resolveCycleDraft } from './cycle-defaults';
 const bathtub = starterCatalog.find((item) => item.name === 'Bathtub')!;
 const pepper = starterCatalog.find((item) => item.name === 'Pepper Tree')!;
 
+it('projects the Asteroid loadout with no allocation, calibration or timing inputs', () => {
+  const item = starterCatalog.find((entry) => entry.name === 'Asteroid')!;
+  const draft = {
+    trees: 2500,
+    harvester: 'sorrows',
+    tool: 'rayman',
+    food: 'song',
+    ances: 6,
+    fuel: true,
+    dcs: true,
+    bbh: true,
+    wws: true,
+    guild: true,
+    farmer: 10,
+    builder: 10,
+  } as const;
+  const result = project(resolveCycleDraft(draft, { item, community: true }).input);
+  expect(result).toMatchObject({
+    partial: true,
+    harvested: 6875,
+    initial: 6875,
+    total: 7500,
+    breakSeeds: 1875,
+    fuelUsed: 250,
+    active: undefined,
+    food: undefined,
+    profit: undefined,
+  });
+  expect(result.net).toBeCloseTo(-473.48);
+  expect(result.retention).toBeCloseTo(0.8106);
+  expect(project(resolveCycleDraft(draft, { item }).input).total).toBeUndefined();
+});
+
 it('keeps the selected item page and mechanics separate from recipe harvest evidence', () => {
   const asteroid = starterCatalog.find((item) => item.name === 'Asteroid')!;
   const seagull = starterCatalog.find((item) => item.name === 'Seagull')!;

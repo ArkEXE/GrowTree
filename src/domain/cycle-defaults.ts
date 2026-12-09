@@ -86,6 +86,7 @@ export function resolveCycleDraft(
 
   const input: CycleInput = {
     ...draft,
+    partialProjection: estimate,
     capacity: draft.capacity ?? plots?.capacity ?? draft.trees,
     target: draft.target ?? draft.trees,
     loose: draft.loose ?? plots?.loose ?? 0,

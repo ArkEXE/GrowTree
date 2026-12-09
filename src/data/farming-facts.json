@@ -251,6 +251,7 @@
     "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
   },
   "asteroid": {
+    "ordinaryBreakEstimate": true,
     "rarity": 54,
     "hits": 4,
     "pickaxeHits": 3,

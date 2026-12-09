@@ -126,6 +126,18 @@ describe('cycle accounting', () => {
     };
     const limited = project({ ...inputs, foodCap: 1, foodOwned: 1, foodAsk: 5 });
     const full = project({ ...inputs, foodAsk: 5 });
+    expect(project({ ...inputs, foodAsk: 5, partialProjection: true })).toMatchObject({
+      partial: false,
+      total: 2500,
+      food: 2,
+    });
+    expect(project({ ...inputs, bpm: undefined, partialProjection: true })).toMatchObject({
+      partial: true,
+      total: 2000,
+      food: undefined,
+      foodCost: undefined,
+      active: undefined,
+    });
     expect(limited.total).toBeCloseTo(2360);
     expect(full.total).toBe(2500);
     expect(limited.foodBuy).toBe(0);

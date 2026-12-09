@@ -14,7 +14,7 @@ import recipes from './splice-recipes.json';
 import farmingFacts from './farming-facts.json';
 
 export const rspSource = 'https://growtopiawiki.com/index.php?title=Rare_Seed_Pack&oldid=250170';
-export const bundledCatalogVersion = 'growtopia-wiki-2026-12-10.1';
+export const bundledCatalogVersion = 'growtopia-wiki-2026-12-10.2';
 const members = rsp.map(([name, rarity], index) => ({
   id: 'rsp-250170-' + (index + 1),
   name: String(name),
