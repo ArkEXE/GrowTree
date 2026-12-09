@@ -1,0 +1,122 @@
+{
+  "harvester": {
+    "name": "Harvester",
+    "itemIcon": {
+      "path": "/equipment/harvester.png",
+      "source": "https://cdn.growtopiawiki.com/sprites/1830.png?version=c632cf11f262b783ea535b0ecaeb671c"
+    },
+    "article": "https://growtopiawiki.com/w/Harvester"
+  },
+  "sorrows": {
+    "name": "Harvester Of Sorrows",
+    "itemIcon": {
+      "path": "/equipment/sorrows.png",
+      "source": "https://cdn.growtopiawiki.com/sprites/1966.png?version=c632cf11f262b783ea535b0ecaeb671c"
+    },
+    "article": "https://growtopiawiki.com/w/Harvester_Of_Sorrows"
+  },
+  "dcs": {
+    "name": "Dreamcatcher Staff",
+    "itemIcon": {
+      "path": "/equipment/dcs.png",
+      "source": "https://cdn.growtopiawiki.com/sprites/6840.png?version=c632cf11f262b783ea535b0ecaeb671c"
+    },
+    "article": "https://growtopiawiki.com/w/Dreamcatcher_Staff"
+  },
+  "fuel": {
+    "name": "Fuel Pack",
+    "itemIcon": {
+      "path": "/equipment/fuel.png",
+      "source": "https://cdn.growtopiawiki.com/sprites/1746.png?version=c632cf11f262b783ea535b0ecaeb671c"
+    },
+    "article": "https://growtopiawiki.com/w/Fuel_Pack"
+  },
+  "bbh": {
+    "name": "Buddy's Block Head",
+    "itemIcon": {
+      "path": "/equipment/bbh.png",
+      "source": "https://cdn.growtopiawiki.com/sprites/8192.png?version=c632cf11f262b783ea535b0ecaeb671c"
+    },
+    "article": "https://growtopiawiki.com/w/Buddy%27s_Block_Head"
+  },
+  "wws": {
+    "name": "Winter Wishing Star",
+    "itemIcon": {
+      "path": "/equipment/wws.png",
+      "source": "https://cdn.growtopiawiki.com/sprites/15082.png?version=c632cf11f262b783ea535b0ecaeb671c"
+    },
+    "article": "https://growtopiawiki.com/w/Winter_Wishing_Star"
+  },
+  "ances": {
+    "name": "Ancestral Tesseract of Dimensions",
+    "itemIcon": {
+      "path": "/equipment/ances.png",
+      "source": "https://cdn.growtopiawiki.com/sprites/5080.png?version=c632cf11f262b783ea535b0ecaeb671c"
+    },
+    "article": "https://growtopiawiki.com/w/Ancestral_Tesseract_of_Dimensions"
+  },
+  "guild": {
+    "name": "Guild Potion - Blocks",
+    "itemIcon": {
+      "path": "/equipment/guild.png",
+      "source": "https://cdn.growtopiawiki.com/sprites/5942.png?version=c632cf11f262b783ea535b0ecaeb671c"
+    },
+    "article": "https://growtopiawiki.com/w/Guild_Potion_-_Blocks"
+  },
+  "song": {
+    "name": "Songpyeon",
+    "itemIcon": {
+      "path": "/equipment/song.png",
+      "source": "https://cdn.growtopiawiki.com/sprites/1056.png?version=c632cf11f262b783ea535b0ecaeb671c"
+    },
+    "article": "https://growtopiawiki.com/w/Songpyeon"
+  },
+  "clover": {
+    "name": "Lucky Clover",
+    "itemIcon": {
+      "path": "/equipment/clover.png",
+      "source": "https://cdn.growtopiawiki.com/sprites/528.png?version=c632cf11f262b783ea535b0ecaeb671c"
+    },
+    "article": "https://growtopiawiki.com/w/Lucky_Clover"
+  },
+  "pickaxe": {
+    "name": "Pickaxe",
+    "itemIcon": {
+      "path": "/equipment/pickaxe.png",
+      "source": "https://cdn.growtopiawiki.com/sprites/98.png?version=c632cf11f262b783ea535b0ecaeb671c"
+    },
+    "article": "https://growtopiawiki.com/w/Pickaxe"
+  },
+  "rayman": {
+    "name": "Rayman's Fist",
+    "itemIcon": {
+      "path": "/equipment/rayman.png",
+      "source": "https://cdn.growtopiawiki.com/sprites/5480.png?version=c632cf11f262b783ea535b0ecaeb671c"
+    },
+    "article": "https://growtopiawiki.com/w/Rayman%27s_Fist"
+  },
+  "fist": {
+    "name": "Fist",
+    "itemIcon": {
+      "path": "/equipment/fist.png",
+      "source": "https://cdn.growtopiawiki.com/sprites/18.png?version=c632cf11f262b783ea535b0ecaeb671c"
+    },
+    "article": "https://growtopiawiki.com/w/Fist"
+  },
+  "farmer": {
+    "name": "Green Thumb",
+    "itemIcon": {
+      "path": "/equipment/farmer.png",
+      "source": "https://cdn.growtopiawiki.com/sprites/7064.png"
+    },
+    "article": "https://growtopiawiki.com/w/Update:Role_Up!/Farmer"
+  },
+  "builder": {
+    "name": "Frugal Framework",
+    "itemIcon": {
+      "path": "/equipment/builder.png",
+      "source": "https://cdn.growtopiawiki.com/sprites/7070.png"
+    },
+    "article": "https://growtopiawiki.com/w/Update:Role_Up!/Builder"
+  }
+}

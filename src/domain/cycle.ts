@@ -70,7 +70,7 @@ export const effects = [
     label: 'Ancestral Tesseract of Dimensions',
     stage: 'break',
     slot: 'ancestral',
-    status: 'unsupported',
+    status: 'calibration',
     source: wiki + 'Ancestral_Tesseract_of_Dimensions',
   },
   {

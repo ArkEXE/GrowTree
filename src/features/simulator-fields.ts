@@ -37,7 +37,6 @@ export const groups: { title: string; fields: [keyof CycleInput, string][] }[] =
       ['eligibleBreakShare', 'Eligible break share for one extra-block item'],
       ['breakOverride', 'Combined equipped block return'],
       ['foodReturn', 'Total Lucky! block return'],
-      ['ances', 'Blue Ancestral level (blank = off)'],
       ['builder', 'Builder role level'],
     ],
   },
@@ -83,14 +82,13 @@ export const groups: { title: string; fields: [keyof CycleInput, string][] }[] =
   },
 ];
 export const required = new Set(['trees', 'target', 'capacity']);
-export const toggles: [keyof CycleInput, string][] = [
+export const toggles = [
   ['fuel', 'Fuel Pack enabled'],
   ['dcs', 'Dreamcatcher Staff'],
   ['bbh', 'Buddy’s Block Head'],
   ['wws', 'Winter Wishing Star'],
   ['guild', 'Guild Potion – Blocks'],
-  ['rabbit', 'Rabbit’s Foot'],
-];
+] as const satisfies readonly (readonly [keyof CycleInput, string])[];
 export const resultRows: [keyof ReturnType<typeof project>, string, number?][] = [
   ['harvested', 'Harvested blocks'],
   ['harvestExtra', 'Extra harvest blocks'],

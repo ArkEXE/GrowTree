@@ -19,7 +19,13 @@ export function download(name: string, data: string, type = 'application/json') 
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-export function Sprite({ item }: { item?: Pick<Item, 'itemIcon' | 'name'> }) {
+export function Sprite({
+  item,
+  decorative = false,
+}: {
+  item?: Pick<Item, 'itemIcon' | 'name'>;
+  decorative?: boolean;
+}) {
   const path = item?.itemIcon?.path;
   const [broken, setBroken] = useState<string>();
   return path && broken !== path ? (
@@ -27,7 +33,7 @@ export function Sprite({ item }: { item?: Pick<Item, 'itemIcon' | 'name'> }) {
     <img
       className="sprite"
       src={siteAsset(path)}
-      alt={item.name}
+      alt={decorative ? '' : item.name}
       loading="lazy"
       decoding="async"
       onError={() => setBroken(path)}
@@ -36,8 +42,9 @@ export function Sprite({ item }: { item?: Pick<Item, 'itemIcon' | 'name'> }) {
     <span
       className="sprite placeholder"
       title="Item sprite unavailable"
-      aria-label="Item sprite unavailable"
-      role="img"
+      aria-label={decorative ? undefined : 'Item sprite unavailable'}
+      aria-hidden={decorative || undefined}
+      role={decorative ? undefined : 'img'}
     >
       ◇
     </span>

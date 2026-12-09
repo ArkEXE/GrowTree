@@ -1,9 +1,17 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { project, reinvest, effects, mechanicsVersion, type CycleInput } from '@/domain/cycle';
+import {
+  project,
+  reinvest,
+  effects,
+  ancestralRates,
+  mechanicsVersion,
+  type CycleInput,
+} from '@/domain/cycle';
 import { profileInputs, type State } from '@/domain/model';
 import { quoteIndex } from '@/domain/prices';
-import { download, fmt, ItemPicker, Metric, Sprite } from '@/shared/ui';
+import { download, fmt, ItemPicker, Metric } from '@/shared/ui';
+import { EquipmentIcon } from '@/shared/equipment-icon';
 
 import type { SaveWorkspace } from '@/storage/browser-store';
 import { defaults, groups, required, resultRows, synthetic, toggles } from './simulator-fields';
@@ -349,31 +357,64 @@ export function Simulator({
             <div className="form-grid">
               <label>
                 Harvester
-                <select
-                  value={input.harvester ?? 'none'}
-                  onChange={(e) => change('harvester', e.target.value)}
-                >
-                  <option value="none">None</option>
-                  <option value="harvester">Harvester</option>
-                  <option value="sorrows">Harvester Of Sorrows</option>
-                </select>
+                <span className="picker-select">
+                  {input.harvester && input.harvester !== 'none' && (
+                    <EquipmentIcon id={input.harvester} decorative />
+                  )}
+                  <select
+                    value={input.harvester ?? 'none'}
+                    onChange={(e) => change('harvester', e.target.value)}
+                  >
+                    <option value="none">None</option>
+                    <option value="harvester">Harvester</option>
+                    <option value="sorrows">Harvester Of Sorrows</option>
+                  </select>
+                </span>
               </label>
               <label>
                 Breaking tool
-                <select value={input.tool ?? 'fist'} onChange={(e) => change('tool', e.target.value)}>
-                  <option value="fist">Bare fist</option>
-                  <option value="pickaxe">Pickaxe</option>
-                  <option value="rayman">Rayman’s Fist</option>
-                  <option value="other">Other calibrated tool</option>
-                </select>
+                <span className="picker-select">
+                  {input.tool !== 'other' && <EquipmentIcon id={input.tool ?? 'fist'} decorative />}
+                  <select value={input.tool ?? 'fist'} onChange={(e) => change('tool', e.target.value)}>
+                    <option value="fist">Bare fist</option>
+                    <option value="pickaxe">Pickaxe</option>
+                    <option value="rayman">Rayman’s Fist</option>
+                    <option value="other">Other calibrated tool</option>
+                  </select>
+                </span>
               </label>
               <label>
                 Lucky! consumable
-                <select value={input.food ?? 'none'} onChange={(e) => change('food', e.target.value)}>
-                  <option value="none">None</option>
-                  <option value="song">Songpyeon</option>
-                  <option value="clover">Lucky Clover</option>
-                </select>
+                <span className="picker-select">
+                  {input.food && input.food !== 'none' && <EquipmentIcon id={input.food} decorative />}
+                  <select value={input.food ?? 'none'} onChange={(e) => change('food', e.target.value)}>
+                    <option value="none">None</option>
+                    <option value="song">Songpyeon</option>
+                    <option value="clover">Lucky Clover</option>
+                  </select>
+                </span>
+              </label>
+              <label>
+                Blue Ancestral
+                <span className="picker-select">
+                  <EquipmentIcon id="ances" decorative />
+                  <select
+                    value={input.ances === undefined ? '' : Math.max(1, input.ances)}
+                    onChange={(e) =>
+                      change('ances', e.target.value === '' ? undefined : Number(e.target.value))
+                    }
+                  >
+                    <option value="">Off</option>
+                    {ancestralRates.slice(1).map((rate, index) => {
+                      const level = index + 1;
+                      return (
+                        <option key={level} value={level}>
+                          {level === 1 ? 'Base (level 1)' : 'Level ' + level} · {fmt(rate * 100)}%
+                        </option>
+                      );
+                    })}
+                  </select>
+                </span>
               </label>
               {toggles.map(([key, label]) => (
                 <label key={key} className="inline">
@@ -382,16 +423,23 @@ export function Simulator({
                     checked={!!input[key]}
                     onChange={(e) => change(key, e.target.checked)}
                   />
+                  <EquipmentIcon id={key} decorative />
                   {label}
                 </label>
               ))}
             </div>
+            {input.ances !== undefined && (
+              <p>
+                Ancestral Tesseract of Dimensions. Set the eligible break share under Block allocation &amp;
+                break calibration, or enter a measured combined return when stacking gear.
+              </p>
+            )}
             <details>
               <summary>Equipment sources</summary>
               <div className="stack">
                 {effects.map((effect) => (
                   <div key={effect.id} className="inline">
-                    <Sprite />
+                    <EquipmentIcon id={effect.id} decorative />
                     <a href={effect.source}>{effect.label}</a>
                     <small>
                       {effect.stage} · {effect.status}
@@ -399,6 +447,7 @@ export function Simulator({
                   </div>
                 ))}
               </div>
+              <small>Growtopia equipment artwork © Ubisoft. Sprites sourced from Growtopia Wiki.</small>
             </details>
           </section>
           {groups.map((group, index) => (

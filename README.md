@@ -21,3 +21,5 @@ Your farms, quotes, and saved scenarios stay in the browser profile where you en
 Market quotes are entered manually and can go stale. Unknown prices and mechanics are shown as **Unknown**. Item coverage and equipment projections depend on the available sources and your measurements. See [data sources and catalog attribution](docs/DATA_SOURCES.md).
 
 GrowTree is an independent Growtopia fan project for manual tracking and planning.
+
+Growtopia artwork © Ubisoft.

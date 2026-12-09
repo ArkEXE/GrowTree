@@ -164,7 +164,15 @@ export type State = z.infer<typeof stateSchema>;
 export type Item = z.infer<typeof itemSchema>;
 export type Quote = z.infer<typeof quoteSchema>;
 export function profileInputs(profile: State['profiles'][number] | undefined, itemId: string) {
-  if (!profile || !profile.calibrationItemId || profile.calibrationItemId === itemId) return profile?.inputs;
+  if (!profile) return;
+  const { rabbit, ...inputs } = profile.inputs;
+  // Historical snapshots retain their inputs. Active loadouts no longer use Rabbit's Foot.
+  if (rabbit === true) {
+    delete inputs.breakOverride;
+    delete inputs.guildReturn;
+    delete inputs.guildFoodReturn;
+  }
+  if (!profile.calibrationItemId || profile.calibrationItemId === itemId) return inputs;
   const calibrated = new Set([
     'fruit',
     'direct',
@@ -185,7 +193,7 @@ export function profileInputs(profile: State['profiles'][number] | undefined, it
     'seedAsk',
     'blockBid',
   ]);
-  return Object.fromEntries(Object.entries(profile.inputs).filter(([key]) => !calibrated.has(key)));
+  return Object.fromEntries(Object.entries(inputs).filter(([key]) => !calibrated.has(key)));
 }
 export function plotActual(state: State, row: z.infer<typeof actualSchema>, readyAt?: string): State {
   const plot = state.plots.find((p) => p.id === row.plotId);
