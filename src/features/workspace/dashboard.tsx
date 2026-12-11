@@ -34,6 +34,7 @@ const tabNames = Object.keys(tabs) as Tab[];
 export function Dashboard() {
   const { state, storage, message, setMessage, update, save, actual } = useWorkspace();
   const [tab, setTab] = useState<Tab>('Overview');
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [plotId, setPlotId] = useState<string>();
   const [catalogItemId, setCatalogItemId] = useState<string>();
   const [collectionTarget, setCollectionTarget] = useState<CollectionMassingTarget>();
@@ -69,8 +70,8 @@ export function Dashboard() {
     }
   }
   return (
-    <div className="shell">
-      <aside className="rail">
+    <div className="shell" data-sidebar={sidebarOpen ? 'open' : 'closed'}>
+      <aside className="rail" id="workspace-sidebar" hidden={!sidebarOpen}>
         <div className="brand">
           <span className="mark" aria-hidden="true">
             <EquipmentIcon id="clover" decorative />
@@ -93,12 +94,23 @@ export function Dashboard() {
       </aside>
       <main className="main">
         <header className="workspace-header">
-          <div className="local" data-storage={storage.status} role="status">
-            {storage.status === 'ready'
-              ? 'Saved locally'
-              : storage.status === 'loading'
-                ? 'Opening workspace'
-                : 'Storage unavailable'}
+          <div className="workspace-toolbar">
+            <button
+              className="btn"
+              type="button"
+              aria-controls="workspace-sidebar"
+              aria-expanded={sidebarOpen}
+              onClick={() => setSidebarOpen((open) => !open)}
+            >
+              {sidebarOpen ? 'Hide sidebar' : 'Show sidebar'}
+            </button>
+            <div className="local" data-storage={storage.status} role="status">
+              {storage.status === 'ready'
+                ? 'Saved locally'
+                : storage.status === 'loading'
+                  ? 'Opening workspace'
+                  : 'Storage unavailable'}
+            </div>
           </div>
           <div className="section-head">
             <h1>{tabs[tab][0]}</h1>
