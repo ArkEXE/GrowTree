@@ -8,6 +8,32 @@ export const communityRatesSource =
   'https://github.com/Balmy6803/growtopia-farming-calculator#calculation-mechanics';
 export const farmingGuide = 'https://growtopiawiki.com/w/Farmability_Guide';
 
+export function catalogGrowthSeconds(item?: Item, rarity = item?.rarity) {
+  return (
+    item?.growSeconds ??
+    (rarity !== undefined && rarity >= 1 && rarity <= 99 ? rarity * (rarity ** 2 + 30) : undefined)
+  );
+}
+
+export function harvestReadyAt(plantedAt: string, growth?: number) {
+  if (growth !== undefined) return new Date(Date.parse(plantedAt) + growth * 1000).toISOString();
+}
+
+export function schedulePlantedPlots(
+  plots: readonly State['plots'][number][],
+  items: ReadonlyMap<string, Item>,
+  plantedAt: string,
+) {
+  return new Map(
+    plots
+      .filter((plot) => plot.trees > 0)
+      .map((plot) => [
+        plot.id,
+        { plantedAt, readyAt: harvestReadyAt(plantedAt, catalogGrowthSeconds(items.get(plot.itemId))) },
+      ]),
+  );
+}
+
 export function communityHarvestMean(cap?: number) {
   return cap === 4 ? 2.5 : cap === 8 ? 3.75 : cap === 12 ? 5 : undefined;
 }
@@ -104,8 +130,7 @@ export function resolveCycleDraft(
     target: draft.target ?? draft.trees,
     loose: draft.loose ?? plots?.loose ?? 0,
     rarity,
-    growSeconds:
-      draft.growSeconds ?? item?.growSeconds ?? (standardRarity ? rarity * (rarity ** 2 + 30) : undefined),
+    growSeconds: draft.growSeconds ?? catalogGrowthSeconds(item, rarity),
     hits,
     pps: draft.pps ?? (assumedPunchRate ? planningPunchesPerSecond : undefined),
     fruit: draft.fruit ?? fruit,

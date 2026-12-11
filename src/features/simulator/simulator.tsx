@@ -35,26 +35,27 @@ const neutral = cycleSchema.parse({ trees: 0, target: 0, capacity: 0 });
 export function Simulator({
   state,
   save,
-  plotId,
+  initialPlotIds = [],
   initialItemId,
 }: {
   state: State;
   save: SaveWorkspace;
-  plotId?: string;
+  initialPlotIds?: readonly string[];
   initialItemId?: string;
 }) {
-  const first = state.plots.find((p) => p.id === plotId);
-  const [ids, setIds] = useState(first ? [first.id] : []);
+  const [initialPlots] = useState(() => plotCycleDefaults(state, initialPlotIds));
+  const first = initialPlots?.lead;
+  const [ids, setIds] = useState(initialPlots?.ids ?? []);
   const [itemId, setItem] = useState(first?.itemId ?? initialItemId ?? state.items[0]?.id ?? '');
   const [input, setInput] = useState<CycleDraft>(
-    first
+    initialPlots
       ? {
           ...defaults,
           ...profileInputs(
-            state.profiles.find((p) => p.id === first.profileId),
-            first.itemId,
+            state.profiles.find((p) => p.id === initialPlots.lead.profileId),
+            initialPlots.lead.itemId,
           ),
-          trees: first.trees,
+          trees: initialPlots.trees,
         }
       : defaults,
   );

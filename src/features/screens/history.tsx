@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { mechanicsVersion } from '@/domain/cycle';
-import { resolveCycleDraft } from '@/domain/cycle/defaults';
+import { catalogGrowthSeconds, harvestReadyAt } from '@/domain/cycle/defaults';
 import { inventoryAfterCycle, realizedCycleNet, type State } from '@/domain/model';
 import { farmProjections } from '@/domain/portfolio';
 import { quoteIndex } from '@/domain/prices';
@@ -90,8 +90,7 @@ export function Actuals({
               plots: state.plots.filter((other) => other.worldId === plot.worldId),
             }).find((entry) => entry.plot.id === plot.id);
             const inputs = planned?.inputs;
-            const growth =
-              inputs?.growSeconds ?? resolveCycleDraft({ trees: plot.trees }, { item }).input.growSeconds;
+            const growth = inputs?.growSeconds ?? catalogGrowthSeconds(item);
             const quote = quoteIndex(state.quotes, Date.parse(at));
             const observed = [
               quote(plot.itemId, 'seed', 'bid'),
@@ -119,9 +118,7 @@ export function Actuals({
                   quotes: observed,
                 }),
               },
-              values.replanted && growth !== undefined
-                ? new Date(Date.parse(at) + growth * 1000).toISOString()
-                : undefined,
+              values.replanted ? harvestReadyAt(at, growth) : undefined,
             );
             if (saved) setValues(emptyActual);
           }}

@@ -35,11 +35,11 @@ export function Dashboard() {
   const { state, storage, message, setMessage, update, save, actual } = useWorkspace();
   const [tab, setTab] = useState<Tab>('Overview');
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [plotId, setPlotId] = useState<string>();
+  const [plotIds, setPlotIds] = useState<string[]>([]);
   const [catalogItemId, setCatalogItemId] = useState<string>();
   const [collectionTarget, setCollectionTarget] = useState<CollectionMassingTarget>();
-  function navigate(next: Tab, plot?: string, item?: string, target?: CollectionMassingTarget) {
-    setPlotId(plot);
+  function navigate(next: Tab, plot?: string | string[], item?: string, target?: CollectionMassingTarget) {
+    setPlotIds(typeof plot === 'string' ? [plot] : (plot ?? []));
     setCatalogItemId(item);
     setCollectionTarget(target);
     setTab(next);
@@ -149,6 +149,7 @@ export function Dashboard() {
             state={state}
             save={save}
             openCycle={(id) => navigate('Simulator', id)}
+            openSession={(ids) => navigate('Simulator', ids)}
             logCycle={(id) => navigate('History', id)}
           />
         )}
@@ -163,13 +164,13 @@ export function Dashboard() {
           />
         )}
         {tab === 'Simulator' && (
-          <Simulator state={state} save={save} plotId={plotId} initialItemId={catalogItemId} />
+          <Simulator state={state} save={save} initialPlotIds={plotIds} initialItemId={catalogItemId} />
         )}
         {tab === 'Market' && <Market state={state} save={save} importCsv={(f) => load(f, 'quotes')} />}
         {tab === 'Massing' && (
           <Massing state={state} initialItemId={catalogItemId} collectionTarget={collectionTarget} />
         )}
-        {tab === 'History' && <Actuals state={state} record={actual} initialPlotId={plotId} />}
+        {tab === 'History' && <Actuals state={state} record={actual} initialPlotId={plotIds[0]} />}
         {tab === 'Settings' && (
           <Settings state={state} storageReady={storage.status === 'ready'} load={load} />
         )}

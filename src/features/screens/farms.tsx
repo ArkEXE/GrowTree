@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
+import { catalogGrowthSeconds, harvestReadyAt, schedulePlantedPlots } from '@/domain/cycle/defaults';
 import { type State } from '@/domain/model';
 import { quoteIndex } from '@/domain/prices';
 import { date, Empty, fmt, ItemName, ItemPicker } from '@/shared/ui';
@@ -24,11 +25,13 @@ export function Farms({
   state,
   save,
   openCycle,
+  openSession,
   logCycle,
 }: {
   state: State;
   save: SaveWorkspace;
   openCycle: (plot?: string) => void;
+  openSession: (plotIds: string[]) => void;
   logCycle: (plotId: string) => void;
 }) {
   const [world, setWorld] = useState<World>();
@@ -37,6 +40,9 @@ export function Farms({
   const [filter, setFilter] = useState('all');
   const [sort, setSort] = useState('name');
   const [selected, setSelected] = useState<string[]>([]);
+  const [selectedPlotIds, setSelectedPlotIds] = useState<Set<string>>(() => new Set());
+  const [bulkProfile, setBulkProfile] = useState('');
+  const [bulkPlantedAt, setBulkPlantedAt] = useState('');
   const [tags, setTags] = useState('');
   const items = useMemo(() => new Map(state.items.map((i) => [i.id, i])), [state.items]);
   const price = useMemo(() => quoteIndex(state.quotes), [state.quotes]);
@@ -84,6 +90,15 @@ export function Farms({
           : a.w.name.localeCompare(b.w.name),
     );
   }, [state.worlds, state.plots, items, query, filter, sort, now]);
+  const visiblePlots = rows.flatMap(({ p }) => (p ? [p] : []));
+  const selectedPlots = visiblePlots.filter((p) => selectedPlotIds.has(p.id));
+  const selectedIds = new Set(selectedPlots.map((p) => p.id));
+  const sameItem = new Set(selectedPlots.map((p) => p.itemId)).size === 1;
+  const allVisibleSelected = visiblePlots.length > 0 && selectedPlots.length === visiblePlots.length;
+  const plantedSelection = selectedPlots.filter((p) => p.trees > 0);
+  const plantingTime = utc(bulkPlantedAt);
+  const schedule = plantingTime ? schedulePlantedPlots(plantedSelection, items, plantingTime) : undefined;
+  const unscheduled = [...(schedule?.values() ?? [])].filter((entry) => entry.readyAt === undefined).length;
   return (
     <div className="stack">
       <div className="actions">
@@ -230,14 +245,11 @@ export function Farms({
                 value={datetime(plot.plantedAt)}
                 onChange={(e) => {
                   const plantedAt = utc(e.target.value),
-                    growth = items.get(plot.itemId)?.growSeconds;
+                    growth = catalogGrowthSeconds(items.get(plot.itemId));
                   setPlot({
                     ...plot,
                     plantedAt,
-                    readyAt:
-                      plantedAt && growth !== undefined
-                        ? new Date(Date.parse(plantedAt) + growth * 1000).toISOString()
-                        : plot.readyAt,
+                    readyAt: (plantedAt && harvestReadyAt(plantedAt, growth)) || plot.readyAt,
                   });
                 }}
               />
@@ -302,12 +314,21 @@ export function Farms({
             <input
               placeholder="World, item, or tags"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setSelectedPlotIds(new Set());
+                setQuery(e.target.value);
+              }}
             />
           </label>
           <label>
             Status
-            <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+            <select
+              value={filter}
+              onChange={(e) => {
+                setSelectedPlotIds(new Set());
+                setFilter(e.target.value);
+              }}
+            >
               {['all', 'Growing', 'Ready', 'Empty', 'Unknown'].map((s) => (
                 <option key={s} value={s}>
                   {s === 'all' ? 'All statuses' : s}
@@ -349,6 +370,93 @@ export function Farms({
             </button>
           </div>
         )}
+        {selectedPlots.length > 0 && (
+          <div className="stack">
+            <div className="actions">
+              <label>
+                Equipment for {selectedPlots.length} selected plots
+                <select value={bulkProfile} onChange={(e) => setBulkProfile(e.target.value)}>
+                  <option value="">Choose equipment</option>
+                  <option value="clear">Remove equipment profile</option>
+                  {state.profiles.map((profile) => (
+                    <option key={profile.id} value={`profile:${profile.id}`}>
+                      {profile.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button
+                className="btn"
+                disabled={!bulkProfile}
+                onClick={async () => {
+                  const profileId =
+                    bulkProfile === 'clear' ? undefined : bulkProfile.slice('profile:'.length);
+                  if (
+                    await save(
+                      {
+                        ...state,
+                        plots: state.plots.map((p) => (selectedIds.has(p.id) ? { ...p, profileId } : p)),
+                      },
+                      `Equipment updated for ${selectedPlots.length} plots.`,
+                    )
+                  )
+                    setBulkProfile('');
+                }}
+              >
+                Apply equipment
+              </button>
+              <button className="btn" disabled={!sameItem} onClick={() => openSession([...selectedIds])}>
+                Simulate selected plots
+              </button>
+              <button className="btn" onClick={() => setSelectedPlotIds(new Set())}>
+                Clear plot selection
+              </button>
+            </div>
+            {!sameItem && <p>Select plots of the same item to plan a combined session.</p>}
+            {plantedSelection.length > 0 && (
+              <details>
+                <summary>Schedule {plantedSelection.length} planted plots</summary>
+                <div className="actions">
+                  <label>
+                    Planted at · Jakarta
+                    <input
+                      type="datetime-local"
+                      value={bulkPlantedAt}
+                      onChange={(e) => setBulkPlantedAt(e.target.value)}
+                    />
+                  </label>
+                  <button
+                    className="btn"
+                    disabled={!schedule}
+                    onClick={async () => {
+                      if (!schedule) return;
+                      if (
+                        await save(
+                          {
+                            ...state,
+                            plots: state.plots.map((p) =>
+                              schedule.has(p.id) ? { ...p, ...schedule.get(p.id) } : p,
+                            ),
+                          },
+                          `Schedule updated for ${schedule.size} planted plots.`,
+                        )
+                      )
+                        setBulkPlantedAt('');
+                    }}
+                  >
+                    Apply schedule
+                  </button>
+                </div>
+                <p>
+                  This replaces planting and ready times on the selected plots with trees. Ready times use the
+                  catalog growth duration.
+                  {unscheduled > 0 &&
+                    ` Growth time is unknown for ${unscheduled} selected plots. Their ready times will be cleared.`}
+                </p>
+              </details>
+            )}
+          </div>
+        )}
         {!rows.length ? (
           <Empty>
             {state.worlds.length
@@ -361,7 +469,20 @@ export function Farms({
               <thead>
                 <tr>
                   <th>World</th>
-                  <th>Item</th>
+                  <th>
+                    <label className="inline">
+                      <input
+                        type="checkbox"
+                        aria-label="Select all visible plots"
+                        checked={allVisibleSelected}
+                        disabled={!visiblePlots.length}
+                        onChange={(e) =>
+                          setSelectedPlotIds(new Set(e.target.checked ? visiblePlots.map((p) => p.id) : []))
+                        }
+                      />
+                      Item
+                    </label>
+                  </th>
                   <th>Trees / cap.</th>
                   <th>Seeds</th>
                   <th>Blocks</th>
@@ -406,7 +527,26 @@ export function Farms({
                         </label>
                         {w.tags && <small>{w.tags}</small>}
                       </td>
-                      <td>{p ? <ItemName item={items.get(p.itemId)} /> : '—'}</td>
+                      <td>
+                        {p ? (
+                          <div className="inline">
+                            <input
+                              type="checkbox"
+                              aria-label={`Select ${items.get(p.itemId)?.name ?? p.itemId} plot in ${w.name}`}
+                              checked={selectedPlotIds.has(p.id)}
+                              onChange={(e) => {
+                                const next = new Set(selectedPlotIds);
+                                if (e.target.checked) next.add(p.id);
+                                else next.delete(p.id);
+                                setSelectedPlotIds(next);
+                              }}
+                            />
+                            <ItemName item={items.get(p.itemId)} />
+                          </div>
+                        ) : (
+                          '—'
+                        )}
+                      </td>
                       <td>
                         {fmt(p?.trees ?? 0)} / {fmt(w.capacity)}
                       </td>

@@ -1,10 +1,39 @@
 import { expect, it } from 'vitest';
 import { initialState, starterCatalog, withBundledCatalog } from '@/data/catalog';
 import { project } from './index';
-import { communityDirectSeedChance, plotCycleDefaults, resolveCycleDraft } from './defaults';
+import {
+  communityDirectSeedChance,
+  plotCycleDefaults,
+  resolveCycleDraft,
+  schedulePlantedPlots,
+} from './defaults';
 
 const bathtub = starterCatalog.find((item) => item.name === 'Bathtub')!;
 const pepper = starterCatalog.find((item) => item.name === 'Pepper Tree')!;
+
+it('schedules planted plots individually and leaves unknown growth unscheduled', () => {
+  const plantedAt = '2026-12-12T04:00:00.000Z';
+  const known = { id: 'known', name: 'Known', rsp: false, rarity: 10, growSeconds: 3600 };
+  const estimated = { id: 'estimated', name: 'Estimated', rsp: false, rarity: 10 };
+  const unknown = { id: 'unknown', name: 'Unknown', rsp: false, rarity: 100 };
+  const items = new Map([known, estimated, unknown].map((item) => [item.id, item]));
+  const plot = { worldId: 'world', itemId: known.id, trees: 20, seeds: 0, blocks: 0, notes: '' };
+  const schedules = schedulePlantedPlots(
+    [
+      { ...plot, id: 'known' },
+      { ...plot, id: 'estimated', itemId: estimated.id },
+      { ...plot, id: 'unknown', itemId: unknown.id, readyAt: plantedAt },
+      { ...plot, id: 'empty', trees: 0 },
+    ],
+    items,
+    plantedAt,
+  );
+  expect([...schedules]).toEqual([
+    ['known', { plantedAt, readyAt: '2026-12-12T05:00:00.000Z' }],
+    ['estimated', { plantedAt, readyAt: '2026-12-12T04:21:40.000Z' }],
+    ['unknown', { plantedAt, readyAt: undefined }],
+  ]);
+});
 
 it('projects items repaired by the rarity and block catalog joins', () => {
   const item = starterCatalog.find((entry) => entry.name === 'Transmatter Field')!;
