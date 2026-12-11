@@ -59,26 +59,69 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 .shell {
+  --sidebar-width: 204px;
+  --sidebar-duration: 220ms;
   display: grid;
-  grid-template-columns: 204px minmax(0, 1fr);
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   min-height: 100vh;
+  transition: grid-template-columns var(--sidebar-duration) ease;
 }
 .shell[data-sidebar='closed'] {
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: 0px minmax(0, 1fr);
 }
 .rail {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  height: 100vh;
+  min-width: 0;
+}
+.rail-clip {
+  overflow: hidden;
+  height: 100%;
+}
+.rail-content {
+  width: var(--sidebar-width);
+  height: 100%;
+  overflow-y: auto;
   background: var(--rail);
   border-right: 1px solid var(--line);
   padding: 22px 14px;
   display: flex;
   flex-direction: column;
   gap: 23px;
-  position: sticky;
-  top: 0;
-  height: 100vh;
 }
-.rail[hidden] {
-  display: none;
+.rail-toggle {
+  position: absolute;
+  top: 24px;
+  right: -14px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: var(--text);
+  background: var(--rail);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: right var(--sidebar-duration) ease;
+}
+.rail-toggle:hover {
+  color: var(--green);
+}
+.rail-toggle span {
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(-135deg);
+  transition: transform var(--sidebar-duration) ease;
+}
+[data-sidebar='closed'] .rail-toggle {
+  right: -32px;
+}
+[data-sidebar='closed'] .rail-toggle span {
+  transform: rotate(45deg);
 }
 .brand {
   display: flex;
@@ -155,18 +198,12 @@ summary:focus-visible {
 .workspace-header .section-head {
   margin: 0;
 }
-.workspace-toolbar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  margin-bottom: 8px;
-}
 .local {
   display: flex;
   align-items: center;
   gap: 7px;
   width: fit-content;
+  margin-bottom: 6px;
   color: #c5d6d3;
   font-size: 12px;
 }
@@ -573,7 +610,7 @@ details[open] > summary {
 .recipe-buy { --recipe-edge: #82abdb; --recipe-fill: #263952; }
 @media (max-width: 950px) {
   .shell {
-    grid-template-columns: 170px minmax(0, 1fr);
+    --sidebar-width: 170px;
   }
   .overview-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -593,12 +630,38 @@ details[open] > summary {
     display: block;
   }
   .rail {
+    display: grid;
+    grid-template-rows: 1fr;
     height: auto;
-    position: static;
+    position: relative;
+    transition: grid-template-rows var(--sidebar-duration) ease;
+  }
+  [data-sidebar='closed'] .rail {
+    grid-template-rows: 0fr;
+  }
+  .rail-clip {
+    height: auto;
+    min-height: 0;
+  }
+  .rail-content {
+    width: 100%;
+    height: auto;
     padding: 12px;
     border-right: 0;
     border-bottom: 1px solid var(--line);
     gap: 10px;
+  }
+  .rail-toggle,
+  [data-sidebar='closed'] .rail-toggle {
+    top: auto;
+    right: 12px;
+    bottom: -15px;
+  }
+  .rail-toggle span {
+    transform: rotate(-45deg);
+  }
+  [data-sidebar='closed'] .rail-toggle span {
+    transform: rotate(135deg);
   }
   .rail nav {
     display: flex;
@@ -619,5 +682,10 @@ details[open] > summary {
   }
   .panel {
     padding: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell {
+    --sidebar-duration: 0ms;
   }
 }

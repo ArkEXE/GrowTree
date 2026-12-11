@@ -71,46 +71,49 @@ export function Dashboard() {
   }
   return (
     <div className="shell" data-sidebar={sidebarOpen ? 'open' : 'closed'}>
-      <aside className="rail" id="workspace-sidebar" hidden={!sidebarOpen}>
-        <div className="brand">
-          <span className="mark" aria-hidden="true">
-            <EquipmentIcon id="clover" decorative />
-          </span>
-          GrowTree
+      <aside className="rail">
+        <div className="rail-clip" id="workspace-sidebar" inert={!sidebarOpen}>
+          <div className="rail-content">
+            <div className="brand">
+              <span className="mark" aria-hidden="true">
+                <EquipmentIcon id="clover" decorative />
+              </span>
+              GrowTree
+            </div>
+            <nav aria-label="Workspace">
+              {tabNames.map((name) => (
+                <button
+                  key={name}
+                  aria-current={tab === name ? 'page' : undefined}
+                  onClick={() => navigate(name)}
+                >
+                  <EquipmentIcon id={tabs[name][1]} decorative />
+                  {name}
+                </button>
+              ))}
+            </nav>
+            <footer>Asia/Jakarta · UTC+7</footer>
+          </div>
         </div>
-        <nav aria-label="Workspace">
-          {tabNames.map((name) => (
-            <button
-              key={name}
-              aria-current={tab === name ? 'page' : undefined}
-              onClick={() => navigate(name)}
-            >
-              <EquipmentIcon id={tabs[name][1]} decorative />
-              {name}
-            </button>
-          ))}
-        </nav>
-        <footer>Asia/Jakarta · UTC+7</footer>
+        <button
+          className="rail-toggle"
+          type="button"
+          aria-controls="workspace-sidebar"
+          aria-expanded={sidebarOpen}
+          aria-label={sidebarOpen ? 'Hide sidebar' : 'Show sidebar'}
+          onClick={() => setSidebarOpen((open) => !open)}
+        >
+          <span aria-hidden="true" />
+        </button>
       </aside>
       <main className="main">
         <header className="workspace-header">
-          <div className="workspace-toolbar">
-            <button
-              className="btn"
-              type="button"
-              aria-controls="workspace-sidebar"
-              aria-expanded={sidebarOpen}
-              onClick={() => setSidebarOpen((open) => !open)}
-            >
-              {sidebarOpen ? 'Hide sidebar' : 'Show sidebar'}
-            </button>
-            <div className="local" data-storage={storage.status} role="status">
-              {storage.status === 'ready'
-                ? 'Saved locally'
-                : storage.status === 'loading'
-                  ? 'Opening workspace'
-                  : 'Storage unavailable'}
-            </div>
+          <div className="local" data-storage={storage.status} role="status">
+            {storage.status === 'ready'
+              ? 'Saved locally'
+              : storage.status === 'loading'
+                ? 'Opening workspace'
+                : 'Storage unavailable'}
           </div>
           <div className="section-head">
             <h1>{tabs[tab][0]}</h1>
