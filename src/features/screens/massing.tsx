@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { communityRoutes } from '@/data/community-massing';
 import { project, type CycleInput } from '@/domain/cycle';
 import { planMass, recipeTree, type CollectionMassingTarget, type RecipeNode } from '@/domain/massing';
 import { profileInputs, type State } from '@/domain/model';
 import { quoteIndex } from '@/domain/prices';
 import { fmt, ItemName, ItemPicker, Metric, Sprite } from '@/shared/ui';
+import { RecipeViewport } from './recipe-viewport';
 
 type Catalog = Map<string, State['items'][number]>;
 
@@ -95,7 +96,6 @@ export function Massing({
   const [buy, setBuy] = useState('');
   const [useStock, setUseStock] = useState(true);
   const [full, setFull] = useState(false);
-  const viewport = useRef<HTMLDivElement>(null);
   const items = useMemo(() => new Map(state.items.map((i) => [i.id, i])), [state.items]);
   const name = items.get(itemId)?.name ?? '';
   const selected = items.get(itemId);
@@ -163,16 +163,6 @@ export function Massing({
   ]);
   const p = result.plan;
   const tree = useMemo(() => recipeTree(items, itemId, p?.node), [items, itemId, p?.node]);
-  useEffect(() => {
-    const region = viewport.current;
-    if (region) region.scrollLeft = (region.scrollWidth - region.clientWidth) / 2;
-  }, [itemId, shortcuts, full]);
-  useEffect(() => {
-    const region = viewport.current;
-    if (!region || !initialItemId || collectionTarget) return;
-    region.focus({ preventScroll: true });
-    region.scrollIntoView({ block: 'start' });
-  }, [initialItemId, collectionTarget]);
   const direct = price(itemId, 'seed', 'ask')?.wl;
   return (
     <div className="stack">
@@ -269,17 +259,9 @@ export function Massing({
             <input type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} />
             Show ingredients behind buy shortcuts
           </label>
-          <div
-            ref={viewport}
-            className="recipe-viewport"
-            role="region"
-            aria-label="Scrollable recipe tree"
-            tabIndex={0}
-          >
-            <ul className="recipe-diagram">
-              <RecipeBranch key={itemId} node={tree} items={items} buy={shortcuts} full={full} root />
-            </ul>
-          </div>
+          <RecipeViewport key={itemId} focusOnOpen={itemId === initialItemId && !collectionTarget}>
+            <RecipeBranch node={tree} items={items} buy={shortcuts} full={full} root />
+          </RecipeViewport>
           {p?.warnings.map((warning) => (
             <p key={warning}>{warning}</p>
           ))}

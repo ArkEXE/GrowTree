@@ -440,12 +440,21 @@ details[open] > summary {
   margin-bottom: 12px;
 }
 .recipe-viewport {
-  overflow: auto;
-  max-height: 72vh;
+  position: relative;
+  overflow: clip;
+  height: min(62vh, 720px);
+  min-height: 240px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #101611;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
 }
+.recipe-viewport[data-dragging='true'],
+.recipe-viewport[data-dragging='true'] button { cursor: grabbing; }
+.recipe-viewport:focus-visible { outline: 2px solid var(--green); }
+.recipe-controls { flex-wrap: wrap; }
 .recipe-diagram,
 .recipe-children {
   display: flex;
@@ -454,9 +463,12 @@ details[open] > summary {
   margin: 0;
 }
 .recipe-diagram {
+  position: absolute;
+  left: 50%;
+  top: 0;
   width: max-content;
-  min-width: 100%;
-  padding: 16px 8px;
+  padding: 0;
+  transform-origin: top left;
 }
 .recipe-branch {
   display: flex;
