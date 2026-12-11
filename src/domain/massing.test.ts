@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { starterCatalog } from '@/data/catalog';
-import { planMass } from './massing';
+import { communityRoutes } from '@/data/community-massing';
+import { planMass, recipeTree, type RecipeNode } from './massing';
 
 describe('recursive massing', () => {
   const [a, b, c, d] = starterCatalog;
@@ -25,7 +26,31 @@ describe('recursive massing', () => {
   });
   it('rejects cyclic recipes', () => {
     expect(() => planMass([{ ...a, recipe: [a.id, b.id] }, b], a.id, 2, 'tree', options)).toThrow(/cycle/i);
+    const tree = recipeTree(new Map([[a.id, { ...a, recipe: [a.id, b.id] }]]), a.id);
+    expect(tree.children[0].issue).toBe('Recipe cycle');
   });
+  it('shows the ingredients behind an uncalibrated purchase without assigning quantities to them', () => {
+    const plan = planMass(items, a.id, 2, 'tree', { ...options, recovery: {} });
+    const tree = recipeTree(new Map(items.map((item) => [item.id, item])), a.id, plan.node);
+    expect(tree.children[0].plan?.toBuy).toBe(2);
+    expect(tree.children[0].children.map((node) => [node.id, node.plan])).toEqual([
+      [d.id, undefined],
+      [d.id, undefined],
+    ]);
+  });
+  it.each(Object.entries(communityRoutes))(
+    'connects %s community purchases to catalog recipes',
+    (name, route) => {
+      const target = starterCatalog.find((item) => item.name === name);
+      expect(target).toBeDefined();
+      const byId = new Map(starterCatalog.map((item) => [item.id, item]));
+      const tree = recipeTree(byId, target!.id);
+      function names(node: RecipeNode): (string | undefined)[] {
+        return [byId.get(node.id)?.name, ...node.children.flatMap(names)];
+      }
+      expect(names(tree)).toEqual(expect.arrayContaining(route.buy));
+    },
+  );
   it('plans the remaining planted trees without spending seeds already counted by Collection', () => {
     const owned = { [a.id]: 8, [b.id]: 3 };
     const reservation = { itemId: a.id, reservedSeeds: 8 };

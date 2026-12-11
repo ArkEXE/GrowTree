@@ -334,12 +334,16 @@ export function Collection({
                         )}
                       </td>
                       <td>
-                        {r.item.recipe ? (
-                          <a href={r.item.recipeSource ?? r.item.spliceSource ?? r.item.source}>
-                            {r.item.recipe.map((id) => itemById.get(id)?.name ?? id).join(' + ')}
-                          </a>
-                        ) : r.item.spliceSource ? (
-                          <a href={r.item.spliceSource}>Listed · ingredients unknown</a>
+                        {r.item.recipe || r.item.spliceSource ? (
+                          <button
+                            type="button"
+                            className="recipe-link"
+                            aria-label={`Open recipe tree for ${r.item.name}`}
+                            onClick={() => openItem(r.item.id, 'Massing')}
+                          >
+                            {r.item.recipe?.map((id) => itemById.get(id)?.name ?? id).join(' + ') ??
+                              'Listed · ingredients unknown'}
+                          </button>
                         ) : (
                           'Unknown'
                         )}

@@ -1,6 +1,30 @@
 import type { Item } from '@/domain/model';
 
 export type PlanNode = { id: string; trees: number; fromStock: number; toBuy: number; children: PlanNode[] };
+
+export type RecipeNode = {
+  id: string;
+  plan?: PlanNode;
+  issue?: string;
+  children: RecipeNode[];
+};
+
+export function recipeTree(items: ReadonlyMap<string, Item>, root: string, plan?: PlanNode): RecipeNode {
+  const path = new Set<string>();
+  let visits = 0;
+  function expand(id: string, plan?: PlanNode): RecipeNode {
+    const node: RecipeNode = { id, plan, children: [] };
+    if (path.has(id)) return { ...node, issue: 'Recipe cycle' };
+    if (++visits > 500 || path.size >= 40) return { ...node, issue: 'Expansion limit reached' };
+    const recipe = items.get(id)?.recipe;
+    if (!recipe) return node;
+    path.add(id);
+    node.children = recipe.map((ingredient, index) => expand(ingredient, plan?.children[index]));
+    path.delete(id);
+    return node;
+  }
+  return expand(root, plan);
+}
 export type CollectionMassingTarget = {
   itemId: string;
   trees: number;

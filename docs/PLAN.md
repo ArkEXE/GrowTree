@@ -1,5 +1,9 @@
 # Delivery plan
 
+## Massing tree follow-up
+
+Render the complete sourced recipe as a scrollable diagram alongside the calibrated plan. Add selectable player-reported seed shortcuts for Science Station, Display Block, and Surg-E. Use the local catalog for recipe edges and workspace asks for prices. Verify expansion, cutoff behavior, and the static build.
+
 1. Build a browser-first dashboard with farm CRUD, import/export, collection targets and valuations. Ship the pure calculator in the same slice.
 2. Add source-gated equipment effects, calibrated break timing, timed consumables, saved scenarios and immutable actuals.
 3. Expand sourced recipes and inventory-aware massing.

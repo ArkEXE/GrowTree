@@ -1,23 +1,82 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { communityRoutes } from '@/data/community-massing';
 import { project, type CycleInput } from '@/domain/cycle';
-import { planMass, type CollectionMassingTarget, type PlanNode } from '@/domain/massing';
+import { planMass, recipeTree, type CollectionMassingTarget, type RecipeNode } from '@/domain/massing';
 import { profileInputs, type State } from '@/domain/model';
 import { quoteIndex } from '@/domain/prices';
-import { fmt, ItemName, ItemPicker, Metric } from '@/shared/ui';
+import { fmt, ItemName, ItemPicker, Metric, Sprite } from '@/shared/ui';
 
-function RecipeBranch({ node, items }: { node: PlanNode; items: Map<string, State['items'][number]> }) {
+type Catalog = Map<string, State['items'][number]>;
+
+function RecipeBranch({
+  node,
+  items,
+  buy,
+  full,
+  root = false,
+}: {
+  node: RecipeNode;
+  items: Catalog;
+  buy: ReadonlySet<string>;
+  full: boolean;
+  root?: boolean;
+}) {
+  const [collapsed, setCollapsed] = useState(false);
+  const item = items.get(node.id);
+  const plan = node.plan;
+  const shortcut = buy.has(node.id);
+  const kind = root
+    ? 'target'
+    : shortcut
+      ? 'buy'
+      : item?.farmabilitySource
+        ? 'farm'
+        : item?.recipe
+          ? 'splice'
+          : 'basic';
+  const action = {
+    target: 'Target',
+    buy: 'Buy shortcut',
+    farm: 'Farmable',
+    splice: 'Splice recipe',
+    basic: 'Base input',
+  }[kind];
+  const expandable = node.children.length > 0 && (full || !shortcut);
+  const details = [
+    plan?.trees ? fmt(plan.trees) + ' trees' : '',
+    plan?.fromStock ? fmt(plan.fromStock) + ' owned' : '',
+    plan?.toBuy ? fmt(plan.toBuy) + (shortcut ? ' to buy' : ' assumed buy') : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
   return (
-    <details className="branch" open>
-      <summary>
-        <ItemName item={items.get(node.id)} /> {node.trees} trees · {node.fromStock} owned seeds ·{' '}
-        {node.toBuy} to buy
-      </summary>
-      {node.children.map((child, i) => (
-        <RecipeBranch key={i} node={child} items={items} />
-      ))}
-    </details>
+    <li className="recipe-branch">
+      <div className={`recipe-node recipe-${kind}`}>
+        <Sprite item={item} decorative />
+        <strong>{item?.name ?? node.id}</strong>
+        <small>{node.issue ?? action}</small>
+        {details && <small>{details}</small>}
+        {expandable && (
+          <button
+            type="button"
+            aria-expanded={!collapsed}
+            aria-label={`${collapsed ? 'Expand' : 'Collapse'} ${item?.name ?? node.id} ingredients`}
+            onClick={() => setCollapsed(!collapsed)}
+          >
+            {collapsed ? 'Expand' : 'Collapse'}
+          </button>
+        )}
+      </div>
+      {expandable && !collapsed && (
+        <ul className="recipe-children">
+          {node.children.map((child, i) => (
+            <RecipeBranch key={child.id + '-' + i} node={child} items={items} buy={buy} full={full} />
+          ))}
+        </ul>
+      )}
+    </li>
   );
 }
 export function Massing({
@@ -35,9 +94,25 @@ export function Massing({
   const [profileId, setProfile] = useState('');
   const [buy, setBuy] = useState('');
   const [useStock, setUseStock] = useState(true);
-  const items = new Map(state.items.map((i) => [i.id, i]));
-  const price = quoteIndex(state.quotes);
-  const result = (() => {
+  const [full, setFull] = useState(false);
+  const viewport = useRef<HTMLDivElement>(null);
+  const items = useMemo(() => new Map(state.items.map((i) => [i.id, i])), [state.items]);
+  const name = items.get(itemId)?.name ?? '';
+  const selected = items.get(itemId);
+  const recipeSource = selected?.recipeSource ?? selected?.spliceSource;
+  const route = Object.hasOwn(communityRoutes, name)
+    ? communityRoutes[name as keyof typeof communityRoutes]
+    : undefined;
+  const price = useMemo(() => quoteIndex(state.quotes), [state.quotes]);
+  const shortcuts = useMemo(() => {
+    const names = new Set(buy.split(',').map((value) => value.trim().toLowerCase()));
+    return new Set(
+      state.items
+        .filter((item) => names.has(item.id.toLowerCase()) || names.has(item.name.toLowerCase()))
+        .map((item) => item.id),
+    );
+  }, [buy, state.items]);
+  const result = useMemo(() => {
     try {
       const owned: Record<string, number> = {};
       const recovery: Record<string, number> = {};
@@ -61,30 +136,43 @@ export function Massing({
           const r = project(inputs);
           if (r.recovered !== undefined) recovery[item.id] = r.recovered / 1000;
         }
-      const stop = new Set(
-        buy
-          .split(',')
-          .map((name) => name.trim().toLowerCase())
-          .filter(Boolean),
-      );
       return {
         plan: planMass(state.items, itemId, amount, output, {
           owned,
           reservation: collectionTarget,
           recovery,
-          buy: new Set(
-            state.items
-              .filter((i) => stop.has(i.id.toLowerCase()) || stop.has(i.name.toLowerCase()))
-              .map((i) => i.id),
-          ),
+          buy: shortcuts,
           ask: (id) => price(id, 'seed', 'ask')?.wl,
         }),
       };
     } catch (error) {
       return { error: error instanceof Error ? error.message : 'Invalid plan' };
     }
-  })();
+  }, [
+    state.items,
+    state.plots,
+    state.profiles,
+    itemId,
+    amount,
+    output,
+    collectionTarget,
+    price,
+    profileId,
+    shortcuts,
+    useStock,
+  ]);
   const p = result.plan;
+  const tree = useMemo(() => recipeTree(items, itemId, p?.node), [items, itemId, p?.node]);
+  useEffect(() => {
+    const region = viewport.current;
+    if (region) region.scrollLeft = (region.scrollWidth - region.clientWidth) / 2;
+  }, [itemId, shortcuts, full]);
+  useEffect(() => {
+    const region = viewport.current;
+    if (!region || !initialItemId || collectionTarget) return;
+    region.focus({ preventScroll: true });
+    region.scrollIntoView({ block: 'start' });
+  }, [initialItemId, collectionTarget]);
   const direct = price(itemId, 'seed', 'ask')?.wl;
   return (
     <div className="stack">
@@ -97,7 +185,31 @@ export function Massing({
             target.
           </p>
         )}
-        <ItemPicker items={state.items} value={itemId} onChange={setItem} />
+        <ItemPicker
+          items={state.items}
+          value={itemId}
+          onChange={(id) => {
+            setItem(id);
+            setBuy('');
+          }}
+        />
+        {route && (
+          <div className="stack">
+            <h3>Community route</h3>
+            <p>
+              {route.note} <a href={route.source}>Player discussion</a>
+            </p>
+            <p>Seeds to buy · {route.buy.join(', ')}</p>
+            <div className="inline">
+              <button type="button" onClick={() => setBuy(route.buy.join(', '))}>
+                Use community route
+              </button>
+              <button type="button" onClick={() => setBuy('')}>
+                Start from basics
+              </button>
+            </div>
+          </div>
+        )}
         <div className="form-grid">
           <label>
             Quantity
@@ -142,6 +254,37 @@ export function Massing({
         </p>
       </section>
       {result.error && <div className="notice error">{result.error}</div>}
+      {itemId && (
+        <section className="panel stack">
+          <h2>Recipe tree</h2>
+          {selected?.spliceSource && !selected.recipe && <p>Splicing is listed. Ingredients are unknown.</p>}
+          {recipeSource && <a href={recipeSource}>Recipe source</a>}
+          <div className="recipe-legend">
+            <span className="recipe-farm">Farmable</span>
+            <span className="recipe-splice">Splice recipe</span>
+            <span className="recipe-buy">Buy shortcut</span>
+            <span className="recipe-basic">Base input</span>
+          </div>
+          <label className="inline">
+            <input type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} />
+            Show ingredients behind buy shortcuts
+          </label>
+          <div
+            ref={viewport}
+            className="recipe-viewport"
+            role="region"
+            aria-label="Scrollable recipe tree"
+            tabIndex={0}
+          >
+            <ul className="recipe-diagram">
+              <RecipeBranch key={itemId} node={tree} items={items} buy={shortcuts} full={full} root />
+            </ul>
+          </div>
+          {p?.warnings.map((warning) => (
+            <p key={warning}>{warning}</p>
+          ))}
+        </section>
+      )}
       {p && (
         <>
           <div className="metrics">
@@ -160,13 +303,6 @@ export function Massing({
               detail="Parallel growth assumed"
             />
           </div>
-          <section className="panel stack">
-            <h2>Recipe tree</h2>
-            <RecipeBranch node={p.node} items={items} />
-            {p.warnings.map((w) => (
-              <p key={w}>{w}</p>
-            ))}
-          </section>
           <section className="panel stack">
             <h2>Inputs & steps</h2>
             {[...p.purchases].map(([id, n]) => (
