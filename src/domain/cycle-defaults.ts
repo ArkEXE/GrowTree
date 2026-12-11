@@ -63,11 +63,13 @@ export function resolveCycleDraft(
   const estimate = community && tier !== 'Conflicting farmability sources';
   const fruit = estimate ? communityHarvestMean(maxFruit) : undefined;
   const standardRarity = rarity !== undefined && rarity >= 1 && rarity <= 99;
+  const catalogBlockEstimate = Boolean(item?.blockSource && item.spliceSource && fruit !== undefined);
+  const ordinaryBreakEstimate = item?.ordinaryBreakEstimate ?? catalogBlockEstimate;
   const seededBreaks =
     item?.seedDrop !== 'never' &&
     (item?.seedDrop === 'guide' ||
       item?.seedDrop === 'documented' ||
-      (item?.ordinaryBreakEstimate === true && maxFruit !== undefined && standardRarity));
+      (ordinaryBreakEstimate && maxFruit !== undefined && standardRarity));
   const direct =
     item?.seedDrop === 'never'
       ? 0
@@ -118,5 +120,12 @@ export function resolveCycleDraft(
     fuelAsk: draft.fuelAsk ?? quotes?.fuelAsk,
     foodAsk: draft.foodAsk ?? quotes?.foodAsk,
   };
-  return { input, estimatedFields, maxFruit, tier, assumedPunchRate };
+  const usesBlockSource =
+    estimate &&
+    seededBreaks &&
+    item?.ordinaryBreakEstimate === undefined &&
+    item?.seedDrop === undefined &&
+    catalogBlockEstimate &&
+    (draft.seed === undefined || draft.returnRate === undefined);
+  return { input, estimatedFields, maxFruit, tier, assumedPunchRate, usesBlockSource };
 }

@@ -12,9 +12,13 @@ import splicable from './splicable.json';
 import farmable from './farmable.json';
 import recipes from './splice-recipes.json';
 import farmingFacts from './farming-facts.json';
+import wikiRarity from './wiki-rarity.json';
+import wikiBlocks from './wiki-blocks.json';
 
 export const rspSource = 'https://growtopiawiki.com/index.php?title=Rare_Seed_Pack&oldid=250170';
-export const bundledCatalogVersion = 'growtopia-wiki-2026-12-10.2';
+export const bundledCatalogVersion = 'growtopia-wiki-2026-12-11';
+export const raritySource = 'https://growtopiawiki.com/index.php?title=Items_By_Rarity&oldid=250059';
+const blockSource = 'https://growtopiawiki.com/w/Category:Blocks';
 const members = rsp.map(([name, rarity], index) => ({
   id: 'rsp-250170-' + (index + 1),
   name: String(name),
@@ -110,7 +114,13 @@ function sourcedItem(name: string, path: string): z.input<typeof itemSchema> {
     existing.itemPage ??= itemPage;
     return existing;
   }
-  const item = { id: 'wiki-page:' + wikiPath.slice(3), name, rsp: false, source: wikiOrigin + path, itemPage };
+  const item = {
+    id: 'wiki-page:' + wikiPath.slice(3),
+    name,
+    rsp: false,
+    source: wikiOrigin + path,
+    itemPage,
+  };
   keys.set(name.toLowerCase(), name);
   byName.set(key, item);
   wikiPaths.set(wikiPath, item);
@@ -165,8 +175,21 @@ for (const name of ['Card Block - Spade', 'Tangram Block A']) {
 }
 const sourcedFarmingFacts: Readonly<Partial<Record<string, Partial<z.input<typeof itemSchema>>>>> =
   farmingFacts;
+const rarityByPath: Readonly<Partial<Record<string, number>>> = wikiRarity;
+const blockPaths = new Set(wikiBlocks);
 export const starterCatalog = catalogSchema.parse(
-  [...byName.values()].map((item) => ({ ...sourcedFarmingFacts[item.name.toLowerCase()], ...item })),
+  [...byName.values()].map((item) => {
+    const facts = sourcedFarmingFacts[item.name.toLowerCase()];
+    const combined = { ...facts, ...item };
+    const path = item.itemPage && decodeURIComponent(item.itemPage.slice(wikiOrigin.length));
+    const rarity = path && Object.hasOwn(rarityByPath, path) ? rarityByPath[path] : undefined;
+    if (path && blockPaths.has(path)) combined.blockSource = blockSource;
+    if (combined.rarity === undefined && rarity !== undefined) {
+      combined.rarity = rarity;
+      combined.raritySource = raritySource;
+    }
+    return combined;
+  }),
 );
 
 export function withBundledCatalog(state: State): State {

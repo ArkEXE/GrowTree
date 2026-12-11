@@ -329,7 +329,8 @@ export function project(input: CycleInput) {
   const warnings: string[] = [];
   const eligible = i.rarity !== undefined && i.rarity < 100;
   const fuelUnknown = i.trees > 0 && i.fuel && i.fuelCap !== 0 && i.rarity === undefined;
-  const communityDcs = i.communityEquipment && i.dcs && eligible && i.harvestCombined === undefined;
+  const communityDcs =
+    (i.communityEquipment || i.partialProjection) && i.dcs && eligible && i.harvestCombined === undefined;
   const dcsUnresolved =
     i.dcs &&
     i.harvestCombined === undefined &&

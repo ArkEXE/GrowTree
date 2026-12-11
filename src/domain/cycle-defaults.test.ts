@@ -6,6 +6,60 @@ import { communityDirectSeedChance, plotCycleDefaults, resolveCycleDraft } from 
 const bathtub = starterCatalog.find((item) => item.name === 'Bathtub')!;
 const pepper = starterCatalog.find((item) => item.name === 'Pepper Tree')!;
 
+it('projects items repaired by the rarity and block catalog joins', () => {
+  const item = starterCatalog.find((entry) => entry.name === 'Transmatter Field')!;
+  const current = resolveCycleDraft(
+    { trees: 2600, harvester: 'sorrows', fuel: true, dcs: true, tool: 'pickaxe' },
+    { item, community: true },
+  ).input;
+  expect(current).toMatchObject({ rarity: 55, hits: 5, growSeconds: 168025, seed: 0.25 });
+  expect(project(current)).toMatchObject({ fuelUsed: 260, harvested: 7202 });
+  expect(project(current).retention).toBeGreaterThan(0);
+
+  for (const [name, rarity, hits] of [
+    ['Achievement Block', 68, 10],
+    ['Art Wall', 66, 10],
+    ['Audio Rack', 87, 5],
+  ] as const) {
+    const other = starterCatalog.find((entry) => entry.name === name)!;
+    const resolved = resolveCycleDraft({ trees: 2600 }, { item: other, community: true });
+    expect(other.raritySource).toContain('oldid=250059');
+    expect(resolved.usesBlockSource).toBe(true);
+    expect(resolved.input).toMatchObject({ rarity, hits, seed: 0.25 });
+    expect(project(resolved.input).retention).toBeGreaterThan(0);
+  }
+});
+
+it('uses the catalog fallback broadly while preserving unsupported and explicitly excluded break outcomes', () => {
+  const supported = starterCatalog.filter(
+    (item) => resolveCycleDraft({ trees: 100 }, { item, community: true }).usesBlockSource,
+  );
+  expect(supported.length).toBeGreaterThan(50);
+  const withoutHardness = supported.find((item) => item.hits === undefined)!;
+  expect(withoutHardness).toBeDefined();
+  const result = project(resolveCycleDraft({ trees: 100 }, { item: withoutHardness, community: true }).input);
+  expect(result.retention).toBeGreaterThan(0);
+  expect(result.active).toBeUndefined();
+  const excluded = resolveCycleDraft(
+    { trees: 100, dcs: true },
+    { item: { ...withoutHardness, ordinaryBreakEstimate: false }, community: true },
+  );
+  expect(excluded.input.seed).toBeUndefined();
+  expect(project(excluded.input)).toMatchObject({ harvestExtra: 2, retention: undefined });
+});
+
+it('adds bundled Transmatter Field data to older workspaces without replacing saved overrides', () => {
+  const item = starterCatalog.find((entry) => entry.name === 'Transmatter Field')!;
+  const legacy = { id: item.id, name: item.name, rsp: false, hits: 9 };
+  const updated = withBundledCatalog({ ...initialState, catalogVersion: 'old', items: [legacy] });
+  expect(updated.items.find((entry) => entry.id === legacy.id)).toMatchObject({
+    rarity: 55,
+    hits: 9,
+    pickaxeHits: 5,
+    growSeconds: 168025,
+  });
+});
+
 it('lets rarity change sustainability within the same harvest tier', () => {
   const draft = { trees: 100, seed: 0.28 };
   const low = resolveCycleDraft(draft, { item: { ...bathtub, rarity: 1 }, community: true });

@@ -172,6 +172,22 @@ export function Simulator({
     }
   }, [automatic.input]);
   const r = computed.result;
+  const missingYieldInputs =
+    r && r.net === undefined
+      ? [
+          data.trees > 0 && data.rarity === undefined && data.direct === undefined
+            ? 'rarity or direct seed chance'
+            : '',
+          data.trees > 0 && data.fruit === undefined ? 'mean blocks per tree' : '',
+          data.trees > 0 && data.rarity !== undefined && data.direct === undefined
+            ? 'direct seed chance'
+            : '',
+          r.initial !== 0 && data.seed === undefined ? 'seed chance per break' : '',
+          r.initial !== 0 && data.returnRate === undefined && data.breakOverride === undefined
+            ? 'block return per break'
+            : '',
+        ].filter(Boolean)
+      : [];
   const reinvested = useMemo(() => {
     if (strategy !== 'reinvest' || !r) return;
     try {
@@ -308,6 +324,17 @@ export function Simulator({
                     <a href={item?.farmabilitySource ?? farmingGuide}>Farmability guide</a>
                   )}
                 </small>
+                {(item?.raritySource ||
+                  item?.mechanicsSource ||
+                  (automatic.usesBlockSource && item?.blockSource)) && (
+                  <small>
+                    {item.raritySource && <a href={item.raritySource}>Rarity index</a>}{' '}
+                    {item.mechanicsSource && <a href={item.mechanicsSource}>Item mechanics</a>}{' '}
+                    {automatic.usesBlockSource && item.blockSource && (
+                      <a href={item.blockSource}>Block classification used for the break estimate</a>
+                    )}
+                  </small>
+                )}
                 {automatic.maxFruit !== undefined &&
                   automatic.tier !== 'Conflicting farmability sources' &&
                   input.trees > 0 && (
@@ -635,6 +662,12 @@ export function Simulator({
           )}
           {r && (
             <>
+              {missingYieldInputs.length > 0 && (
+                <p className="notice">
+                  Seed projection needs {missingYieldInputs.join(', ')}. Enter measured values in Harvest and
+                  capacity overrides or Block allocation &amp; break calibration.
+                </p>
+              )}
               {r.partial && (
                 <p className="notice">
                   Partial estimate. The results include supported effects and omit unresolved gear and buff
@@ -672,7 +705,7 @@ export function Simulator({
                 </p>
               )}
               {!demo && (
-                <details open={r.missingPrices.length > 0}>
+                <details open={r.net !== undefined && r.missingPrices.length > 0}>
                   <summary>WL prices{r.missingPrices.length > 0 ? ' · missing quotes' : ''}</summary>
                   {r.missingPrices.length > 0 && (
                     <p>Needed for net WL profit: {r.missingPrices.join(', ')}.</p>

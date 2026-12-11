@@ -4,6 +4,10 @@
     "fruitSource": "https://growtopiawiki.com/w/Blue_Glass_Block"
   },
   "achievement block": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Achievement_Block",
     "maxFruit": 4,
     "fruitSource": "https://growtopiawiki.com/w/Wood_Block"
   },
@@ -43,6 +47,10 @@
     "fruitSource": "https://growtopiawiki.com/w/Happy_Joy_Plaque"
   },
   "adventure idol gate": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Adventure_Idol_Gate",
     "maxFruit": 4,
     "fruitSource": "https://growtopiawiki.com/w/Yellow_Block"
   },
@@ -71,6 +79,10 @@
     "fruitSource": "https://growtopiawiki.com/w/Fireplace"
   },
   "adventure rope piton": {
+    "hits": 3,
+    "pickaxeHits": 3,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Adventure_Rope_Piton",
     "maxFruit": 4,
     "fruitSource": "https://growtopiawiki.com/w/Climbing_Wall"
   },
@@ -239,10 +251,18 @@
     "fruitSource": "https://growtopiawiki.com/w/Pointy_Sign"
   },
   "art deco block": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 8,
+    "mechanicsSource": "https://growtopiawiki.com/w/Art_Deco_Block",
     "maxFruit": 4,
     "fruitSource": "https://growtopiawiki.com/w/Grey_Block"
   },
   "art wall": {
+    "hits": 10,
+    "pickaxeHits": 8,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Art_Wall",
     "maxFruit": 4,
     "fruitSource": "https://growtopiawiki.com/w/Magic_Bacon_Wallpaper"
   },
@@ -270,6 +290,10 @@
     "fruitSource": "https://growtopiawiki.com/w/Mega_Rock_Speaker"
   },
   "audio rack": {
+    "hits": 5,
+    "pickaxeHits": 4,
+    "regenerationSeconds": 4,
+    "mechanicsSource": "https://growtopiawiki.com/w/Audio_Rack",
     "maxFruit": 4,
     "fruitSource": "https://growtopiawiki.com/w/Steam_Crossover"
   },
@@ -5564,6 +5588,13 @@
     "fruitSource": "https://growtopiawiki.com/w/Air_Duct"
   },
   "transmatter field": {
+    "rarity": 55,
+    "hits": 6,
+    "pickaxeHits": 5,
+    "regenerationSeconds": 4,
+    "growSeconds": 168025,
+    "ordinaryBreakEstimate": true,
+    "mechanicsSource": "https://growtopiawiki.com/w/Transmatter_Field",
     "maxFruit": 4,
     "fruitSource": "https://growtopiawiki.com/w/Display_Box"
   },
