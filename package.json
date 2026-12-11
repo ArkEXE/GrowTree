@@ -10,7 +10,7 @@
     "build": "next build",
     "check:static": "node scripts/check-static.mjs",
     "verify": "npm test && npm run typecheck && npm run lint && npm run build && npm run check:static",
-    "format": "prettier --write \"app/**/*.{ts,tsx,css}\" \"src/**/*.{ts,tsx}\"",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
     "backup:legacy": "node scripts/export-legacy-backup.mjs",
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",

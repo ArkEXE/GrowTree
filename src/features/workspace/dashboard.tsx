@@ -4,17 +4,17 @@ import dynamic from 'next/dynamic';
 import { useState } from 'react';
 import { catalogSchema, stateSchema } from '@/domain/model';
 import { EquipmentIcon, type EquipmentId } from '@/shared/equipment-icon';
-import { Overview } from './overview';
-import type { ImportKind } from './settings';
+import { Overview } from '../screens/overview';
+import type { ImportKind } from '../screens/settings';
 import { useWorkspace } from './use-workspace';
 
-const Farms = dynamic(() => import('./farms').then((module) => module.Farms));
-const Simulator = dynamic(() => import('./simulator').then((module) => module.Simulator));
-const Actuals = dynamic(() => import('./history').then((module) => module.Actuals));
-const Collection = dynamic(() => import('./collection').then((module) => module.Collection));
-const Market = dynamic(() => import('./market').then((module) => module.Market));
-const Massing = dynamic(() => import('./massing').then((module) => module.Massing));
-const Settings = dynamic(() => import('./settings').then((module) => module.Settings));
+const Farms = dynamic(() => import('../screens/farms').then((module) => module.Farms));
+const Simulator = dynamic(() => import('../simulator/simulator').then((module) => module.Simulator));
+const Actuals = dynamic(() => import('../screens/history').then((module) => module.Actuals));
+const Collection = dynamic(() => import('../screens/collection').then((module) => module.Collection));
+const Market = dynamic(() => import('../screens/market').then((module) => module.Market));
+const Massing = dynamic(() => import('../screens/massing').then((module) => module.Massing));
+const Settings = dynamic(() => import('../screens/settings').then((module) => module.Settings));
 
 const tabs = {
   Overview: ['Farm overview', 'farmer'],

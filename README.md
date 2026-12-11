@@ -22,4 +22,8 @@ Market quotes are entered manually and can go stale. Unknown prices and mechanic
 
 GrowTree is an independent Growtopia fan project for manual tracking and planning.
 
+## Development
+
+See [local setup and deployment](CONTRIBUTING.md) or use the [code map](docs/DEBUGGING.md) to find a screen, calculation, data source, or storage module.
+
 Growtopia artwork © Ubisoft.

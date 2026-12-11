@@ -1,6 +1,6 @@
-import type { CycleInput } from './cycle';
-import { communityDirectSeedChance, communityHarvestMean, harvestTier } from './cycle-defaults';
-import type { Item } from './model';
+import type { CycleInput } from './index';
+import { communityDirectSeedChance, communityHarvestMean, harvestTier } from './defaults';
+import type { Item } from '../model';
 
 export function referenceCycle(item: Item | undefined, startingTrees: number) {
   if (

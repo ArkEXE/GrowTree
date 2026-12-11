@@ -6,7 +6,7 @@ import icons from '@/data/equipment-icons.json';
 import { effects } from '@/domain/cycle';
 import { profileInputs } from '@/domain/model';
 import { initialState } from '@/data/catalog';
-import { Simulator } from '@/features/simulator';
+import { Simulator } from '@/features/simulator/simulator';
 import { EquipmentIcon } from './equipment-icon';
 
 it('has a bundled PNG and provenance for each simulator equipment and role icon', () => {

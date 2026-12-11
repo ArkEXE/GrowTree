@@ -16,19 +16,19 @@ import {
   plotCycleDefaults,
   resolveCycleDraft,
   type CycleDraft,
-} from '@/domain/cycle-defaults';
+} from '@/domain/cycle/defaults';
 import { quoteIndex } from '@/domain/prices';
 import {
   bricksScreenshotBenchmark,
   referenceCalibration,
   referenceCycle,
   referencePlan,
-} from '@/domain/reference-cycle';
+} from '@/domain/cycle/reference';
 import { download, fmt, ItemPicker, Metric } from '@/shared/ui';
 import { EquipmentIcon } from '@/shared/equipment-icon';
 
 import type { SaveWorkspace } from '@/storage/browser-store';
-import { cyclePrices, defaults, groups, resultRows, synthetic, toggles } from './simulator-fields';
+import { cyclePrices, defaults, groups, resultRows, synthetic, toggles } from './fields';
 
 const neutral = cycleSchema.parse({ trees: 0, target: 0, capacity: 0 });
 

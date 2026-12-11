@@ -80,9 +80,10 @@ export function ItemPicker({
     [items],
   );
   const normalizedQuery = query.trim().toLowerCase();
-  const matches = normalizedQuery
-    ? catalog.filter((i) => i.name.toLowerCase().includes(normalizedQuery))
-    : catalog;
+  const matches = useMemo(
+    () => (normalizedQuery ? catalog.filter((i) => i.name.toLowerCase().includes(normalizedQuery)) : catalog),
+    [catalog, normalizedQuery],
+  );
   return (
     <details
       className="item-picker"

@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { initialState, starterCatalog, withBundledCatalog } from '@/data/catalog';
-import { project } from './cycle';
-import { communityDirectSeedChance, plotCycleDefaults, resolveCycleDraft } from './cycle-defaults';
+import { project } from './index';
+import { communityDirectSeedChance, plotCycleDefaults, resolveCycleDraft } from './defaults';
 
 const bathtub = starterCatalog.find((item) => item.name === 'Bathtub')!;
 const pepper = starterCatalog.find((item) => item.name === 'Pepper Tree')!;

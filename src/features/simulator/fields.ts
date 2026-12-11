@@ -1,5 +1,5 @@
 import type { CycleInput, project } from '@/domain/cycle';
-import type { CycleDraft } from '@/domain/cycle-defaults';
+import type { CycleDraft } from '@/domain/cycle/defaults';
 
 export const synthetic: CycleInput = {
   trees: 2450,
