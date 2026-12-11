@@ -126,10 +126,17 @@ export function Dashboard() {
           <Overview
             state={state}
             openSimulator={(id) => navigate('Simulator', id)}
-            openHistory={() => navigate('History')}
+            openHistory={(id) => navigate('History', id)}
           />
         )}
-        {tab === 'Farms' && <Farms state={state} save={save} openCycle={(id) => navigate('Simulator', id)} />}
+        {tab === 'Farms' && (
+          <Farms
+            state={state}
+            save={save}
+            openCycle={(id) => navigate('Simulator', id)}
+            logCycle={(id) => navigate('History', id)}
+          />
+        )}
         {(tab === 'Collection' || tab === 'Catalog') && (
           <Collection
             key={tab}
@@ -147,7 +154,7 @@ export function Dashboard() {
         {tab === 'Massing' && (
           <Massing state={state} initialItemId={catalogItemId} collectionTarget={collectionTarget} />
         )}
-        {tab === 'History' && <Actuals state={state} record={actual} />}
+        {tab === 'History' && <Actuals state={state} record={actual} initialPlotId={plotId} />}
         {tab === 'Settings' && (
           <Settings state={state} storageReady={storage.status === 'ready'} load={load} />
         )}

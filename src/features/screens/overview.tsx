@@ -1,8 +1,8 @@
 'use client';
 
-import { useMemo } from 'react';
-import type { State } from '@/domain/model';
-import { farmProjections } from '@/domain/portfolio';
+import { useMemo, useState } from 'react';
+import { realizedCycleNet, type State } from '@/domain/model';
+import { farmProjections, farmRankings, rankFarms } from '@/domain/portfolio';
 import { valuePortfolio } from '@/domain/prices';
 import { date, Empty, fmt, ItemName, Metric } from '@/shared/ui';
 
@@ -13,9 +13,19 @@ export function Overview({
 }: {
   state: State;
   openSimulator: (plotId?: string) => void;
-  openHistory: () => void;
+  openHistory: (plotId?: string) => void;
 }) {
-  const projections = useMemo(() => farmProjections(state), [state]);
+  const [ranking, setRanking] = useState<keyof typeof farmRankings>('profit');
+  const [deficitsOnly, setDeficitsOnly] = useState(false);
+  const projections = useMemo(() => farmProjections(state).filter(({ plot }) => plot.trees > 0), [state]);
+  const ranked = useMemo(
+    () =>
+      rankFarms(
+        projections.filter(({ result }) => !deficitsOnly || (result?.net ?? 0) < 0),
+        ranking,
+      ),
+    [projections, deficitsOnly, ranking],
+  );
   const { valuation, itemById, worldById, counts, completed, eligible, schedule } = useMemo(() => {
     const valuation = valuePortfolio(state);
     const itemById = new Map(state.items.map((item) => [item.id, item]));
@@ -47,6 +57,17 @@ export function Overview({
     p.result?.profit === undefined ? [] : [p.result.profit],
   );
   const subtotal = projectedProfit.length ? projectedProfit.reduce((a, b) => a + b, 0) : undefined;
+  const realized = useMemo(() => {
+    let total = 0;
+    let reported = 0;
+    for (const cycle of state.logs) {
+      const net = realizedCycleNet(cycle);
+      if (net === undefined) continue;
+      total += net;
+      reported++;
+    }
+    return { total, reported };
+  }, [state.logs]);
   return (
     <div className="stack">
       <div className="metrics overview-metrics">
@@ -78,7 +99,7 @@ export function Overview({
         <Metric
           label="Projected net seeds"
           value={fmt(projectedNet.length ? projectedNet.reduce((a, b) => a + b, 0) : undefined)}
-          detail={projectedNet.length + ' / ' + state.plots.length + ' plots calibrated'}
+          detail={projectedNet.length + ' / ' + projections.length + ' planted plots with estimates'}
         />
         <Metric
           label="Projected net · WL / cycle"
@@ -86,18 +107,25 @@ export function Overview({
           detail={
             projectedProfit.length +
             ' / ' +
-            state.plots.length +
+            projections.length +
             ' plots priced' +
             (subtotal === undefined
               ? ''
               : ' · ' + fmt(subtotal / 100) + ' DL · ' + fmt(subtotal / 10000) + ' BGL')
           }
         />
+        {state.logs.length > 0 && (
+          <Metric
+            label="Realized net subtotal · WL"
+            value={fmt(realized.reported ? realized.total : undefined)}
+            detail={realized.reported + ' / ' + state.logs.length + ' cycles with actual sales and expenses'}
+          />
+        )}
       </div>
       {!!valuation.staleUnits && (
         <p>{valuation.staleUnits} inventory units have a quote older than 7 days.</p>
       )}
-      <div className="split">
+      <div className="stack">
         <section className="panel stack">
           <h2>Harvest schedule</h2>
           {schedule.length ? (
@@ -108,6 +136,7 @@ export function Overview({
                     <th>World</th>
                     <th>Item</th>
                     <th>Ready · Jakarta</th>
+                    <th>Cycle</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -118,6 +147,11 @@ export function Overview({
                         <ItemName item={itemById.get(p.itemId)} />
                       </td>
                       <td>{date(p.readyAt)}</td>
+                      <td>
+                        <button className="btn" onClick={() => openHistory(p.id)}>
+                          Log cycle
+                        </button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -129,7 +163,32 @@ export function Overview({
         </section>
         <section className="panel stack">
           <h2>Seed recovery & profit</h2>
-          {projections.length ? (
+          {projections.length > 0 && (
+            <div className="form-grid">
+              <label>
+                Rank planted plots by
+                <select
+                  value={ranking}
+                  onChange={(e) => setRanking(e.target.value as keyof typeof farmRankings)}
+                >
+                  {Object.entries(farmRankings).map(([key, label]) => (
+                    <option key={key} value={key}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="inline">
+                <input
+                  type="checkbox"
+                  checked={deficitsOnly}
+                  onChange={(e) => setDeficitsOnly(e.target.checked)}
+                />
+                Projected seed deficits only
+              </label>
+            </div>
+          )}
+          {ranked.length ? (
             <div className="table-wrap">
               <table>
                 <thead>
@@ -139,30 +198,42 @@ export function Overview({
                     <th>Buyback WL</th>
                     <th>Net WL</th>
                     <th>WL/day</th>
+                    <th>WL/active h</th>
+                    <th>Active h</th>
+                    <th>Replant coverage</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {[...projections]
-                    .sort((a, b) => (b.result?.profit ?? -Infinity) - (a.result?.profit ?? -Infinity))
-                    .map((p) => (
-                      <tr key={p.plot.id}>
-                        <td>
-                          <button className="btn" onClick={() => openSimulator(p.plot.id)}>
-                            {p.world?.name}
-                          </button>
-                          <ItemName item={p.item} />
-                        </td>
-                        <td>{fmt(p.result?.net)}</td>
-                        <td>{fmt(p.result?.replacement)}</td>
-                        <td>{fmt(p.result?.profit)}</td>
-                        <td>{fmt(p.result?.day)}</td>
-                      </tr>
-                    ))}
+                  {ranked.map((p) => (
+                    <tr key={p.plot.id}>
+                      <td>
+                        <button className="btn" onClick={() => openSimulator(p.plot.id)}>
+                          {p.world?.name}
+                        </button>
+                        <ItemName item={p.item} />
+                      </td>
+                      <td>{fmt(p.result?.net)}</td>
+                      <td>{fmt(p.result?.replacement)}</td>
+                      <td>{fmt(p.result?.profit)}</td>
+                      <td>{fmt(p.result?.day)}</td>
+                      <td>{fmt(p.result?.hour)}</td>
+                      <td>
+                        {fmt(p.result?.activeTotal === undefined ? undefined : p.result.activeTotal / 3600)}
+                      </td>
+                      <td>
+                        {p.result?.retention === undefined ? 'Unknown' : `${fmt(p.result.retention * 100)}%`}
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
           ) : (
-            <Empty>Assign a calibrated loadout to a plot to see projections.</Empty>
+            <Empty>
+              {deficitsOnly
+                ? 'No planted plots have a projected seed deficit.'
+                : 'Add planted trees to a farm plot to see projections.'}
+            </Empty>
           )}
         </section>
       </div>

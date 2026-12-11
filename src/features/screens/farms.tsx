@@ -24,10 +24,12 @@ export function Farms({
   state,
   save,
   openCycle,
+  logCycle,
 }: {
   state: State;
   save: SaveWorkspace;
   openCycle: (plot?: string) => void;
+  logCycle: (plotId: string) => void;
 }) {
   const [world, setWorld] = useState<World>();
   const [plot, setPlot] = useState<Plot>();
@@ -432,6 +434,9 @@ export function Farms({
                               </button>
                               <button className="btn" onClick={() => openCycle(p.id)}>
                                 Simulate
+                              </button>
+                              <button className="btn" onClick={() => logCycle(p.id)}>
+                                Log cycle
                               </button>
                             </>
                           )}

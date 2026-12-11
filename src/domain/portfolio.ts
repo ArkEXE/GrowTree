@@ -36,12 +36,38 @@ export function farmProjections(state: State) {
             },
           },
         );
-        return { result: project(resolved.input), replantTarget: resolved.input.target };
+        return {
+          result: project(resolved.input),
+          inputs: resolved.input,
+          estimatedFields: resolved.estimatedFields,
+          replantTarget: resolved.input.target,
+        };
       } catch {
         return;
       }
     };
     return { plot: p, world, item, ...projection() };
+  });
+}
+
+export const farmRankings = {
+  profit: 'Net WL per cycle',
+  day: 'Net WL per day',
+  hour: 'Net WL per active hour',
+  net: 'Net seeds',
+  retention: 'Replant coverage',
+  activeTotal: 'Longest active time',
+} as const;
+
+export function rankFarms(farms: ReturnType<typeof farmProjections>, key: keyof typeof farmRankings) {
+  return [...farms].sort((a, b) => {
+    const score = (b.result?.[key] ?? -Infinity) - (a.result?.[key] ?? -Infinity);
+    return (
+      score ||
+      (a.world?.name ?? '').localeCompare(b.world?.name ?? '') ||
+      (a.item?.name ?? '').localeCompare(b.item?.name ?? '') ||
+      a.plot.id.localeCompare(b.plot.id)
+    );
   });
 }
 

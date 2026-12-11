@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { initialState, starterCatalog } from '@/data/catalog';
-import { collectionProgress, farmProjections } from './portfolio';
+import { collectionProgress, farmProjections, rankFarms } from './portfolio';
 
 it('calculates 500 farm projections deterministically', () => {
   const itemId = starterCatalog[0].id;
@@ -68,4 +68,10 @@ it('pools same-item loose seeds and weights recovery by the replant targets of p
   expect(collectionProgress(projections.slice(2)).retention).toBeUndefined();
   const [light, heavy] = projections;
   expect(collectionProgress([light, { ...heavy, result: undefined }]).retention).toBeUndefined();
+  expect(heavy.inputs).toMatchObject({ trees: 90, target: 90, capacity: 190 });
+  expect(rankFarms([heavy, { ...light, result: undefined }, light], 'net')).toEqual([
+    light,
+    heavy,
+    { ...light, result: undefined },
+  ]);
 });

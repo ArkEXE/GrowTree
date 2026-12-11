@@ -98,6 +98,10 @@ export const actualSchema = z.object({
   replanted: count,
   fuel: count,
   food: count,
+  seedAdjustment: z.number().int().min(-1_000_000).max(1_000_000).optional(),
+  blockAdjustment: z.number().int().min(-1_000_000).max(1_000_000).optional(),
+  actualRevenueWl: quantity.optional(),
+  actualExpenseWl: quantity.optional(),
   snapshot: z.string().max(100000),
   itemId: id,
   worldName: id,
@@ -170,6 +174,12 @@ export type State = z.infer<typeof stateSchema>;
 export type Item = z.infer<typeof itemSchema>;
 export type Quote = z.infer<typeof quoteSchema>;
 
+export function realizedCycleNet(row: Pick<State['logs'][number], 'actualRevenueWl' | 'actualExpenseWl'>) {
+  if (row.actualRevenueWl !== undefined && row.actualExpenseWl !== undefined) {
+    return row.actualRevenueWl - row.actualExpenseWl;
+  }
+}
+
 const wikiIndexPages = new Set([
   'wiki-page:Card_Block_(disambiguation)',
   'wiki-page:Chemsynth_Tool',
@@ -215,9 +225,34 @@ export function profileInputs(profile: State['profiles'][number] | undefined, it
   ]);
   return Object.fromEntries(Object.entries(inputs).filter(([key]) => !calibrated.has(key)));
 }
-export function plotActual(state: State, row: z.infer<typeof actualSchema>, readyAt?: string): State {
+export function inventoryAfterCycle(
+  plot: Pick<State['plots'][number], 'seeds' | 'blocks'>,
+  row: Pick<
+    State['logs'][number],
+    | 'replanted'
+    | 'harvestSeeds'
+    | 'breakSeeds'
+    | 'harvestBlocks'
+    | 'recoveredBlocks'
+    | 'totalBreaks'
+    | 'seedAdjustment'
+    | 'blockAdjustment'
+  >,
+) {
+  return {
+    trees: row.replanted,
+    seeds: plot.seeds + row.harvestSeeds + row.breakSeeds - row.replanted + (row.seedAdjustment ?? 0),
+    blocks:
+      plot.blocks + row.harvestBlocks + row.recoveredBlocks - row.totalBreaks + (row.blockAdjustment ?? 0),
+  };
+}
+
+export function plotActual(state: State, row: State['logs'][number], readyAt?: string): State {
   const plot = state.plots.find((p) => p.id === row.plotId);
   if (!plot || plot.itemId !== row.itemId) throw new Error('Select an existing plot for the actuals.');
+  const inventory = inventoryAfterCycle(plot, row);
+  if (inventory.seeds < 0 || inventory.blocks < 0)
+    throw new Error('This cycle would make loose inventory negative.');
   return stateSchema.parse({
     ...state,
     logs: [...state.logs, row],
@@ -226,9 +261,7 @@ export function plotActual(state: State, row: z.infer<typeof actualSchema>, read
         ? p
         : {
             ...p,
-            trees: row.replanted,
-            seeds: p.seeds + row.harvestSeeds + row.breakSeeds - row.replanted,
-            blocks: p.blocks + row.harvestBlocks + row.recoveredBlocks - row.totalBreaks,
+            ...inventory,
             plantedAt: row.at,
             readyAt,
           },

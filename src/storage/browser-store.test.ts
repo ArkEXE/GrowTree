@@ -1,6 +1,6 @@
 import { IDBFactory } from 'fake-indexeddb';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { type State } from '@/domain/model';
+import { realizedCycleNet, type State } from '@/domain/model';
 import { initialState } from '@/data/catalog';
 import { readWorkspace, saveWorkspace, WorkspaceConflict } from '@/storage/browser-store';
 
@@ -82,6 +82,31 @@ describe('browser workspace', () => {
       }),
     ).rejects.toThrow();
     expect(await readWorkspace()).toEqual(preserved);
+    const adjusted = await saveWorkspace(preserved.revision, {
+      action: 'actual',
+      actual: {
+        ...actual,
+        id: 'adjusted',
+        replanted: 12,
+        seedAdjustment: 2,
+        blockAdjustment: -10,
+        actualRevenueWl: 0,
+        actualExpenseWl: 2.5,
+      },
+    });
+    expect(adjusted.plots[0]).toMatchObject({ trees: 12, seeds: 0, blocks: 2 });
+    expect(adjusted.logs[0]).toEqual(actual);
+    expect(adjusted.logs[1]).toMatchObject({ seedAdjustment: 2, blockAdjustment: -10 });
+    expect(realizedCycleNet(adjusted.logs[0])).toBeUndefined();
+    expect(realizedCycleNet(adjusted.logs[1])).toBe(-2.5);
+    expect(realizedCycleNet({ actualRevenueWl: 0, actualExpenseWl: 0 })).toBe(0);
+    await expect(
+      saveWorkspace(adjusted.revision, {
+        action: 'actual',
+        actual: { ...actual, id: 'overdrawn', blockAdjustment: -10 },
+      }),
+    ).rejects.toThrow('loose inventory negative');
+    expect(await readWorkspace()).toEqual(adjusted);
   });
 
   it('reports when browser storage is unavailable', async () => {

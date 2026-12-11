@@ -24,3 +24,7 @@ Catalog and mechanics provenance are recorded in [data sources](DATA_SOURCES.md)
 Show the seed gap after applying same-item loose stock to the optional tree target. Add a sortable replant coverage ratio based on expected recovery and configured replant targets across planted plots. Verify missing estimates, stock-only plots, and the 500-plot batch. This slice uses the existing catalog snapshots and workspace data.
 
 Open Massing from a positive seed gap with an editable planted-tree target. Reserve the seeds already applied to that gap within the plan and verify that other ingredient stock remains available. The reservation is local to the plan.
+
+## Portfolio and cycle records
+
+Rank planted plots by recovery, projected profit, and active time. Use the same resolved farm projection in Overview and archived cycle comparisons. Record inventory adjustments and optional actual cash flow alongside harvest, breaking, and replanting in one transaction. Append optional fields so existing browser workspaces and backups remain readable.
