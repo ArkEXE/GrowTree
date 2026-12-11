@@ -8,11 +8,19 @@ export const communityRatesSource =
   'https://github.com/Balmy6803/growtopia-farming-calculator#calculation-mechanics';
 export const farmingGuide = 'https://growtopiawiki.com/w/Farmability_Guide';
 
+export function communityHarvestMean(cap?: number) {
+  return cap === 4 ? 2.5 : cap === 8 ? 3.75 : cap === 12 ? 5 : undefined;
+}
+
+export function communityDirectSeedChance(rarity?: number) {
+  if (rarity === undefined || !Number.isInteger(rarity) || rarity < 1 || rarity > 99) return;
+  return 4 / (rarity + 12);
+}
+
 export function harvestTier(item?: Item) {
   const max = item?.maxFruit;
   if (item?.fruitConflict || (max === 4 && item?.farmabilitySource)) return 'Conflicting farmability sources';
-  if (max === 4) return 'Unfarmable';
-  if (max !== undefined && max >= 8) return 'Farmable tier';
+  if (max !== undefined) return `${max}-fruit tier`;
   if (item?.farmabilitySource) return 'Listed farmable';
   return 'Farmability unknown';
 }
@@ -53,15 +61,7 @@ export function resolveCycleDraft(
   const maxFruit = item?.maxFruit;
   const tier = harvestTier(item);
   const estimate = community && tier !== 'Conflicting farmability sources';
-  const fruit = estimate
-    ? maxFruit === 4
-      ? 2.5
-      : maxFruit === 8
-        ? 3.75
-        : maxFruit === 12
-          ? 5
-          : undefined
-    : undefined;
+  const fruit = estimate ? communityHarvestMean(maxFruit) : undefined;
   const standardRarity = rarity !== undefined && rarity >= 1 && rarity <= 99;
   const seededBreaks =
     item?.seedDrop !== 'never' &&
@@ -69,9 +69,11 @@ export function resolveCycleDraft(
       item?.seedDrop === 'documented' ||
       (item?.ordinaryBreakEstimate === true && maxFruit !== undefined && standardRarity));
   const direct =
-    estimate && maxFruit !== undefined && standardRarity && item?.seedDrop !== 'never'
-      ? 4 / (rarity + 12)
-      : undefined;
+    item?.seedDrop === 'never'
+      ? 0
+      : estimate && maxFruit !== undefined
+        ? communityDirectSeedChance(rarity)
+        : undefined;
   const seed = item?.seedDrop === 'never' ? 0 : estimate && seededBreaks ? 0.25 : undefined;
   const returnRate = estimate && seededBreaks ? 1 / 12 : undefined;
   const gems = estimate && seededBreaks && standardRarity ? rarity / (rarity > 30 ? 9 : 13.5) : undefined;
@@ -85,7 +87,7 @@ export function resolveCycleDraft(
   const assumedPunchRate = hits !== undefined && draft.bpm === undefined && draft.pps === undefined;
   const estimatedFields = [
     draft.fruit === undefined && fruit !== undefined ? 'mean fruit' : '',
-    draft.direct === undefined && direct !== undefined ? 'direct seed chance' : '',
+    draft.direct === undefined && direct !== undefined && direct > 0 ? 'rarity-based direct seed chance' : '',
     draft.seed === undefined && seed !== undefined && seed > 0 ? 'break seed chance' : '',
     draft.returnRate === undefined && returnRate !== undefined ? 'baseline block return' : '',
     draft.harvestGems === undefined && gems !== undefined ? 'base gems per tree' : '',

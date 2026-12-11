@@ -1,10 +1,32 @@
 import { expect, it } from 'vitest';
 import { initialState, starterCatalog, withBundledCatalog } from '@/data/catalog';
 import { project } from './cycle';
-import { plotCycleDefaults, resolveCycleDraft } from './cycle-defaults';
+import { communityDirectSeedChance, plotCycleDefaults, resolveCycleDraft } from './cycle-defaults';
 
 const bathtub = starterCatalog.find((item) => item.name === 'Bathtub')!;
 const pepper = starterCatalog.find((item) => item.name === 'Pepper Tree')!;
+
+it('lets rarity change sustainability within the same harvest tier', () => {
+  const draft = { trees: 100, seed: 0.28 };
+  const low = resolveCycleDraft(draft, { item: { ...bathtub, rarity: 1 }, community: true });
+  const high = resolveCycleDraft(draft, { item: { ...bathtub, rarity: 99 }, community: true });
+  expect(low.tier).toBe(high.tier);
+  expect(low.input.fruit).toBe(high.input.fruit);
+  expect(project(low.input).net!).toBeGreaterThan(0);
+  expect(project(high.input).net!).toBeLessThan(0);
+  expect(communityDirectSeedChance(100)).toBeUndefined();
+  expect(communityDirectSeedChance()).toBeUndefined();
+  expect(communityDirectSeedChance(1.5)).toBeUndefined();
+  expect(communityDirectSeedChance(54)).toBeCloseTo(0.06060606);
+});
+
+it('honors a documented no-seed item when harvest and break workload are unknown', () => {
+  const { input } = resolveCycleDraft(
+    { trees: 10 },
+    { item: { ...bathtub, seedDrop: 'never', seedDropSource: 'https://example.com' }, community: true },
+  );
+  expect(project(input)).toMatchObject({ recovered: 0, net: -10, retention: 0 });
+});
 
 it('projects the Asteroid loadout with no allocation, calibration or timing inputs', () => {
   const item = starterCatalog.find((entry) => entry.name === 'Asteroid')!;
@@ -94,7 +116,7 @@ it('fills growth, hardness and different harvest tiers from the selected item', 
   const second = resolveCycleDraft({ trees: 100 }, { item: pepper, community: true });
   expect(first).toMatchObject({
     maxFruit: 4,
-    tier: 'Unfarmable',
+    tier: '4-fruit tier',
     input: {
       capacity: 100,
       target: 100,
@@ -107,7 +129,7 @@ it('fills growth, hardness and different harvest tiers from the selected item', 
   });
   expect(second).toMatchObject({
     maxFruit: 8,
-    tier: 'Farmable tier',
+    tier: '8-fruit tier',
     input: {
       capacity: 100,
       target: 100,

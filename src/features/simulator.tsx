@@ -18,7 +18,12 @@ import {
   type CycleDraft,
 } from '@/domain/cycle-defaults';
 import { quoteIndex } from '@/domain/prices';
-import { referenceCalibration, referenceCycle, referencePlan } from '@/domain/reference-cycle';
+import {
+  bricksScreenshotBenchmark,
+  referenceCalibration,
+  referenceCycle,
+  referencePlan,
+} from '@/domain/reference-cycle';
 import { download, fmt, ItemPicker, Metric } from '@/shared/ui';
 import { EquipmentIcon } from '@/shared/equipment-icon';
 
@@ -59,13 +64,24 @@ export function Simulator({
   const [cycles, setCycles] = useState(1);
   const [strategy, setStrategy] = useState('fixed');
   const [compareConsumables, setCompareConsumables] = useState(false);
+  const [referenceItemId, setReferenceItemId] = useState<string>();
+  const [showBricksBenchmark, setShowBricksBenchmark] = useState(false);
   const item = state.items.find((x) => x.id === itemId);
   const price = useMemo(() => quoteIndex(state.quotes), [state.quotes]);
   const plots = useMemo(() => plotCycleDefaults(state, ids), [state, ids]);
   function change(key: keyof CycleInput, value: unknown) {
+    if (
+      key === 'fruit' ||
+      key === 'harvestCombined' ||
+      key === 'direct' ||
+      key === 'seed' ||
+      key === 'guildFoodReturn'
+    )
+      setReferenceItemId(undefined);
     setInput((s) => ({ ...s, [key]: value }));
   }
   function loadPlots(selected: string[]) {
+    setReferenceItemId(undefined);
     const picked = plotCycleDefaults(state, selected);
     if (!picked) {
       setIds([]);
@@ -114,14 +130,28 @@ export function Simulator({
       }),
     [input, demo, item, stored, plots, community],
   );
-  const data = automatic.input;
-  const reference = referenceCycle(item, data.trees);
-  const calibration = !demo && reference ? referenceCalibration(reference, data) : undefined;
+  const reference = useMemo(() => referenceCycle(item, automatic.input.trees), [item, automatic.input.trees]);
+  const bricksBenchmark = item?.name === 'Bricks' && showBricksBenchmark;
+  const comparisonReference = bricksBenchmark ? bricksScreenshotBenchmark : reference;
+  const referenceSelected = !demo && referenceItemId === itemId;
+  const calibration = !demo && reference ? referenceCalibration(reference, automatic.input) : undefined;
+  const referenceApplied = referenceSelected && calibration !== undefined;
+  const data = useMemo(() => {
+    const rates =
+      referenceSelected && reference ? referenceCalibration(reference, automatic.input) : undefined;
+    return rates ? { ...automatic.input, ...rates } : automatic.input;
+  }, [automatic.input, reference, referenceSelected]);
   const computed = useMemo(() => {
     try {
-      const result = project(data);
-      const baseline = project({
-        ...data,
+      return { result: project(data), error: null };
+    } catch (e) {
+      return { error: e instanceof Error ? e.message : 'Invalid cycle inputs' };
+    }
+  }, [data]);
+  const baseline = useMemo(() => {
+    try {
+      return project({
+        ...automatic.input,
         harvester: 'none',
         fuel: false,
         dcs: false,
@@ -137,11 +167,10 @@ export function Simulator({
         food: 'none',
         foodRemaining: 0,
       });
-      return { result, baseline, error: null };
-    } catch (e) {
-      return { error: e instanceof Error ? e.message : 'Invalid cycle inputs' };
+    } catch {
+      return undefined;
     }
-  }, [data]);
+  }, [automatic.input]);
   const r = computed.result;
   const reinvested = useMemo(() => {
     if (strategy !== 'reinvest' || !r) return;
@@ -154,11 +183,11 @@ export function Simulator({
   const alternatives = useMemo(() => {
     if (!compareConsumables) return [];
     const options = [
-      { name: 'No Lucky! food', inputs: { ...data, food: 'none' as const } },
+      { name: 'No Lucky! food', inputs: { ...automatic.input, food: 'none' as const } },
       {
         name: 'Songpyeon',
         inputs: {
-          ...data,
+          ...automatic.input,
           food: 'song' as const,
           foodAsk: input.food === 'song' ? data.foodAsk : price('song', 'consumable', 'ask')?.wl,
         },
@@ -166,18 +195,20 @@ export function Simulator({
       {
         name: 'Lucky Clover',
         inputs: {
-          ...data,
+          ...automatic.input,
           food: 'clover' as const,
           foodAsk: input.food === 'clover' ? data.foodAsk : price('clover', 'consumable', 'ask')?.wl,
         },
       },
-      { name: 'Fuel Packs off', inputs: { ...data, fuel: false, harvestCombined: undefined } },
-      { name: 'Fuel Packs on', inputs: { ...data, fuel: true, harvestCombined: undefined } },
+      { name: 'Fuel Packs off', inputs: { ...automatic.input, fuel: false, harvestCombined: undefined } },
+      { name: 'Fuel Packs on', inputs: { ...automatic.input, fuel: true, harvestCombined: undefined } },
     ];
     return options
       .map((option) => {
         try {
-          return { name: option.name, result: project(option.inputs), error: '' };
+          const rates =
+            referenceSelected && reference ? referenceCalibration(reference, option.inputs) : undefined;
+          return { name: option.name, result: project({ ...option.inputs, ...rates }), error: '' };
         } catch (error) {
           return {
             name: option.name,
@@ -186,13 +217,14 @@ export function Simulator({
         }
       })
       .sort((a, b) => (b.result?.profit ?? -Infinity) - (a.result?.profit ?? -Infinity));
-  }, [compareConsumables, data, input.food, price]);
+  }, [compareConsumables, automatic.input, data.foodAsk, input.food, price, reference, referenceSelected]);
   function snapshot() {
     return {
       itemId: demo ? null : itemId,
       plotIds: ids,
       synthetic: demo,
       mechanicsVersion,
+      referenceApplied,
       inputs: data,
       estimatedFields: automatic.estimatedFields,
       estimateSource: automatic.estimatedFields.length ? communityRatesSource : undefined,
@@ -207,6 +239,7 @@ export function Simulator({
           className="btn"
           onClick={() => {
             setInput(synthetic);
+            setReferenceItemId(undefined);
             setDemo(true);
             setIds([]);
           }}
@@ -217,6 +250,7 @@ export function Simulator({
           className="btn"
           onClick={() => {
             setInput(defaults);
+            setReferenceItemId(undefined);
             setDemo(false);
             setIds([]);
           }}
@@ -240,6 +274,7 @@ export function Simulator({
               items={state.items}
               value={itemId}
               onChange={(id) => {
+                setReferenceItemId(undefined);
                 setItem(id);
                 setIds([]);
                 setDemo(false);
@@ -305,6 +340,12 @@ export function Simulator({
                     <a href={communityRatesSource}>Model source</a>
                   </small>
                 )}
+                {automatic.estimatedFields.includes('rarity-based direct seed chance') &&
+                  data.direct !== undefined && (
+                    <small>
+                      Estimated direct harvest seed chance at this rarity is {fmt(data.direct * 100)}%.
+                    </small>
+                  )}
               </div>
             )}
             {!!state.plots.length && (
@@ -339,6 +380,7 @@ export function Simulator({
                         capacity: s.capacity,
                         ...profileInputs(p, itemId),
                       }));
+                    setReferenceItemId(undefined);
                   }}
                 >
                   <option value="">Choose preset</option>
@@ -602,6 +644,7 @@ export function Simulator({
               {r.modeledEquipment && (
                 <p className="notice">Community equipment estimate. See the assumptions below the results.</p>
               )}
+              {referenceApplied && <p className="notice">Reference rates are active for this loadout.</p>}
               <div className="metrics">
                 <Metric label="Net seeds" value={fmt(r.net)} />
                 <Metric label="Net profit · WL" value={fmt(r.profit)} />
@@ -610,6 +653,17 @@ export function Simulator({
                   value={r.retention === undefined ? 'Unknown' : fmt(r.retention * 100) + '%'}
                 />
               </div>
+              {data.target > 0 && (
+                <p>
+                  Replant target coverage · No gear{' '}
+                  {baseline?.retention === undefined ? 'unknown' : fmt(baseline.retention * 100) + '%'} ·
+                  Current loadout {r.retention === undefined ? 'unknown' : fmt(r.retention * 100) + '%'}.
+                  {r.retention !== undefined &&
+                    (r.retention >= 1
+                      ? ' The current loadout is projected to cover the target.'
+                      : ' The current loadout is projected to need extra seeds.')}
+                </p>
+              )}
               {automatic.assumedPunchRate && !demo && (
                 <p>
                   Breaking time assumes {data.pps} punches per second
@@ -706,12 +760,12 @@ export function Simulator({
                   <tbody>
                     {resultRows.map(([key, label, factor = 1]) => {
                       const current = r[key],
-                        baseline = computed.baseline?.[key];
+                        noGear = baseline?.[key];
                       return (
                         <tr key={key}>
                           <td>{label}</td>
                           <td>{fmt(typeof current === 'number' ? current * factor : undefined)}</td>
-                          <td>{fmt(typeof baseline === 'number' ? baseline * factor : undefined)}</td>
+                          <td>{fmt(typeof noGear === 'number' ? noGear * factor : undefined)}</td>
                         </tr>
                       );
                     })}
@@ -736,28 +790,46 @@ export function Simulator({
                   ))}
                 </details>
               )}
-              {!demo && reference && (
+              {!demo && comparisonReference && (
                 <details>
                   <summary>{item?.name} reference calculator</summary>
                   <p>
                     Estimates based on the screenshot harvest tiers and fitted break rates. The comparison
-                    starts at {fmt(reference.startingTrees)} trees and assumes 10 cycles of full reinvestment
-                    with continuous Clover and guild coverage and no capacity limit.
+                    starts at {fmt(comparisonReference.startingTrees)} trees and assumes 10 cycles of full
+                    reinvestment with continuous Clover and guild coverage and no capacity limit. Counts are
+                    rounded for display, so the displayed parts can differ from the displayed total.
                   </p>
-                  {reference.galaxySkin && (
+                  {item?.name === 'Bricks' && (
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={showBricksBenchmark}
+                        onChange={(e) => setShowBricksBenchmark(e.target.checked)}
+                      />
+                      Show the Bricks screenshot benchmark
+                    </label>
+                  )}
+                  {bricksBenchmark && (
                     <p>
-                      This benchmark includes Galaxy Skin. It uses the observed Bricks harvest average of
-                      4.2 blocks per tree. Galaxy Skin is unavailable in the main loadout, so these fitted
-                      rates are shown in this comparison only.
+                      This benchmark includes Galaxy Skin. It uses the observed Bricks harvest average of 4.2
+                      blocks per tree. Galaxy Skin is unavailable in the main loadout, so these fitted rates
+                      are shown in this comparison only.
                     </p>
                   )}
-                  {calibration && (
-                    <p>
-                      <button onClick={() => setInput((previous) => ({ ...previous, ...calibration }))}>
-                        Apply reference rates to this loadout
-                      </button>{' '}
-                      Applies fitted rates to the main projection. Your capacity and buff timing still apply.
-                    </p>
+                  {(calibration || referenceSelected) && (
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={referenceSelected}
+                        onChange={(e) => setReferenceItemId(e.target.checked ? itemId : undefined)}
+                      />{' '}
+                      Use reference rates in this projection
+                      <small>
+                        {calibration
+                          ? 'Your capacity and buff timing still apply.'
+                          : 'Paused because the current loadout differs from the benchmark.'}
+                      </small>
+                    </label>
                   )}
                   <div className="table-wrap">
                     <table>
@@ -773,7 +845,7 @@ export function Simulator({
                         </tr>
                       </thead>
                       <tbody>
-                        {referencePlan(reference).map((step) => (
+                        {referencePlan(comparisonReference).map((step) => (
                           <tr key={step.cycle}>
                             <td>{step.cycle}</td>
                             <td>{fmt(step.trees)}</td>
@@ -781,9 +853,7 @@ export function Simulator({
                             <td>{fmt(step.direct)}</td>
                             <td>{fmt(step.broken)}</td>
                             <td>{fmt(step.total)}</td>
-                            <td>
-                              {step.retention === undefined ? 'Unknown' : fmt(step.retention * 100) + '%'}
-                            </td>
+                            <td>{fmt(step.retention * 100)}%</td>
                           </tr>
                         ))}
                       </tbody>

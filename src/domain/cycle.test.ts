@@ -13,7 +13,12 @@ import { initialState, starterCatalog } from '@/data/catalog';
 import { parsePrice, quoteIndex, valuePortfolio } from '@/domain/prices';
 import { planMass } from '@/domain/massing';
 import { farmProjections } from '@/domain/portfolio';
-import { referenceCalibration, referenceCycle, referencePlan } from './reference-cycle';
+import {
+  bricksScreenshotBenchmark,
+  referenceCalibration,
+  referenceCycle,
+  referencePlan,
+} from './reference-cycle';
 
 const base: CycleInput = {
   trees: 100,
@@ -25,23 +30,30 @@ const base: CycleInput = {
   returnRate: 0,
 };
 describe('cycle accounting', () => {
-  it('reproduces the reported tenth-cycle retention for both screenshot benchmarks', () => {
-    const asteroid = referencePlan(
-      referenceCycle(
-        starterCatalog.find((item) => item.name === 'Asteroid'),
-        2400,
-      )!,
-    ).at(-1)!;
-    const chandelier = referencePlan(
-      referenceCycle(
-        starterCatalog.find((item) => item.name === 'Chandelier'),
-        2600,
-      )!,
-    ).at(-1)!;
-    expect((asteroid.retention! * 100).toFixed(2)).toBe('114.30');
-    expect((chandelier.retention! * 100).toFixed(2)).toBe('170.42');
-    expect(asteroid.total).toBe(9136);
-    expect(chandelier.total).toBe(537355);
+  it('reproduces every shown Asteroid and Chandelier screenshot row', () => {
+    const rows = (name: string, trees: number) =>
+      referencePlan(
+        referenceCycle(
+          starterCatalog.find((item) => item.name === name),
+          trees,
+        )!,
+      )
+        .slice(5)
+        .map((step) => [step.trees, step.blocks, step.direct, step.broken, step.total]);
+    expect(rows('Asteroid', 2400)).toEqual([
+      [4682, 13109, 281, 5070, 5351],
+      [5351, 14983, 321, 5795, 6116],
+      [6116, 17125, 367, 6624, 6991],
+      [6991, 19573, 419, 7571, 7990],
+      [7990, 22372, 479, 8653, 9132],
+    ]);
+    expect(rows('Chandelier', 2600)).toEqual([
+      [37380, 156994, 1495, 62209, 63704],
+      [63704, 267556, 2548, 106019, 108567],
+      [108567, 455981, 4343, 180682, 185025],
+      [185025, 777104, 7401, 307927, 315328],
+      [315328, 1324376, 12613, 524782, 537395],
+    ]);
   });
 
   it('selects reference rates by harvest tier and rarity for other catalog items', () => {
@@ -50,35 +62,59 @@ describe('cycle accounting', () => {
     expect(referenceCycle(bathtub, 1000)).toMatchObject({
       baseFruit: 2.5,
       direct: 0.16,
-      breakYield: 0.386789,
+      breakYield: 0.386777214,
     });
     expect(referenceCycle(pepper, 1500)).toMatchObject({
       baseFruit: 3.75,
       direct: 0.07,
-      breakYield: 0.3962488,
+      breakYield: 0.3962488405,
     });
     expect(referenceCycle({ ...pepper, maxFruit: 12 }, 1000)).toMatchObject({
       baseFruit: 5,
-      breakYield: 0.3962488,
+      breakYield: 0.3962488405,
     });
     expect(referenceCycle({ ...bathtub, rarity: undefined }, 1000)).toBeUndefined();
     expect(referenceCycle({ ...bathtub, seedDrop: 'never' }, 1000)).toBeUndefined();
     expect(referenceCycle({ ...bathtub, fruitConflict: true }, 1000)).toBeUndefined();
   });
 
+  it('runs finite, name-independent reference projections across the supported catalog', () => {
+    const supported = starterCatalog.flatMap((item) => {
+      const reference = referenceCycle(item, 2400);
+      return reference ? [{ item, reference }] : [];
+    });
+    expect(supported.length).toBeGreaterThan(100);
+    for (const { item, reference } of supported) {
+      expect(referenceCycle({ ...item, name: 'Imported catalog item' }, 2400)).toEqual(reference);
+      expect(
+        referencePlan(reference).every(
+          ({ total, retention }) => Number.isSafeInteger(total) && Number.isFinite(retention),
+        ),
+      ).toBe(true);
+    }
+  });
+
   it('matches the Bricks benchmark with Galaxy Skin without changing other 12-fruit estimates', () => {
     const bricks = starterCatalog.find((item) => item.name === 'Bricks')!;
-    const reference = referenceCycle(bricks, 2600)!;
-    expect(reference.galaxySkin).toBe(true);
-    const cycles = referencePlan(reference);
-    expect(cycles[0]).toMatchObject({ blocks: 10920, direct: 858, broken: 4399, total: 5257 });
-    expect((cycles[9].retention! * 100).toFixed(2)).toBe('202.19');
-    expect(cycles[9].total).toBe(2968404);
-    expect(referenceCycle({ ...bricks, name: 'Stone Wall' }, 2600)).toMatchObject({
+    const cycles = referencePlan(bricksScreenshotBenchmark);
+    expect(cycles.map((step) => [step.trees, step.blocks, step.direct, step.broken, step.total])).toEqual([
+      [2600, 10920, 858, 4399, 5257],
+      [5257, 22079, 1735, 8894, 10629],
+      [10629, 44640, 3507, 17982, 21490],
+      [21490, 90257, 7092, 36358, 43449],
+      [43449, 182487, 14338, 73510, 87849],
+      [87849, 368964, 28990, 148628, 177618],
+      [177618, 745996, 58614, 300506, 359120],
+      [359120, 1508303, 118510, 607582, 726092],
+      [726092, 3049586, 239610, 1228450, 1468060],
+      [1468060, 6165854, 484460, 2483761, 2968221],
+    ]);
+    expect((cycles[9].retention * 100).toFixed(2)).toBe('202.19');
+    expect(referenceCycle(bricks, 2600)).toMatchObject({
       baseFruit: 5,
-      breakYield: 0.3962488,
-      galaxySkin: false,
+      breakYield: 0.3962488405,
     });
+    expect(referenceCycle(bricks, 2600)).toEqual(referenceCycle({ ...bricks, name: 'Other block' }, 2600));
   });
 
   it('uses screenshot-fitted rates only for the matching loadout and keeps timed coverage', () => {
@@ -111,6 +147,7 @@ describe('cycle accounting', () => {
     expect(project({ ...equipped, ...calibration, foodCap: 1 }).retention!).toBeLessThan(full.retention!);
     expect(referenceCalibration(reference, { ...equipped, ances: 6 })).toBeUndefined();
     expect(referenceCalibration(reference, { ...equipped, fuelCap: 1 })).toBeUndefined();
+    expect(referenceCalibration(reference, { ...equipped, rarity: 55 })).toBeUndefined();
   });
   it('reproduces the explicitly synthetic fixture', () => {
     const r = project({ ...base, trees: 2450, target: 2450, capacity: 2450, fruit: 2.7, direct: 0.1 });

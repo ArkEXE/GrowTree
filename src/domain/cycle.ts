@@ -491,7 +491,11 @@ export function project(input: CycleInput) {
       'Guild coverage requires remaining seconds, calibrated return rates and breaking throughput.',
     );
   const breakSeeds =
-    total === 0 ? 0 : total === undefined || i.seed === undefined ? undefined : total * i.seed;
+    total === 0 || i.seed === 0
+      ? 0
+      : total === undefined || i.seed === undefined
+        ? undefined
+        : total * i.seed;
   const recovered = sum(direct, breakSeeds);
   const net = recovered === undefined ? undefined : recovered - i.target;
   const buy = net === undefined ? undefined : Math.ceil(Math.max(0, -net));

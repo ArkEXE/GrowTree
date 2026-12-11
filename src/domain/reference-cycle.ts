@@ -1,12 +1,6 @@
 import type { CycleInput } from './cycle';
-import { harvestTier } from './cycle-defaults';
+import { communityDirectSeedChance, communityHarvestMean, harvestTier } from './cycle-defaults';
 import type { Item } from './model';
-
-const baseFruitByCap = new Map([
-  [4, 2.5],
-  [8, 3.75],
-  [12, 5],
-]);
 
 export function referenceCycle(item: Item | undefined, startingTrees: number) {
   if (
@@ -14,54 +8,55 @@ export function referenceCycle(item: Item | undefined, startingTrees: number) {
     !Number.isInteger(startingTrees) ||
     startingTrees <= 0 ||
     item.rarity === undefined ||
-    item.rarity < 1 ||
-    item.rarity >= 100 ||
     item.maxFruit === undefined ||
     item.seedDrop === 'never' ||
     harvestTier(item) === 'Conflicting farmability sources'
   )
     return;
 
-  const baseFruit = baseFruitByCap.get(item.maxFruit);
-  if (baseFruit === undefined) return;
-  if (item.name === 'Bricks' && item.rarity === 3 && item.maxFruit === 12) {
-    return {
-      startingTrees,
-      baseFruit: 3.75,
-      fruit: 4.2,
-      direct: 0.33,
-      breakYield: 0.40282514,
-      galaxySkin: true,
-    };
-  }
+  const baseFruit = communityHarvestMean(item.maxFruit);
+  const direct = communityDirectSeedChance(item.rarity);
+  if (baseFruit === undefined || direct === undefined) return;
   return {
     startingTrees,
+    rarity: item.rarity,
     baseFruit,
     fruit: baseFruit * 1.12,
-    direct: Math.round(400 / (item.rarity + 12)) / 100,
+    direct: Math.round(direct * 100) / 100,
     // Screenshot-fitted seeds per harvested block across all re-breaks.
-    breakYield: item.maxFruit === 4 ? 0.386789 : 0.3962488,
-    galaxySkin: false,
+    breakYield: item.maxFruit === 4 ? 0.386777214 : 0.3962488405,
   };
 }
 
 type ReferenceCycle = NonNullable<ReturnType<typeof referenceCycle>>;
 
-export function referencePlan(reference: ReferenceCycle) {
-  let trees: number = reference.startingTrees;
+// Reproduce the supplied Bricks screenshot without feeding its Galaxy Skin
+// rates into the catalog-wide reference model or the live loadout.
+export const bricksScreenshotBenchmark = {
+  startingTrees: 2600,
+  fruit: 4.2,
+  direct: 0.33,
+  breakYield: 0.402825145,
+} as const;
+
+export function referencePlan(
+  reference: Pick<ReferenceCycle, 'startingTrees' | 'fruit' | 'direct' | 'breakYield'>,
+) {
+  let trees = reference.startingTrees;
+  const retention = reference.direct + reference.fruit * reference.breakYield;
   return Array.from({ length: 10 }, (_, index) => {
-    const blocks = Math.round(trees * reference.fruit);
-    const direct = Math.round(trees * reference.direct);
-    const broken = Math.round(blocks * reference.breakYield);
+    const blocks = trees * reference.fruit;
+    const direct = trees * reference.direct;
+    const broken = blocks * reference.breakYield;
     const total = direct + broken;
     const step = {
       cycle: index + 1,
-      trees,
-      blocks,
-      direct,
-      broken,
-      total,
-      retention: trees ? total / trees : undefined,
+      trees: Math.round(trees),
+      blocks: Math.round(blocks),
+      direct: Math.round(direct),
+      broken: Math.round(broken),
+      total: Math.round(total),
+      retention,
     };
     trees = total;
     return step;
@@ -70,7 +65,7 @@ export function referencePlan(reference: ReferenceCycle) {
 
 export function referenceCalibration(reference: ReferenceCycle, input: CycleInput) {
   if (
-    reference.galaxySkin ||
+    input.rarity !== reference.rarity ||
     !input.communityEquipment ||
     !input.fuel ||
     input.fuelCap !== undefined ||
