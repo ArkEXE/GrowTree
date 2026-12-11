@@ -294,8 +294,14 @@ export function Massing({
               detail={p.unpriced + ' required seeds without an ask'}
             />
             <Metric
-              label="Direct seed purchase · WL"
-              value={fmt(direct === undefined ? undefined : amount * direct)}
+              label="Direct purchase after stock · WL"
+              value={fmt(
+                amount === p.node.fromStock
+                  ? 0
+                  : direct === undefined
+                    ? undefined
+                    : (amount - p.node.fromStock) * direct,
+              )}
             />
             <Metric
               label="Critical-path growth hours"
@@ -305,16 +311,43 @@ export function Massing({
           </div>
           <section className="panel stack">
             <h2>Inputs & steps</h2>
+            {!p.purchases.size && !p.plantings.size && !p.finalSeedsToPlant && (
+              <p>
+                {amount
+                  ? 'The requested loose seeds are covered by owned stock.'
+                  : 'Enter a quantity to plan production.'}
+              </p>
+            )}
             {[...p.purchases].map(([id, n]) => (
               <div className="inline" key={'buy-' + id}>
                 Buy {fmt(n)} seeds of <ItemName item={items.get(id)} />
               </div>
             ))}
-            {[...p.plantings].map(([id, n]) => (
-              <div className="inline" key={'splice-' + id}>
-                Splice {fmt(n)} <ItemName item={items.get(id)} />
+            {[...p.plantings].map(([id, n]) => {
+              const batch = p.seedBatches.get(id);
+              return (
+                <div className="stack" key={'splice-' + id}>
+                  <div className="inline">
+                    Splice {fmt(n)} trees of <ItemName item={items.get(id)} />
+                  </div>
+                  {batch && (
+                    <p>
+                      Grow {fmt(batch.trees)} trees
+                      {batch.growSeconds === undefined
+                        ? ' (growth time unknown)'
+                        : ` (${fmt(batch.growSeconds / 3600)} h)`}
+                      . Harvest and break blocks to recover the {fmt(batch.requiredSeeds)} loose seeds needed
+                      by the plan.
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+            {p.finalSeedsToPlant > 0 && (
+              <div className="inline">
+                Plant {fmt(p.finalSeedsToPlant)} loose seeds of <ItemName item={items.get(itemId)} />
               </div>
-            ))}
+            )}
           </section>
         </>
       )}

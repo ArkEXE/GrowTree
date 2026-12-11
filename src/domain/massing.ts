@@ -54,6 +54,7 @@ export function planMass(
   }
   const purchases = new Map<string, number>(),
     plantings = new Map<string, number>();
+  const seedBatches = new Map<string, { trees: number; requiredSeeds: number; growSeconds?: number }>();
   const dependencies = new Map<string, Set<string>>();
   const warnings = new Set<string>();
   let visits = 0;
@@ -92,6 +93,14 @@ export function planMass(
     for (const child of node.children) if (child.children.length) edges.add(child.id);
     dependencies.set(id, edges);
     const grow = type === 'seed' ? item.growSeconds : 0;
+    if (type === 'seed') {
+      const batch = seedBatches.get(id);
+      seedBatches.set(id, {
+        trees: (batch?.trees ?? 0) + trees,
+        requiredSeeds: (batch?.requiredSeeds ?? 0) + remaining,
+        growSeconds: grow,
+      });
+    }
     if (grow === undefined) warnings.add(item.name + ': growth time unavailable.');
     return {
       node,
@@ -121,6 +130,8 @@ export function planMass(
     seconds,
     purchases,
     plantings: new Map([...order].map((id) => [id, plantings.get(id)!])),
+    seedBatches,
+    finalSeedsToPlant: output === 'tree' ? node.fromStock + node.toBuy : 0,
     warnings: [...warnings],
     expense,
     unpriced,

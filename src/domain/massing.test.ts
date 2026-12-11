@@ -22,7 +22,15 @@ describe('recursive massing', () => {
     expect(p.purchases.get(d.id)).toBe(5);
     expect(p.purchases.get(c.id)).toBe(2);
     expect(p.seconds).toBe(30);
-    expect(planMass(items, a.id, 2, 'seed', options).node.trees).toBe(4);
+    expect([...p.plantings]).toEqual([
+      [b.id, 4],
+      [a.id, 2],
+    ]);
+    expect([...p.seedBatches]).toEqual([[b.id, { trees: 4, requiredSeeds: 2, growSeconds: 30 }]]);
+    const seedPlan = planMass(items, a.id, 2, 'seed', options);
+    expect(seedPlan.node.trees).toBe(4);
+    expect(seedPlan.seedBatches.get(a.id)).toMatchObject({ trees: 4, requiredSeeds: 2 });
+    expect(seedPlan.finalSeedsToPlant).toBe(0);
   });
   it('rejects cyclic recipes', () => {
     expect(() => planMass([{ ...a, recipe: [a.id, b.id] }, b], a.id, 2, 'tree', options)).toThrow(/cycle/i);
@@ -67,5 +75,11 @@ describe('recursive massing', () => {
       buy: new Set([a.id]),
     });
     expect(purchase.purchases.get(a.id)).toBe(3);
+    expect(purchase.finalSeedsToPlant).toBe(3);
+    expect(purchase.seedBatches.size).toBe(0);
+
+    const mixed = planMass(items, a.id, 9, 'tree', { ...options, owned });
+    expect(mixed.plantings.get(a.id)).toBe(1);
+    expect(mixed.finalSeedsToPlant).toBe(8);
   });
 });
