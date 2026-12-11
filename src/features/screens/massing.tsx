@@ -117,34 +117,39 @@ export function Massing({
       const owned: Record<string, number> = {};
       const recovery: Record<string, number> = {};
       const profile = state.profiles.find((p) => p.id === profileId);
+      const projectBatch = (item: State['items'][number], trees: number) =>
+        project({
+          ...profileInputs(profile, item.id),
+          rarity: item.rarity,
+          trees,
+          target: 0,
+          capacity: trees,
+          loose: 0,
+          sell: 0,
+          keep: 0,
+          initialBreakLimit: undefined,
+        } as CycleInput);
       if (useStock) for (const p of state.plots) owned[p.itemId] = (owned[p.itemId] ?? 0) + p.seeds;
       if (profile)
         for (const item of state.items.filter(
           (i) => !profile.calibrationItemId || i.id === profile.calibrationItemId,
         )) {
-          const inputs = {
-            ...profileInputs(profile, item.id),
-            rarity: item.rarity,
-            trees: 1000,
-            target: 0,
-            capacity: 1000,
-            loose: 0,
-            sell: 0,
-            keep: 0,
-            initialBreakLimit: undefined,
-          } as CycleInput;
-          const r = project(inputs);
+          const r = projectBatch(item, 1000);
           if (r.recovered !== undefined) recovery[item.id] = r.recovered / 1000;
         }
-      return {
-        plan: planMass(state.items, itemId, amount, output, {
-          owned,
-          reservation: collectionTarget,
-          recovery,
-          buy: shortcuts,
-          ask: (id) => price(id, 'seed', 'ask')?.wl,
-        }),
-      };
+      const plan = planMass(state.items, itemId, amount, output, {
+        owned,
+        reservation: collectionTarget,
+        recovery,
+        buy: shortcuts,
+        ask: (id) => price(id, 'seed', 'ask')?.wl,
+      });
+      const workload = new Map<string, ReturnType<typeof project>>();
+      for (const [id, batch] of plan.seedBatches) {
+        const item = items.get(id);
+        if (item && batch.trees <= 1_000_000) workload.set(id, projectBatch(item, batch.trees));
+      }
+      return { plan, workload };
     } catch (error) {
       return { error: error instanceof Error ? error.message : 'Invalid plan' };
     }
@@ -152,6 +157,7 @@ export function Massing({
     state.items,
     state.plots,
     state.profiles,
+    items,
     itemId,
     amount,
     output,
@@ -293,6 +299,12 @@ export function Massing({
           </div>
           <section className="panel stack">
             <h2>Inputs & steps</h2>
+            {p.seedBatches.size > 0 && (
+              <p>
+                Workload estimates use one session per item with the selected calibration. Active time covers
+                harvesting and breaking.
+              </p>
+            )}
             {!p.purchases.size && !p.plantings.size && !p.finalSeedsToPlant && (
               <p>
                 {amount
@@ -307,20 +319,33 @@ export function Massing({
             ))}
             {[...p.plantings].map(([id, n]) => {
               const batch = p.seedBatches.get(id);
+              const work = result.workload?.get(id);
               return (
                 <div className="stack" key={'splice-' + id}>
                   <div className="inline">
                     Splice {fmt(n)} trees of <ItemName item={items.get(id)} />
                   </div>
                   {batch && (
-                    <p>
-                      Grow {fmt(batch.trees)} trees
-                      {batch.growSeconds === undefined
-                        ? ' (growth time unknown)'
-                        : ` (${fmt(batch.growSeconds / 3600)} h)`}
-                      . Harvest and break blocks to recover the {fmt(batch.requiredSeeds)} loose seeds needed
-                      by the plan.
-                    </p>
+                    <>
+                      <p>
+                        Grow {fmt(batch.trees)} trees
+                        {batch.growSeconds === undefined
+                          ? ' (growth time unknown)'
+                          : ` (${fmt(batch.growSeconds / 3600)} h)`}
+                        . Harvest and break for {fmt(batch.requiredSeeds)} required loose seeds.
+                      </p>
+                      <p>
+                        Estimated breaks {fmt(work?.total)} · Active minutes{' '}
+                        {fmt(work?.activeTotal === undefined ? undefined : work.activeTotal / 60)} · Expected
+                        seeds {fmt(work?.recovered)}
+                      </p>
+                      {work?.recovered !== undefined && work.recovered < batch.requiredSeeds - 1e-6 && (
+                        <p role="status">
+                          This batch is projected to fall short by{' '}
+                          {fmt(Math.ceil(batch.requiredSeeds - work.recovered))} seeds.
+                        </p>
+                      )}
+                    </>
                   )}
                 </div>
               );
