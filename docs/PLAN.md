@@ -14,3 +14,9 @@ Deploy a Next.js static export to GitHub Pages. Save private workspace data in I
 3. Run the full checks for both the root site and a repository subpath. Keep the troubleshooting guide linked from the README.
 
 Catalog and mechanics provenance are recorded in [data sources](DATA_SOURCES.md). This maintenance pass keeps the existing snapshots and calculation assumptions.
+
+## Collection follow-up
+
+Show the seed gap after applying same-item loose stock to the optional tree target. Add a sortable replant coverage ratio based on expected recovery and configured replant targets across planted plots. Verify missing estimates, stock-only plots, and the 500-plot batch. This slice uses the existing catalog snapshots and workspace data.
+
+Open Massing from a positive seed gap with an editable planted-tree target. Reserve the seeds already applied to that gap within the plan and verify that other ingredient stock remains available. The reservation is local to the plan.

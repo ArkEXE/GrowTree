@@ -1,8 +1,9 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import type { CollectionMassingTarget } from '@/domain/massing';
 import { isBrowsableCatalogItem, type State } from '@/domain/model';
-import { farmProjections } from '@/domain/portfolio';
+import { collectionProgress, farmProjections } from '@/domain/portfolio';
 import type { SaveWorkspace } from '@/storage/browser-store';
 import { fmt, ItemName, Metric } from '@/shared/ui';
 
@@ -11,11 +12,13 @@ export function Collection({
   save,
   allItems = false,
   openItem,
+  openShortfall,
 }: {
   state: State;
   save: SaveWorkspace;
   allItems?: boolean;
   openItem: (id: string, dest: 'Simulator' | 'Massing') => void;
+  openShortfall: (target: CollectionMassingTarget) => void;
 }) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
@@ -42,8 +45,12 @@ export function Collection({
         const assigned = targetById.get(item.id);
         const target = assigned ?? { itemId: item.id, farms: 2, skip: false };
         const farms = grouped.get(item.id) ?? [];
-        const worlds = new Set(farms.filter((p) => p.plot.trees > 0).map((p) => p.plot.worldId)).size;
-        const planted = farms.reduce((n, p) => n + p.plot.trees, 0);
+        const progress = collectionProgress(farms, target.skip ? undefined : target.trees);
+        const { worlds, planted } = progress;
+        const shortfall =
+          progress.seedsToAcquire !== undefined && progress.seedsToAcquire > 0
+            ? { itemId: item.id, trees: progress.seedsToAcquire, reservedSeeds: progress.looseSeeds }
+            : undefined;
         const status =
           !assigned && !item.rsp
             ? 'No target'
@@ -62,8 +69,8 @@ export function Collection({
         return {
           item,
           target,
-          worlds,
-          planted,
+          ...progress,
+          shortfall,
           status,
           net: combine('net'),
           profit: combine('profit'),
@@ -84,24 +91,26 @@ export function Collection({
         (kind === 'non-rsp' && !r.item.rsp)) &&
       (filter === 'all' ||
         filter === r.status ||
-        (filter === 'unfarmable' && r.net !== undefined && r.net < 0) ||
-        (filter === 'sustainable' && r.net !== undefined && r.net >= 0) ||
-        (filter === 'unknown' && r.net === undefined)),
+        (filter === 'unfarmable' && r.retention !== undefined && r.retention < 1) ||
+        (filter === 'sustainable' && r.retention !== undefined && r.retention >= 1) ||
+        (filter === 'unknown' && r.retention === undefined)),
   );
   function value(row: (typeof rows)[number]) {
-    return sort === 'net'
-      ? row.net
-      : sort === 'profit'
-        ? row.profit
-        : sort === 'active'
-          ? row.active
-          : row.cost;
+    return sort === 'retention'
+      ? row.retention
+      : sort === 'net'
+        ? row.net
+        : sort === 'profit'
+          ? row.profit
+          : sort === 'active'
+            ? row.active
+            : row.cost;
   }
-  visible.sort((a, b) =>
-    sort === 'name'
-      ? a.item.name.localeCompare(b.item.name)
-      : (value(b) ?? -Infinity) - (value(a) ?? -Infinity),
-  );
+  visible.sort((a, b) => {
+    const byName = a.item.name.localeCompare(b.item.name);
+    if (sort === 'name') return byName;
+    return (value(b) ?? -Infinity) - (value(a) ?? -Infinity) || byName;
+  });
   const pages = Math.max(1, Math.ceil(visible.length / 60));
   const shown = Math.min(page, pages - 1);
   const displayed = visible.slice(shown * 60, (shown + 1) * 60);
@@ -253,8 +262,15 @@ export function Collection({
           </label>
           <label>
             Sort
-            <select value={sort} onChange={(e) => setSort(e.target.value)}>
+            <select
+              value={sort}
+              onChange={(e) => {
+                setSort(e.target.value);
+                setPage(0);
+              }}
+            >
               <option value="name">Item name</option>
+              <option value="retention">Replant coverage</option>
               <option value="net">Net seeds</option>
               <option value="profit">Net WL</option>
               <option value="active">Active hours</option>
@@ -263,7 +279,9 @@ export function Collection({
           </label>
         </div>
         <p>
-          {visible.length} of {rows.length} items. Sustainability uses assigned calibrated loadouts.{' '}
+          {visible.length} of {rows.length} items. Replant coverage pools expected recovery and replant
+          targets from planted plots using their assigned loadouts. Seeds to acquire assumes all loose seeds
+          of that item are available for the tree target.{' '}
           {allItems && 'Seed-drop status stays unknown where evidence is unavailable.'}
         </p>
         <div className="table-wrap">
@@ -281,6 +299,9 @@ export function Collection({
                 <th>Worlds</th>
                 <th>Trees</th>
                 <th>To plant</th>
+                <th>Loose seeds</th>
+                <th>Seeds to acquire</th>
+                <th>Replant coverage</th>
                 <th>Net seeds</th>
                 <th>Net WL</th>
                 <th>Active hours</th>
@@ -291,7 +312,7 @@ export function Collection({
               </tr>
             </thead>
             <tbody>
-              {displayed.map((r) => (
+              {displayed.map(({ shortfall, ...r }) => (
                 <tr key={r.item.id}>
                   <td>
                     <ItemName item={r.item} />
@@ -332,9 +353,10 @@ export function Collection({
                   <td>
                     {fmt(r.planted)} / {fmt(r.target.trees)}
                   </td>
-                  <td>
-                    {fmt(r.target.trees === undefined ? undefined : Math.max(0, r.target.trees - r.planted))}
-                  </td>
+                  <td>{r.toPlant === undefined ? '—' : fmt(r.toPlant)}</td>
+                  <td>{fmt(r.looseSeeds)}</td>
+                  <td>{r.seedsToAcquire === undefined ? '—' : fmt(r.seedsToAcquire)}</td>
+                  <td>{r.retention === undefined ? 'Unknown' : `${fmt(r.retention * 100)}%`}</td>
                   <td>{fmt(r.net)}</td>
                   <td>{fmt(r.profit)}</td>
                   <td>{fmt(r.active === undefined ? undefined : r.active / 3600)}</td>
@@ -351,10 +373,16 @@ export function Collection({
                       <button className="btn" onClick={() => openItem(r.item.id, 'Simulator')}>
                         Simulate
                       </button>
-                      {r.item.recipe && (
-                        <button className="btn" onClick={() => openItem(r.item.id, 'Massing')}>
-                          Plan splice
+                      {shortfall ? (
+                        <button className="btn" onClick={() => openShortfall(shortfall)}>
+                          Plan shortfall
                         </button>
+                      ) : (
+                        r.item.recipe && (
+                          <button className="btn" onClick={() => openItem(r.item.id, 'Massing')}>
+                            Plan splice
+                          </button>
+                        )
                       )}
                     </div>
                   </td>

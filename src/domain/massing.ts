@@ -1,6 +1,12 @@
 import type { Item } from '@/domain/model';
 
 export type PlanNode = { id: string; trees: number; fromStock: number; toBuy: number; children: PlanNode[] };
+export type CollectionMassingTarget = {
+  itemId: string;
+  trees: number;
+  reservedSeeds: number;
+};
+
 export function planMass(
   items: Item[],
   root: string,
@@ -8,6 +14,7 @@ export function planMass(
   output: 'seed' | 'tree',
   options: {
     owned: Record<string, number>;
+    reservation?: Pick<CollectionMassingTarget, 'itemId' | 'reservedSeeds'>;
     buy: Set<string>;
     recovery: Record<string, number>;
     ask: (id: string) => number | undefined;
@@ -17,6 +24,10 @@ export function planMass(
     throw new Error('Enter a whole target from 0 to 1,000,000.');
   const catalog = new Map(items.map((i) => [i.id, i]));
   const owned = { ...options.owned };
+  if (options.reservation) {
+    const { itemId, reservedSeeds } = options.reservation;
+    owned[itemId] = Math.max(0, (owned[itemId] ?? 0) - reservedSeeds);
+  }
   const purchases = new Map<string, number>(),
     plantings = new Map<string, number>();
   const dependencies = new Map<string, Set<string>>();

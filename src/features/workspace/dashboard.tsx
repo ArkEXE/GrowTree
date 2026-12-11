@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
+import type { CollectionMassingTarget } from '@/domain/massing';
 import { catalogSchema, stateSchema } from '@/domain/model';
 import { EquipmentIcon, type EquipmentId } from '@/shared/equipment-icon';
 import { Overview } from '../screens/overview';
@@ -35,9 +36,11 @@ export function Dashboard() {
   const [tab, setTab] = useState<Tab>('Overview');
   const [plotId, setPlotId] = useState<string>();
   const [catalogItemId, setCatalogItemId] = useState<string>();
-  function navigate(next: Tab, plot?: string, item?: string) {
+  const [collectionTarget, setCollectionTarget] = useState<CollectionMassingTarget>();
+  function navigate(next: Tab, plot?: string, item?: string, target?: CollectionMassingTarget) {
     setPlotId(plot);
     setCatalogItemId(item);
+    setCollectionTarget(target);
     setTab(next);
     setMessage(undefined);
   }
@@ -134,13 +137,16 @@ export function Dashboard() {
             state={state}
             save={save}
             openItem={(id, dest) => navigate(dest, undefined, id)}
+            openShortfall={(target) => navigate('Massing', undefined, target.itemId, target)}
           />
         )}
         {tab === 'Simulator' && (
           <Simulator state={state} save={save} plotId={plotId} initialItemId={catalogItemId} />
         )}
         {tab === 'Market' && <Market state={state} save={save} importCsv={(f) => load(f, 'quotes')} />}
-        {tab === 'Massing' && <Massing state={state} initialItemId={catalogItemId} />}
+        {tab === 'Massing' && (
+          <Massing state={state} initialItemId={catalogItemId} collectionTarget={collectionTarget} />
+        )}
         {tab === 'History' && <Actuals state={state} record={actual} />}
         {tab === 'Settings' && (
           <Settings state={state} storageReady={storage.status === 'ready'} load={load} />

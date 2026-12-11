@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { project, type CycleInput } from '@/domain/cycle';
-import { planMass, type PlanNode } from '@/domain/massing';
+import { planMass, type CollectionMassingTarget, type PlanNode } from '@/domain/massing';
 import { profileInputs, type State } from '@/domain/model';
 import { quoteIndex } from '@/domain/prices';
 import { fmt, ItemName, ItemPicker, Metric } from '@/shared/ui';
@@ -20,9 +20,17 @@ function RecipeBranch({ node, items }: { node: PlanNode; items: Map<string, Stat
     </details>
   );
 }
-export function Massing({ state, initialItemId }: { state: State; initialItemId?: string }) {
+export function Massing({
+  state,
+  initialItemId,
+  collectionTarget,
+}: {
+  state: State;
+  initialItemId?: string;
+  collectionTarget?: CollectionMassingTarget;
+}) {
   const [itemId, setItem] = useState(initialItemId ?? state.items[0]?.id ?? '');
-  const [amount, setAmount] = useState(100);
+  const [amount, setAmount] = useState(collectionTarget?.trees ?? 100);
   const [output, setOutput] = useState<'seed' | 'tree'>('tree');
   const [profileId, setProfile] = useState('');
   const [buy, setBuy] = useState('');
@@ -62,6 +70,7 @@ export function Massing({ state, initialItemId }: { state: State; initialItemId?
       return {
         plan: planMass(state.items, itemId, amount, output, {
           owned,
+          reservation: collectionTarget,
           recovery,
           buy: new Set(
             state.items
@@ -81,6 +90,13 @@ export function Massing({ state, initialItemId }: { state: State; initialItemId?
     <div className="stack">
       <section className="panel stack">
         <h2>Production target</h2>
+        {!!collectionTarget?.reservedSeeds && (
+          <p>
+            This plan sets aside {fmt(collectionTarget.reservedSeeds)} loose{' '}
+            {items.get(collectionTarget.itemId)?.name ?? collectionTarget.itemId} seeds for your Collection
+            target.
+          </p>
+        )}
         <ItemPicker items={state.items} value={itemId} onChange={setItem} />
         <div className="form-grid">
           <label>

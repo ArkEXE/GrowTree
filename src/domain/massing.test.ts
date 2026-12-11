@@ -26,4 +26,21 @@ describe('recursive massing', () => {
   it('rejects cyclic recipes', () => {
     expect(() => planMass([{ ...a, recipe: [a.id, b.id] }, b], a.id, 2, 'tree', options)).toThrow(/cycle/i);
   });
+  it('plans the remaining planted trees without spending seeds already counted by Collection', () => {
+    const owned = { [a.id]: 8, [b.id]: 3 };
+    const reservation = { itemId: a.id, reservedSeeds: 8 };
+    const plan = planMass(items, a.id, 3, 'tree', { ...options, owned, reservation });
+    expect(plan.node.fromStock).toBe(0);
+    expect(plan.plantings.get(a.id)).toBe(3);
+    expect(plan.node.children[0].fromStock).toBe(3);
+    expect(owned).toEqual({ [a.id]: 8, [b.id]: 3 });
+
+    const purchase = planMass(items, a.id, 3, 'tree', {
+      ...options,
+      owned,
+      reservation,
+      buy: new Set([a.id]),
+    });
+    expect(purchase.purchases.get(a.id)).toBe(3);
+  });
 });
