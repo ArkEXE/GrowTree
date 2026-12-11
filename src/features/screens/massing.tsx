@@ -127,7 +127,7 @@ export function Massing({
   const [amount, setAmount] = useState(collectionTarget?.trees ?? 100);
   const [output, setOutput] = useState<'seed' | 'tree'>('tree');
   const [profileId, setProfile] = useState('');
-  const [buy, setBuy] = useState('');
+  const [buyOverride, setBuyOverride] = useState<string>();
   const [useStock, setUseStock] = useState(true);
   const [full, setFull] = useState(false);
   const items = useMemo(() => new Map(state.items.map((i) => [i.id, i])), [state.items]);
@@ -137,6 +137,8 @@ export function Massing({
   const route = Object.hasOwn(communityRoutes, name)
     ? communityRoutes[name as keyof typeof communityRoutes]
     : undefined;
+  const suggestedBuy = route?.buy.join(', ') ?? '';
+  const buy = buyOverride ?? suggestedBuy;
   const price = useMemo(() => quoteIndex(state.quotes), [state.quotes]);
   const shortcuts = useMemo(() => {
     const names = new Set(buy.split(',').map((value) => value.trim().toLowerCase()));
@@ -242,7 +244,7 @@ export function Massing({
           value={itemId}
           onChange={(id) => {
             setItem(id);
-            setBuy('');
+            setBuyOverride(undefined);
           }}
         />
         {route && (
@@ -252,14 +254,6 @@ export function Massing({
               {route.note} <a href={route.source}>Player discussion</a>
             </p>
             <p>Seeds to buy · {route.buy.join(', ')}</p>
-            <div className="inline">
-              <button type="button" onClick={() => setBuy(route.buy.join(', '))}>
-                Use community route
-              </button>
-              <button type="button" onClick={() => setBuy('')}>
-                Start from basics
-              </button>
-            </div>
           </div>
         )}
         <div className="form-grid">
@@ -293,7 +287,7 @@ export function Massing({
           </label>
           <label>
             Buy these ingredients (comma-separated names or IDs)
-            <input value={buy} onChange={(e) => setBuy(e.target.value)} />
+            <input value={buy} onChange={(e) => setBuyOverride(e.target.value)} />
           </label>
           <label className="inline">
             <input type="checkbox" checked={useStock} onChange={(e) => setUseStock(e.target.checked)} />
@@ -317,6 +311,26 @@ export function Massing({
             <span className="recipe-buy">Buy shortcut</span>
             <span className="recipe-basic">Base input</span>
           </div>
+          {route && (
+            <div className="inline">
+              <button
+                type="button"
+                className="btn"
+                aria-pressed={buy === suggestedBuy}
+                onClick={() => setBuyOverride(undefined)}
+              >
+                Community shortcuts
+              </button>
+              <button
+                type="button"
+                className="btn"
+                aria-pressed={buy === ''}
+                onClick={() => setBuyOverride('')}
+              >
+                Start from basics
+              </button>
+            </div>
+          )}
           <label className="inline">
             <input type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} />
             Show ingredients behind buy shortcuts
