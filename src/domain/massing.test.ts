@@ -1,7 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { starterCatalog } from '@/data/catalog';
 import { communityRoutes } from '@/data/community-massing';
-import { planMass, recipeTree, type RecipeNode } from './massing';
+import { massingCost, planMass, recipeTree, type RecipeNode } from './massing';
+
+it('adds batch consumables to seed purchases while preserving missing and free prices', () => {
+  expect(massingCost({ expense: 5, unpriced: 0 }, [2, 0]).total).toBe(7);
+  expect(massingCost({ expense: 0, unpriced: 0 }, []).total).toBe(0);
+  expect(massingCost({ expense: 0, unpriced: 1 }, [0]).total).toBeUndefined();
+  expect(massingCost({ expense: 5, unpriced: 0 }, [2, undefined])).toEqual({
+    knownConsumables: 2,
+    unpricedBatches: 1,
+    total: undefined,
+  });
+});
 
 describe('recursive massing', () => {
   const [a, b, c, d] = starterCatalog;

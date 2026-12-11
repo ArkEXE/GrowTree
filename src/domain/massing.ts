@@ -31,6 +31,23 @@ export type CollectionMassingTarget = {
   reservedSeeds: number;
 };
 
+export function massingCost(
+  plan: { expense: number; unpriced: number },
+  batchCosts: Iterable<number | undefined>,
+) {
+  let knownConsumables = 0;
+  let unpricedBatches = 0;
+  for (const cost of batchCosts) {
+    if (cost === undefined) unpricedBatches++;
+    else knownConsumables += cost;
+  }
+  return {
+    knownConsumables,
+    unpricedBatches,
+    total: plan.unpriced || unpricedBatches ? undefined : plan.expense + knownConsumables,
+  };
+}
+
 export function planMass(
   items: Item[],
   root: string,

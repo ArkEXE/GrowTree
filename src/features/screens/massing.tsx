@@ -3,7 +3,13 @@
 import { useMemo, useState } from 'react';
 import { communityRoutes } from '@/data/community-massing';
 import { project, type CycleInput } from '@/domain/cycle';
-import { planMass, recipeTree, type CollectionMassingTarget, type RecipeNode } from '@/domain/massing';
+import {
+  massingCost,
+  planMass,
+  recipeTree,
+  type CollectionMassingTarget,
+  type RecipeNode,
+} from '@/domain/massing';
 import { profileInputs, type State } from '@/domain/model';
 import { quoteIndex } from '@/domain/prices';
 import { fmt, ItemName, ItemPicker, Metric, Sprite } from '@/shared/ui';
@@ -145,9 +151,14 @@ export function Massing({
       const owned: Record<string, number> = {};
       const recovery: Record<string, number> = {};
       const profile = state.profiles.find((p) => p.id === profileId);
-      const projectBatch = (item: State['items'][number], trees: number) =>
-        project({
-          ...profileInputs(profile, item.id),
+      const projectBatch = (item: State['items'][number], trees: number) => {
+        const inputs = profileInputs(profile, item.id);
+        return project({
+          ...inputs,
+          fuelAsk: inputs?.fuelAsk ?? price('fuel', 'consumable', 'ask')?.wl,
+          foodAsk:
+            inputs?.foodAsk ??
+            (typeof inputs?.food === 'string' ? price(inputs.food, 'consumable', 'ask')?.wl : undefined),
           rarity: item.rarity,
           trees,
           target: 0,
@@ -157,6 +168,7 @@ export function Massing({
           keep: 0,
           initialBreakLimit: undefined,
         } as CycleInput);
+      };
       if (useStock) for (const p of state.plots) owned[p.itemId] = (owned[p.itemId] ?? 0) + p.seeds;
       if (profile)
         for (const item of state.items.filter(
@@ -173,11 +185,26 @@ export function Massing({
         ask: (id) => price(id, 'seed', 'ask')?.wl,
       });
       const workload = new Map<string, ReturnType<typeof project>>();
+      let stalePrice = [...plan.purchases.keys()].some((id) => price(id, 'seed', 'ask')?.stale);
       for (const [id, batch] of plan.seedBatches) {
         const item = items.get(id);
-        if (item && batch.trees <= 1_000_000) workload.set(id, projectBatch(item, batch.trees));
+        if (!item || batch.trees > 1_000_000) continue;
+        const work = projectBatch(item, batch.trees);
+        workload.set(id, work);
+        const inputs = profileInputs(profile, id);
+        stalePrice ||= Boolean(
+          (work.fuelUsed && inputs?.fuelAsk == null && price('fuel', 'consumable', 'ask')?.stale) ||
+          (work.food &&
+            inputs?.foodAsk == null &&
+            typeof inputs?.food === 'string' &&
+            price(inputs.food, 'consumable', 'ask')?.stale),
+        );
       }
-      return { plan, workload };
+      const cost = massingCost(
+        plan,
+        [...plan.seedBatches.keys()].map((id) => workload.get(id)?.consumables),
+      );
+      return { plan, workload, cost, stalePrice };
     } catch (error) {
       return { error: error instanceof Error ? error.message : 'Invalid plan' };
     }
@@ -198,7 +225,7 @@ export function Massing({
   const p = result.plan;
   const tree = useMemo(() => recipeTree(items, itemId, p?.node), [items, itemId, p?.node]);
   const split = tree.children.length === 2 && leafCount(tree, shortcuts, full) > 18;
-  const direct = price(itemId, 'seed', 'ask')?.wl;
+  const direct = price(itemId, 'seed', 'ask');
   return (
     <div className="stack">
       <section className="panel stack">
@@ -306,13 +333,23 @@ export function Massing({
           ))}
         </section>
       )}
-      {p && (
+      {p && result.cost && (
         <>
           <div className="metrics">
             <Metric
-              label="Ingredient purchase subtotal · WL"
-              value={p.unpriced && !p.expense ? 'Unknown' : fmt(p.expense)}
-              detail={p.unpriced + ' required seeds without an ask'}
+              label="Planned seed purchases and consumables · WL"
+              value={fmt(result.cost.total)}
+              detail={[
+                `${fmt(p.expense)} priced seed purchases`,
+                `${fmt(result.cost.knownConsumables)} priced consumables`,
+                p.unpriced ? `${fmt(p.unpriced)} seeds without an ask` : '',
+                result.cost.unpricedBatches
+                  ? `${result.cost.unpricedBatches} batches with unknown consumable cost`
+                  : '',
+                result.stalePrice ? 'Includes stale asks' : '',
+              ]
+                .filter(Boolean)
+                .join(' · ')}
             />
             <Metric
               label="Direct purchase after stock · WL"
@@ -321,8 +358,9 @@ export function Massing({
                   ? 0
                   : direct === undefined
                     ? undefined
-                    : (amount - p.node.fromStock) * direct,
+                    : (amount - p.node.fromStock) * direct.wl,
               )}
+              detail={amount > p.node.fromStock && direct?.stale ? 'Stale ask' : undefined}
             />
             <Metric
               label="Critical-path growth hours"
@@ -370,7 +408,7 @@ export function Massing({
                       <p>
                         Estimated breaks {fmt(work?.total)} · Active minutes{' '}
                         {fmt(work?.activeTotal === undefined ? undefined : work.activeTotal / 60)} · Expected
-                        seeds {fmt(work?.recovered)}
+                        seeds {fmt(work?.recovered)} · Consumables {fmt(work?.consumables)} WL
                       </p>
                       {work?.recovered !== undefined && work.recovered < batch.requiredSeeds - 1e-6 && (
                         <p role="status">
