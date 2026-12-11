@@ -1,16 +1,75 @@
 ﻿'use client';
 
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 
 const initialView = { x: 0, y: 16, scale: 1 };
+type View = typeof initialView;
 
-export function RecipeViewport({ children, focusOnOpen }: { children: ReactNode; focusOnOpen: boolean }) {
+function transform({ x, y, scale }: View) {
+  return `translate(${x}px, ${y}px) scale(${scale}) translateX(-50%)`;
+}
+
+export function RecipeViewport({
+  children,
+  focusOnOpen,
+  split,
+}: {
+  children: ReactNode;
+  focusOnOpen: boolean;
+  split: boolean;
+}) {
   const viewport = useRef<HTMLDivElement>(null);
   const diagram = useRef<HTMLUListElement>(null);
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
   const [dragging, setDragging] = useState(false);
-  const [view, setView] = useState(initialView);
+  const displayedView = useRef(initialView);
+  const targetView = useRef(initialView);
+  const frame = useRef<number | null>(null);
   const instructions = useId();
+
+  const moveTo = useCallback((target: View, animate: boolean) => {
+    targetView.current = target;
+    if (frame.current !== null) return;
+
+    let lastTime = performance.now();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function draw(time: number) {
+      const current = displayedView.current;
+      const next = targetView.current;
+      const atTarget =
+        Math.abs(next.x - current.x) < 0.25 &&
+        Math.abs(next.y - current.y) < 0.25 &&
+        Math.abs(next.scale - current.scale) < 0.00001;
+      const done = reducedMotion || !animate || atTarget;
+      const blend = 1 - Math.exp(-Math.max(time - lastTime, 0) / 45);
+      const view = done
+        ? next
+        : {
+            x: current.x + (next.x - current.x) * blend,
+            y: current.y + (next.y - current.y) * blend,
+            scale: current.scale + (next.scale - current.scale) * blend,
+          };
+
+      if (diagram.current) {
+        diagram.current.style.transform = transform(view);
+        diagram.current.style.setProperty('--connector-width', `${Math.max(1, 1 / view.scale)}px`);
+      }
+      displayedView.current = view;
+      lastTime = time;
+      frame.current = done ? null : requestAnimationFrame(draw);
+    }
+    frame.current = requestAnimationFrame(draw);
+  }, []);
+
+  const zoom = useCallback(
+    (factor: number, x: number, y: number) => {
+      const current = targetView.current;
+      const scale = Math.max(0.001, Math.min(3, current.scale * factor));
+      const ratio = scale / current.scale;
+      moveTo({ scale, x: x + (current.x - x) * ratio, y: y + (current.y - y) * ratio }, true);
+    },
+    [moveTo],
+  );
 
   useEffect(() => {
     const region = viewport.current;
@@ -18,18 +77,23 @@ export function RecipeViewport({ children, focusOnOpen }: { children: ReactNode;
     function onWheel(event: WheelEvent) {
       if (!region || event.ctrlKey || event.metaKey) return;
       event.preventDefault();
+      if (drag.current) return;
       const rect = region.getBoundingClientRect();
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rect.height : 1;
       const delta = Math.max(-100, Math.min(100, event.deltaY * unit));
       zoom(
-        Math.exp(-delta * 0.005),
+        Math.exp(-delta * 0.0025),
         event.clientX - rect.left - region.clientLeft - region.clientWidth / 2,
         event.clientY - rect.top - region.clientTop,
       );
     }
     region.addEventListener('wheel', onWheel, { passive: false });
-    return () => region.removeEventListener('wheel', onWheel);
-  }, []);
+    return () => {
+      region.removeEventListener('wheel', onWheel);
+      if (frame.current !== null) cancelAnimationFrame(frame.current);
+      frame.current = null;
+    };
+  }, [zoom]);
 
   useEffect(() => {
     const region = viewport.current;
@@ -38,16 +102,26 @@ export function RecipeViewport({ children, focusOnOpen }: { children: ReactNode;
     region.scrollIntoView({ block: 'start' });
   }, [focusOnOpen]);
 
-  function zoom(factor: number, x: number, y: number) {
-    setView((current) => {
-      const scale = Math.max(0.001, Math.min(3, current.scale * factor));
-      const ratio = scale / current.scale;
-      return { scale, x: x + (current.x - x) * ratio, y: y + (current.y - y) * ratio };
-    });
-  }
+  const reset = useCallback(
+    (animate: boolean) => {
+      const region = viewport.current;
+      const root = diagram.current?.querySelector<HTMLElement>('.recipe-target');
+      const y =
+        split && region && root
+          ? (region.clientHeight - root.offsetHeight) / 2 - root.offsetTop
+          : initialView.y;
+      moveTo({ ...initialView, y }, animate);
+    },
+    [moveTo, split],
+  );
+
+  useEffect(() => {
+    reset(false);
+  }, [reset]);
 
   function pan(x: number, y: number) {
-    setView((current) => ({ ...current, x: current.x + x, y: current.y + y }));
+    const current = targetView.current;
+    moveTo({ ...current, x: current.x + x, y: current.y + y }, false);
   }
 
   function fit() {
@@ -59,7 +133,7 @@ export function RecipeViewport({ children, focusOnOpen }: { children: ReactNode;
       (region.clientWidth - 24) / tree.offsetWidth,
       (region.clientHeight - 24) / tree.offsetHeight,
     );
-    setView({ x: 0, y: (region.clientHeight - tree.offsetHeight * scale) / 2, scale });
+    moveTo({ x: 0, y: (region.clientHeight - tree.offsetHeight * scale) / 2, scale }, true);
   }
 
   return (
@@ -84,7 +158,7 @@ export function RecipeViewport({ children, focusOnOpen }: { children: ReactNode;
         <button className="btn" type="button" onClick={fit}>
           Fit tree
         </button>
-        <button className="btn" type="button" onClick={() => setView(initialView)}>
+        <button className="btn" type="button" onClick={() => reset(true)}>
           Reset view
         </button>
         <small id={instructions}>Wheel or +/− to zoom. Drag or use arrow keys to move.</small>
@@ -99,6 +173,9 @@ export function RecipeViewport({ children, focusOnOpen }: { children: ReactNode;
         tabIndex={0}
         onPointerDown={(event) => {
           if (!event.isPrimary || event.button !== 0 || (event.target as Element).closest('button')) return;
+          if (frame.current !== null) cancelAnimationFrame(frame.current);
+          frame.current = null;
+          targetView.current = displayedView.current;
           event.currentTarget.focus({ preventScroll: true });
           event.currentTarget.setPointerCapture(event.pointerId);
           drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
@@ -158,11 +235,7 @@ export function RecipeViewport({ children, focusOnOpen }: { children: ReactNode;
           if (x || y) pan(x, y);
         }}
       >
-        <ul
-          ref={diagram}
-          className="recipe-diagram"
-          style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale}) translateX(-50%)` }}
-        >
+        <ul ref={diagram} className="recipe-diagram" style={{ transform: transform(initialView) }}>
           {children}
         </ul>
       </div>

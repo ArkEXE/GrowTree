@@ -463,6 +463,7 @@ details[open] > summary {
   margin: 0;
 }
 .recipe-diagram {
+  --connector-width: 1px;
   position: absolute;
   left: 50%;
   top: 0;
@@ -482,34 +483,57 @@ details[open] > summary {
   padding: 24px 0 0;
   position: relative;
 }
+.recipe-children.recipe-up {
+  order: -1;
+  align-items: flex-end;
+  padding: 0 0 24px;
+}
 .recipe-children::before,
 .recipe-children > .recipe-branch::before,
 .recipe-children > .recipe-branch::after {
   position: absolute;
   content: '';
   pointer-events: none;
+  background: var(--connector);
+}
+.recipe-children::before,
+.recipe-children > .recipe-branch::before {
+  left: 50%;
+  width: var(--connector-width);
+  height: 13px;
+  transform: translateX(-50%);
 }
 .recipe-children::before {
-  left: 50%;
   top: 0;
-  height: 12px;
-  border-left: 1px solid var(--connector);
 }
 .recipe-children > .recipe-branch::before {
-  top: -12px;
-  left: 50%;
-  height: 12px;
-  border-left: 1px solid var(--connector);
+  top: -13px;
 }
 .recipe-children > .recipe-branch::after {
   top: -12px;
   left: 0;
   right: 0;
-  border-top: 1px solid var(--connector);
+  height: var(--connector-width);
+  transform: translateY(-50%);
+}
+.recipe-children.recipe-up::before {
+  top: auto;
+  bottom: 0;
+}
+.recipe-children.recipe-up > .recipe-branch::before {
+  top: auto;
+  bottom: -13px;
+}
+.recipe-children.recipe-up > .recipe-branch::after {
+  top: auto;
+  bottom: -12px;
+  transform: translateY(50%);
 }
 .recipe-children > .recipe-branch:first-child::after { left: 50%; }
 .recipe-children > .recipe-branch:last-child::after { right: 50%; }
 .recipe-node {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;

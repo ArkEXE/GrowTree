@@ -11,18 +11,27 @@ import { RecipeViewport } from './recipe-viewport';
 
 type Catalog = Map<string, State['items'][number]>;
 
+function leafCount(node: RecipeNode, buy: ReadonlySet<string>, full: boolean): number {
+  if (!node.children.length || (!full && buy.has(node.id))) return 1;
+  return node.children.reduce((count, child) => count + leafCount(child, buy, full), 0);
+}
+
 function RecipeBranch({
   node,
   items,
   buy,
   full,
   root = false,
+  split = false,
+  upward = false,
 }: {
   node: RecipeNode;
   items: Catalog;
   buy: ReadonlySet<string>;
   full: boolean;
   root?: boolean;
+  split?: boolean;
+  upward?: boolean;
 }) {
   const [collapsed, setCollapsed] = useState(false);
   const item = items.get(node.id);
@@ -52,6 +61,22 @@ function RecipeBranch({
   ]
     .filter(Boolean)
     .join(' · ');
+  function ingredients(children: RecipeNode[], above: boolean) {
+    return (
+      <ul className={above ? 'recipe-children recipe-up' : 'recipe-children'}>
+        {children.map((child, i) => (
+          <RecipeBranch
+            key={child.id + '-' + i}
+            node={child}
+            items={items}
+            buy={buy}
+            full={full}
+            upward={above}
+          />
+        ))}
+      </ul>
+    );
+  }
   return (
     <li className="recipe-branch">
       <div className={`recipe-node recipe-${kind}`}>
@@ -70,13 +95,16 @@ function RecipeBranch({
           </button>
         )}
       </div>
-      {expandable && !collapsed && (
-        <ul className="recipe-children">
-          {node.children.map((child, i) => (
-            <RecipeBranch key={child.id + '-' + i} node={child} items={items} buy={buy} full={full} />
-          ))}
-        </ul>
-      )}
+      {expandable &&
+        !collapsed &&
+        (split ? (
+          <>
+            {ingredients(node.children.slice(0, 1), true)}
+            {ingredients(node.children.slice(1), false)}
+          </>
+        ) : (
+          ingredients(node.children, upward)
+        ))}
     </li>
   );
 }
@@ -169,6 +197,7 @@ export function Massing({
   ]);
   const p = result.plan;
   const tree = useMemo(() => recipeTree(items, itemId, p?.node), [items, itemId, p?.node]);
+  const split = tree.children.length === 2 && leafCount(tree, shortcuts, full) > 18;
   const direct = price(itemId, 'seed', 'ask')?.wl;
   return (
     <div className="stack">
@@ -265,8 +294,12 @@ export function Massing({
             <input type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} />
             Show ingredients behind buy shortcuts
           </label>
-          <RecipeViewport key={itemId} focusOnOpen={itemId === initialItemId && !collectionTarget}>
-            <RecipeBranch node={tree} items={items} buy={shortcuts} full={full} root />
+          <RecipeViewport
+            key={itemId}
+            focusOnOpen={itemId === initialItemId && !collectionTarget}
+            split={split}
+          >
+            <RecipeBranch node={tree} items={items} buy={shortcuts} full={full} split={split} root />
           </RecipeViewport>
           {p?.warnings.map((warning) => (
             <p key={warning}>{warning}</p>
